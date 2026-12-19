@@ -238,7 +238,13 @@ def write_index(pages):
         rows.append(f'<tr><th>{title}</th><td><a href="../{name}.pdf">PDF</a></td>{cells}</tr>')
     html = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Manuals: print booklets</title>
+<title>Victor firmware manuals: PDFs and print-ready booklets</title>
+<meta name="description" content="Metamorph and Romulus manuals for the Behringer Victor as screen PDFs and booklets in letter, half-letter and quarter-letter sizes.">
+<meta name="theme-color" content="#0d0e0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230d0e0f'/%3E%3Crect x='3' y='3' width='10' height='10' fill='%23ff4b3e'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://SITE_URL/manual/print/">
+<meta property="og:type" content="website"><meta property="og:title" content="Victor firmware manuals: PDFs and print-ready booklets">
+<meta property="og:url" content="https://SITE_URL/manual/print/">
 <style>
 :root {{ color-scheme: dark; }}
 * {{ box-sizing: border-box; border-radius: 0; }}
