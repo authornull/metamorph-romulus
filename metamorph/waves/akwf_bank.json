@@ -1,0 +1,884 @@
+[
+ {
+  "n": 0,
+  "name": "PLUCKY",
+  "akwf": "AKWF_bw_squ/AKWF_squ_0029.wav",
+  "spec": 0.9835,
+  "shape": 0.9131
+ },
+ {
+  "n": 1,
+  "name": "KEYCLICK",
+  "akwf": "AKWF_0006/AKWF_0593.wav",
+  "spec": 0.8885,
+  "shape": 0.4284
+ },
+ {
+  "n": 2,
+  "name": "MALLET 1",
+  "akwf": "AKWF_snippets/AKWF_snippet_0013.wav",
+  "spec": 0.9007,
+  "shape": 0.8848
+ },
+ {
+  "n": 3,
+  "name": "GLIDE",
+  "akwf": "AKWF_bw_blended/AKWF_blended_0070.wav",
+  "spec": 0.8775,
+  "shape": 0.6201
+ },
+ {
+  "n": 4,
+  "name": "CLANGOR",
+  "akwf": "AKWF_stereo/AKWF_stereo_0155.wav",
+  "spec": 0.9819,
+  "shape": 0.6768
+ },
+ {
+  "n": 5,
+  "name": "MALLET 2",
+  "akwf": "AKWF_0012/AKWF_1193.wav",
+  "spec": 0.8857,
+  "shape": 0.7774
+ },
+ {
+  "n": 6,
+  "name": "WARM BOX 1",
+  "akwf": "AKWF_bitreduced/AKWF_bitreduced_0038.wav",
+  "spec": 0.9805,
+  "shape": 0.8538
+ },
+ {
+  "n": 7,
+  "name": "STORM 1",
+  "akwf": "AKWF_0007/AKWF_0668.wav",
+  "spec": 0.7742,
+  "shape": 0.6352
+ },
+ {
+  "n": 8,
+  "name": "STORM 2",
+  "akwf": "AKWF_0005/AKWF_0422.wav",
+  "spec": 0.9126,
+  "shape": 0.1918
+ },
+ {
+  "n": 9,
+  "name": "STORM 3",
+  "akwf": "AKWF_bw_squ/AKWF_squ_0051.wav",
+  "spec": 0.9545,
+  "shape": 0.2385
+ },
+ {
+  "n": 10,
+  "name": "STORM 4",
+  "akwf": "AKWF_bitreduced/AKWF_bitreduced_0032.wav",
+  "spec": 0.9563,
+  "shape": 0.5681
+ },
+ {
+  "n": 11,
+  "name": "SHINY BOX",
+  "akwf": "AKWF_0013/AKWF_1208.wav",
+  "spec": 0.9639,
+  "shape": 0.5864
+ },
+ {
+  "n": 12,
+  "name": "TUBE",
+  "akwf": "AKWF_0007/AKWF_0680.wav",
+  "spec": 0.796,
+  "shape": 0.8026
+ },
+ {
+  "n": 13,
+  "name": "NARROW BOX",
+  "akwf": "AKWF_snippets/AKWF_snippet_0037.wav",
+  "spec": 0.9729,
+  "shape": 0.7952
+ },
+ {
+  "n": 14,
+  "name": "DOWNHILL",
+  "akwf": "AKWF_bw_saw/AKWF_saw_0044.wav",
+  "spec": 0.9191,
+  "shape": 0.8178
+ },
+ {
+  "n": 15,
+  "name": "GRIT 1",
+  "akwf": "AKWF_vgame/AKWF_vgame_0115.wav",
+  "spec": 0.9218,
+  "shape": 0.6129
+ },
+ {
+  "n": 16,
+  "name": "CHIME",
+  "akwf": "AKWF_dbass/AKWF_dbass_0056.wav",
+  "spec": 0.8808,
+  "shape": 0.9192
+ },
+ {
+  "n": 17,
+  "name": "FURRY",
+  "akwf": "AKWF_0011/AKWF_1084.wav",
+  "spec": 0.8961,
+  "shape": 0.605
+ },
+ {
+  "n": 18,
+  "name": "SILKEN",
+  "akwf": "AKWF_bitreduced/AKWF_bitreduced_0039.wav",
+  "spec": 0.9437,
+  "shape": 0.7023
+ },
+ {
+  "n": 19,
+  "name": "VIVID",
+  "akwf": "AKWF_0007/AKWF_0659.wav",
+  "spec": 0.9613,
+  "shape": 0.6717
+ },
+ {
+  "n": 20,
+  "name": "DAWN",
+  "akwf": "AKWF_0016/AKWF_1571.wav",
+  "spec": 0.9417,
+  "shape": 0.738
+ },
+ {
+  "n": 21,
+  "name": "CHARGE",
+  "akwf": "AKWF_0005/AKWF_0423.wav",
+  "spec": 0.9477,
+  "shape": 0.204
+ },
+ {
+  "n": 22,
+  "name": "NASAL",
+  "akwf": "AKWF_0003/AKWF_0284.wav",
+  "spec": 0.966,
+  "shape": 0.7879
+ },
+ {
+  "n": 23,
+  "name": "MULTIPULSE",
+  "akwf": "AKWF_oscchip/AKWF_oscchip_0053.wav",
+  "spec": 0.9402,
+  "shape": 0.5556
+ },
+ {
+  "n": 24,
+  "name": "WARM BOX 2",
+  "akwf": "AKWF_0016/AKWF_1575.wav",
+  "spec": 0.9582,
+  "shape": 0.697
+ },
+ {
+  "n": 25,
+  "name": "OVERTONE A",
+  "akwf": "AKWF_0009/AKWF_0892.wav",
+  "spec": 0.9508,
+  "shape": 0.3772
+ },
+ {
+  "n": 26,
+  "name": "WIRE RAMP",
+  "akwf": "AKWF_0009/AKWF_0850.wav",
+  "spec": 0.8522,
+  "shape": 0.474
+ },
+ {
+  "n": 27,
+  "name": "MALLET 3",
+  "akwf": "AKWF_bw_blended/AKWF_blended_0019.wav",
+  "spec": 0.8139,
+  "shape": 0.7585
+ },
+ {
+  "n": 28,
+  "name": "WIRE BOX",
+  "akwf": "AKWF_0013/AKWF_1207.wav",
+  "spec": 0.923,
+  "shape": 0.2107
+ },
+ {
+  "n": 29,
+  "name": "OVERTONE B",
+  "akwf": "AKWF_0006/AKWF_0543.wav",
+  "spec": 0.9172,
+  "shape": 0.8143
+ },
+ {
+  "n": 30,
+  "name": "STIR",
+  "akwf": "AKWF_0006/AKWF_0565.wav",
+  "spec": 0.9708,
+  "shape": 0.7234
+ },
+ {
+  "n": 31,
+  "name": "RISE",
+  "akwf": "AKWF_0011/AKWF_1059.wav",
+  "spec": 0.9282,
+  "shape": 0.5365
+ },
+ {
+  "n": 32,
+  "name": "SINE",
+  "akwf": "AKWF_eorgan/AKWF_eorgan_0054.wav",
+  "spec": 0.9997,
+  "shape": 1.0
+ },
+ {
+  "n": 33,
+  "name": "SAW",
+  "akwf": "AKWF_0016/AKWF_1540.wav",
+  "spec": 1.0,
+  "shape": 0.9958
+ },
+ {
+  "n": 34,
+  "name": "SQUARE",
+  "akwf": "AKWF_bitreduced/AKWF_squ2bit.wav",
+  "spec": 0.999,
+  "shape": 0.9945
+ },
+ {
+  "n": 35,
+  "name": "ARCH 1",
+  "akwf": "AKWF_linear/AKWF_linear_0031.wav",
+  "spec": 0.9144,
+  "shape": 0.9467
+ },
+ {
+  "n": 36,
+  "name": "ARCH 2",
+  "akwf": "AKWF_pluckalgo/AKWF_pluckalgo_0008.wav",
+  "spec": 0.8638,
+  "shape": 0.8863
+ },
+ {
+  "n": 37,
+  "name": "WARM ARCH",
+  "akwf": "AKWF_eorgan/AKWF_eorgan_0023.wav",
+  "spec": 0.8899,
+  "shape": 0.7994
+ },
+ {
+  "n": 38,
+  "name": "ARCH 3",
+  "akwf": "AKWF_0005/AKWF_0494.wav",
+  "spec": 0.7968,
+  "shape": 0.8107
+ },
+ {
+  "n": 39,
+  "name": "ARCH 4",
+  "akwf": "AKWF_0002/AKWF_0179.wav",
+  "spec": 0.7732,
+  "shape": 0.7979
+ },
+ {
+  "n": 40,
+  "name": "GRIT 2",
+  "akwf": "AKWF_bw_squ/AKWF_squ_0052.wav",
+  "spec": 0.912,
+  "shape": 0.2127
+ },
+ {
+  "n": 41,
+  "name": "GRIT 3",
+  "akwf": "AKWF_overtone/AKWF_overtone_0038.wav",
+  "spec": 0.9041,
+  "shape": 0.2953
+ },
+ {
+  "n": 42,
+  "name": "GRIT 4",
+  "akwf": "AKWF_snippets/AKWF_snippet_0041.wav",
+  "spec": 0.9404,
+  "shape": 0.6428
+ },
+ {
+  "n": 43,
+  "name": "GRIT 5",
+  "akwf": "AKWF_0004/AKWF_0309.wav",
+  "spec": 0.8981,
+  "shape": 0.2151
+ },
+ {
+  "n": 44,
+  "name": "ARCH 5",
+  "akwf": "AKWF_snippets/AKWF_snippet_0016.wav",
+  "spec": 0.8792,
+  "shape": 0.5622
+ },
+ {
+  "n": 45,
+  "name": "AIRY SAW",
+  "akwf": "AKWF_bw_sawgap/AKWF_gapsaw_0030.wav",
+  "spec": 0.9682,
+  "shape": 0.9288
+ },
+ {
+  "n": 46,
+  "name": "PEAK SAW",
+  "akwf": "AKWF_0003/AKWF_0285.wav",
+  "spec": 0.9647,
+  "shape": 0.8965
+ },
+ {
+  "n": 47,
+  "name": "PEAK BOX",
+  "akwf": "AKWF_0002/AKWF_0110.wav",
+  "spec": 0.93,
+  "shape": 0.6775
+ },
+ {
+  "n": 48,
+  "name": "THROAT",
+  "akwf": "AKWF_0003/AKWF_0265.wav",
+  "spec": 0.7789,
+  "shape": 0.8762
+ },
+ {
+  "n": 49,
+  "name": "BELLOWS",
+  "akwf": "AKWF_0017/AKWF_1678.wav",
+  "spec": 0.9406,
+  "shape": 0.5625
+ },
+ {
+  "n": 50,
+  "name": "PULSE",
+  "akwf": "AKWF_0006/AKWF_0503.wav",
+  "spec": 0.9627,
+  "shape": 0.9631
+ },
+ {
+  "n": 51,
+  "name": "LAZY SAW",
+  "akwf": "AKWF_0014/AKWF_1345.wav",
+  "spec": 0.9687,
+  "shape": 0.8123
+ },
+ {
+  "n": 52,
+  "name": "GLINT 1",
+  "akwf": "AKWF_0015/AKWF_1423.wav",
+  "spec": 0.8109,
+  "shape": 0.6929
+ },
+ {
+  "n": 53,
+  "name": "GLINT 2",
+  "akwf": "AKWF_0014/AKWF_1327.wav",
+  "spec": 0.8248,
+  "shape": 0.5051
+ },
+ {
+  "n": 54,
+  "name": "GLINT 3",
+  "akwf": "AKWF_0010/AKWF_0907.wav",
+  "spec": 0.7884,
+  "shape": 0.2505
+ },
+ {
+  "n": 55,
+  "name": "MIDRANGE",
+  "akwf": "AKWF_0010/AKWF_0976.wav",
+  "spec": 0.9469,
+  "shape": 0.8178
+ },
+ {
+  "n": 56,
+  "name": "CLATTER 1",
+  "akwf": "AKWF_0013/AKWF_1271.wav",
+  "spec": 0.7443,
+  "shape": 0.6703
+ },
+ {
+  "n": 57,
+  "name": "HUM",
+  "akwf": "AKWF_clarinett/AKWF_clarinett_0025.wav",
+  "spec": 0.9274,
+  "shape": 0.9661
+ },
+ {
+  "n": 58,
+  "name": "ARCH 6",
+  "akwf": "AKWF_fmsynth/AKWF_fmsynth_0122.wav",
+  "spec": 0.6579,
+  "shape": 0.6828
+ },
+ {
+  "n": 59,
+  "name": "CUSHION 1",
+  "akwf": "AKWF_eorgan/AKWF_eorgan_0123.wav",
+  "spec": 0.9255,
+  "shape": 0.664
+ },
+ {
+  "n": 60,
+  "name": "ARCH 7",
+  "akwf": "AKWF_0009/AKWF_0896.wav",
+  "spec": 0.8598,
+  "shape": 0.7941
+ },
+ {
+  "n": 61,
+  "name": "GLINT 4",
+  "akwf": "AKWF_theremin/AKWF_theremin_0017.wav",
+  "spec": 0.7956,
+  "shape": 0.5594
+ },
+ {
+  "n": 62,
+  "name": "GLINT 5",
+  "akwf": "AKWF_0008/AKWF_0701.wav",
+  "spec": 0.9497,
+  "shape": 0.6298
+ },
+ {
+  "n": 63,
+  "name": "CUSHION 2",
+  "akwf": "AKWF_eorgan/AKWF_eorgan_0055.wav",
+  "spec": 0.8445,
+  "shape": 0.7461
+ },
+ {
+  "n": 64,
+  "name": "ARCH 8",
+  "akwf": "AKWF_0003/AKWF_0267.wav",
+  "spec": 0.8033,
+  "shape": 0.6081
+ },
+ {
+  "n": 65,
+  "name": "DRAWBAR",
+  "akwf": "AKWF_0012/AKWF_1188.wav",
+  "spec": 0.8442,
+  "shape": 0.497
+ },
+ {
+  "n": 66,
+  "name": "GLINT 6",
+  "akwf": "AKWF_0009/AKWF_0803.wav",
+  "spec": 0.9706,
+  "shape": 0.666
+ },
+ {
+  "n": 67,
+  "name": "MELLOW 1",
+  "akwf": "AKWF_stereo/AKWF_stereo_0066.wav",
+  "spec": 0.9748,
+  "shape": 0.7368
+ },
+ {
+  "n": 68,
+  "name": "MELLOW 2",
+  "akwf": "AKWF_vgamebasic/AKWF_vgsaw_0006.wav",
+  "spec": 0.9768,
+  "shape": 0.7736
+ },
+ {
+  "n": 69,
+  "name": "GLINT 7",
+  "akwf": "AKWF_raw/AKWF_raw_0021.wav",
+  "spec": 0.9235,
+  "shape": 0.7407
+ },
+ {
+  "n": 70,
+  "name": "REED",
+  "akwf": "AKWF_0017/AKWF_1670.wav",
+  "spec": 0.9666,
+  "shape": 0.6619
+ },
+ {
+  "n": 71,
+  "name": "MELLOW 3",
+  "akwf": "AKWF_0007/AKWF_0608.wav",
+  "spec": 0.9671,
+  "shape": 0.8427
+ },
+ {
+  "n": 72,
+  "name": "MELLOW 4",
+  "akwf": "AKWF_0006/AKWF_0590.wav",
+  "spec": 0.9731,
+  "shape": 0.918
+ },
+ {
+  "n": 73,
+  "name": "HORN",
+  "akwf": "AKWF_0014/AKWF_1314.wav",
+  "spec": 0.9811,
+  "shape": 0.5929
+ },
+ {
+  "n": 74,
+  "name": "MELLOW 5",
+  "akwf": "AKWF_0007/AKWF_0698.wav",
+  "spec": 0.9679,
+  "shape": 0.7006
+ },
+ {
+  "n": 75,
+  "name": "JUNK 1",
+  "akwf": "AKWF_stereo/AKWF_stereo_0083.wav",
+  "spec": 0.9683,
+  "shape": 0.5981
+ },
+ {
+  "n": 76,
+  "name": "JUNK 2",
+  "akwf": "AKWF_hdrawn/AKWF_hdrawn_0017.wav",
+  "spec": 0.9694,
+  "shape": 0.8693
+ },
+ {
+  "n": 77,
+  "name": "JUNK 3",
+  "akwf": "AKWF_bw_sawgap/AKWF_gapsaw_0018.wav",
+  "spec": 0.9613,
+  "shape": 0.473
+ },
+ {
+  "n": 78,
+  "name": "JUNK 4",
+  "akwf": "AKWF_0018/AKWF_1776.wav",
+  "spec": 0.9599,
+  "shape": 0.9043
+ },
+ {
+  "n": 79,
+  "name": "JUNK 5",
+  "akwf": "AKWF_0013/AKWF_1250.wav",
+  "spec": 0.9619,
+  "shape": 0.8148
+ },
+ {
+  "n": 80,
+  "name": "JUNK 6",
+  "akwf": "AKWF_0007/AKWF_0609.wav",
+  "spec": 0.9769,
+  "shape": 0.6918
+ },
+ {
+  "n": 81,
+  "name": "TWANGER 1",
+  "akwf": "AKWF_0014/AKWF_1336.wav",
+  "spec": 0.9699,
+  "shape": 0.7472
+ },
+ {
+  "n": 82,
+  "name": "TWANGER 2",
+  "akwf": "AKWF_bitreduced/AKWF_bitreduced_0007.wav",
+  "spec": 0.9669,
+  "shape": 0.7974
+ },
+ {
+  "n": 83,
+  "name": "MELLOW 6",
+  "akwf": "AKWF_0011/AKWF_1053.wav",
+  "spec": 0.9832,
+  "shape": 0.9097
+ },
+ {
+  "n": 84,
+  "name": "NEEDLE 1",
+  "akwf": "AKWF_0004/AKWF_0380.wav",
+  "spec": 0.7695,
+  "shape": 0.3591
+ },
+ {
+  "n": 85,
+  "name": "NEEDLE 2",
+  "akwf": "AKWF_bw_sawgap/AKWF_gapsaw_0029.wav",
+  "spec": 0.9309,
+  "shape": 0.2709
+ },
+ {
+  "n": 86,
+  "name": "GLINT 8",
+  "akwf": "AKWF_0007/AKWF_0618.wav",
+  "spec": 0.89,
+  "shape": 0.2106
+ },
+ {
+  "n": 87,
+  "name": "GLINT 9",
+  "akwf": "AKWF_raw/AKWF_raw_0018.wav",
+  "spec": 0.9279,
+  "shape": 0.572
+ },
+ {
+  "n": 88,
+  "name": "GLINT 10",
+  "akwf": "AKWF_0017/AKWF_1619.wav",
+  "spec": 0.7973,
+  "shape": 0.4994
+ },
+ {
+  "n": 89,
+  "name": "CUSHION 3",
+  "akwf": "AKWF_0001/AKWF_0038.wav",
+  "spec": 0.7255,
+  "shape": 0.8529
+ },
+ {
+  "n": 90,
+  "name": "CUSHION 4",
+  "akwf": "AKWF_0009/AKWF_0843.wav",
+  "spec": 0.9026,
+  "shape": 0.8979
+ },
+ {
+  "n": 91,
+  "name": "CLATTER 2",
+  "akwf": "AKWF_0009/AKWF_0861.wav",
+  "spec": 0.5949,
+  "shape": 0.5253
+ },
+ {
+  "n": 92,
+  "name": "NEEDLE 3",
+  "akwf": "AKWF_0006/AKWF_0595.wav",
+  "spec": 0.8598,
+  "shape": 0.3828
+ },
+ {
+  "n": 93,
+  "name": "GLINT 11",
+  "akwf": "AKWF_distorted/AKWF_distorted_0007.wav",
+  "spec": 0.7913,
+  "shape": 0.5034
+ },
+ {
+  "n": 94,
+  "name": "CUSHION 5",
+  "akwf": "AKWF_fmsynth/AKWF_fmsynth_0119.wav",
+  "spec": 0.884,
+  "shape": 0.8366
+ },
+ {
+  "n": 95,
+  "name": "MELLOW 7",
+  "akwf": "AKWF_fmsynth/AKWF_fmsynth_0031.wav",
+  "spec": 0.9533,
+  "shape": 0.8618
+ },
+ {
+  "n": 96,
+  "name": "SINE 2",
+  "akwf": "AKWF_granular/AKWF_granular_0042.wav",
+  "spec": 0.9873,
+  "shape": 0.9977
+ },
+ {
+  "n": 97,
+  "name": "HARD SYNC",
+  "akwf": "AKWF_0005/AKWF_0426.wav",
+  "spec": 0.9621,
+  "shape": 0.9863
+ },
+ {
+  "n": 98,
+  "name": "JUNK 7",
+  "akwf": "AKWF_0009/AKWF_0858.wav",
+  "spec": 0.9516,
+  "shape": 0.9763
+ },
+ {
+  "n": 99,
+  "name": "SHIMMER",
+  "akwf": "AKWF_0003/AKWF_0254.wav",
+  "spec": 0.9126,
+  "shape": 0.8877
+ },
+ {
+  "n": 100,
+  "name": "ARCH 9",
+  "akwf": "AKWF_eorgan/AKWF_eorgan_0137.wav",
+  "spec": 0.7956,
+  "shape": 0.8869
+ },
+ {
+  "n": 101,
+  "name": "NEEDLE 4",
+  "akwf": "AKWF_0019/AKWF_1820.wav",
+  "spec": 0.7367,
+  "shape": 0.4604
+ },
+ {
+  "n": 102,
+  "name": "NEEDLE 5",
+  "akwf": "AKWF_bw_sawgap/AKWF_gapsaw_0031.wav",
+  "spec": 0.6188,
+  "shape": 0.3822
+ },
+ {
+  "n": 103,
+  "name": "JUNK 8",
+  "akwf": "AKWF_clavinet/AKWF_clavinet_0031.wav",
+  "spec": 0.8683,
+  "shape": 0.5979
+ },
+ {
+  "n": 104,
+  "name": "JUNK 9",
+  "akwf": "AKWF_hvoice/AKWF_hvoice_0093.wav",
+  "spec": 0.7785,
+  "shape": 0.4865
+ },
+ {
+  "n": 105,
+  "name": "JUNK 10",
+  "akwf": "AKWF_piano/AKWF_piano_0022.wav",
+  "spec": 0.8025,
+  "shape": 0.4826
+ },
+ {
+  "n": 106,
+  "name": "JUNK 11",
+  "akwf": "AKWF_clavinet/AKWF_clavinet_0009.wav",
+  "spec": 0.8215,
+  "shape": 0.5432
+ },
+ {
+  "n": 107,
+  "name": "JUNK 12",
+  "akwf": "AKWF_0015/AKWF_1483.wav",
+  "spec": 0.8791,
+  "shape": 0.6775
+ },
+ {
+  "n": 108,
+  "name": "JUNK 13",
+  "akwf": "AKWF_clavinet/AKWF_clavinet_0015.wav",
+  "spec": 0.843,
+  "shape": 0.5426
+ },
+ {
+  "n": 109,
+  "name": "GLINT 12",
+  "akwf": "AKWF_granular/AKWF_granular_0028.wav",
+  "spec": 0.6458,
+  "shape": 0.3849
+ },
+ {
+  "n": 110,
+  "name": "GLINT 13",
+  "akwf": "AKWF_0017/AKWF_1620.wav",
+  "spec": 0.8001,
+  "shape": 0.6037
+ },
+ {
+  "n": 111,
+  "name": "JUNK 14",
+  "akwf": "AKWF_0011/AKWF_1079.wav",
+  "spec": 0.7227,
+  "shape": 0.3884
+ },
+ {
+  "n": 112,
+  "name": "JUNK 15",
+  "akwf": "AKWF_cello/AKWF_cello_0014.wav",
+  "spec": 0.8349,
+  "shape": 0.5519
+ },
+ {
+  "n": 113,
+  "name": "PRISM",
+  "akwf": "AKWF_birds/AKWF_birds_0011.wav",
+  "spec": 0.6863,
+  "shape": 0.7416
+ },
+ {
+  "n": 114,
+  "name": "CUSHION 6",
+  "akwf": "AKWF_fmsynth/AKWF_fmsynth_0057.wav",
+  "spec": 0.7712,
+  "shape": 0.7199
+ },
+ {
+  "n": 115,
+  "name": "JUNK 16",
+  "akwf": "AKWF_granular/AKWF_granular_0015.wav",
+  "spec": 0.935,
+  "shape": 0.4674
+ },
+ {
+  "n": 116,
+  "name": "CALM 1",
+  "akwf": "AKWF_ebass/AKWF_ebass_0045.wav",
+  "spec": 0.9525,
+  "shape": 0.9671
+ },
+ {
+  "n": 117,
+  "name": "CALM 2",
+  "akwf": "AKWF_eorgan/AKWF_eorgan_0104.wav",
+  "spec": 0.983,
+  "shape": 0.9532
+ },
+ {
+  "n": 118,
+  "name": "NEBULA",
+  "akwf": "AKWF_0012/AKWF_1113.wav",
+  "spec": 0.7403,
+  "shape": 0.722
+ },
+ {
+  "n": 119,
+  "name": "FIFTH GRIT",
+  "akwf": "AKWF_overtone/AKWF_overtone_0027.wav",
+  "spec": 0.9451,
+  "shape": 0.6381
+ },
+ {
+  "n": 120,
+  "name": "OCTAVES",
+  "akwf": "AKWF_vgame/AKWF_vgame_0116.wav",
+  "spec": 0.9927,
+  "shape": 0.6989
+ },
+ {
+  "n": 121,
+  "name": "TRI PLUS",
+  "akwf": "AKWF_vgame/AKWF_vgame_0084.wav",
+  "spec": 0.9236,
+  "shape": 0.8152
+ },
+ {
+  "n": 122,
+  "name": "PULSE PLUS",
+  "akwf": "AKWF_0006/AKWF_0513.wav",
+  "spec": 0.9782,
+  "shape": 0.9009
+ },
+ {
+  "n": 123,
+  "name": "CLIMB BOX",
+  "akwf": "AKWF_0012/AKWF_1128.wav",
+  "spec": 0.9556,
+  "shape": 0.9699
+ },
+ {
+  "n": 124,
+  "name": "MELLOW 8",
+  "akwf": "AKWF_0019/AKWF_1886.wav",
+  "spec": 0.9868,
+  "shape": 0.9279
+ },
+ {
+  "n": 125,
+  "name": "CLATTER 3",
+  "akwf": "AKWF_snippets/AKWF_snippet_0043.wav",
+  "spec": 0.6334,
+  "shape": 0.3529
+ }
+]
