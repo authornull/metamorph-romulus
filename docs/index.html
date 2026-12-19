@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Victor Metamorph and Romulus: open-source custom firmware for the Behringer Victor</title>
+<meta name="description" content="Free open-source alternative firmware for the Behringer Victor Eurorack module: Metamorph (41-model macro oscillator) and Romulus (General MIDI ROMpler). Flash it from your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230d0e0f'/%3E%3Crect x='3' y='3' width='10' height='10' fill='%23ff4b3e'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0d0e0f">
+<link rel="canonical" href="https://SITE_URL/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Victor Metamorph and Romulus">
+<meta property="og:title" content="Victor Metamorph and Romulus: open-source custom firmware for the Behringer Victor"><meta property="og:description" content="Free open-source alternative firmware for the Behringer Victor Eurorack module: Metamorph (41-model macro oscillator) and Romulus (General MIDI ROMpler). Flash it from your browser.">
+<meta property="og:url" content="https://SITE_URL/">
+<meta property="og:image" content="https://SITE_URL/img/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Metamorph and Romulus boot screens on the Behringer Victor's OLED">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Victor Metamorph and Romulus: open-source custom firmware for the Behringer Victor"><meta name="twitter:description" content="Free open-source alternative firmware for the Behringer Victor Eurorack module: Metamorph (41-model macro oscillator) and Romulus (General MIDI ROMpler). Flash it from your browser."><meta name="twitter:image" content="https://SITE_URL/img/og-card.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Victor Metamorph and Romulus","alternateName":["Metamorph","Romulus"],"applicationCategory":"MultimediaApplication","operatingSystem":"Behringer Victor (STM32H750), web browser flasher","description":"Open-source alternative firmware for the Behringer Victor Eurorack module: Metamorph, a 41-model macro oscillator, and Romulus, a General MIDI ROMpler.","url":"https://SITE_URL/","license":"https://opensource.org/license/mit","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"keywords":"Behringer Victor, custom firmware, open source firmware, Eurorack, macro oscillator, Plaits, ROMpler, SoundFont, STM32H750, web flasher"}</script>
+<link rel="stylesheet" href="picker.css">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0d0e0f; --bg2: #121314; --line: #2b2d2f; --rule: #3a3c3f; --text: #e8e6e1; --dim: #8f8c86; --faint: #5d5b57;
+  --red: #ff4b3e; --hl: #ff4b3e; --pk-bg: #121314;
+  --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+  --sans: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+}
+* { box-sizing: border-box; border-radius: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--sans); overflow-x: clip; }
+a { color: var(--text); text-decoration-color: var(--red); text-underline-offset: 3px; }
+a:hover { color: var(--red); }
+img { max-width: 100%; display: block; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+.label { font: 11px/1.4 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+.red { color: var(--red); }
+
+/* one firmware at a time */
+body[data-fw="metamorph"] [data-fw="romulus"], body[data-fw="romulus"] [data-fw="metamorph"] { display: none !important; }
+
+/* top bar */
+.top { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--rule); }
+.top .wrap { display: flex; align-items: stretch; height: 48px; }
+.logo { display: flex; align-items: center; gap: 10px; padding-right: 22px; border-right: 1px solid var(--rule); font: 12px/1 var(--mono); letter-spacing: .2em; text-decoration: none; white-space: nowrap; }
+.logo i { width: 9px; height: 9px; background: var(--red); display: inline-block; }
+.top nav { display: flex; flex: 1; overflow-x: auto; }
+.top nav a { display: flex; align-items: center; padding: 0 16px; font: 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); text-decoration: none; border-right: 1px solid var(--line); white-space: nowrap; }
+.top nav a:hover { color: var(--text); background: var(--bg2); }
+.top .go { display: flex; align-items: center; padding: 0 20px; background: var(--red); color: #140504; font: 700 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+.top .go:hover { color: #140504; filter: brightness(1.1); }
+
+/* firmware selector (picker.css) */
+.picker { border-bottom: 1px solid var(--rule); padding: 28px 0 0; }
+.picker .lead { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; margin-bottom: 16px; }
+.picker .lead h2 { font: 800 14px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; margin: 0; }
+.picker-note { padding: 14px 0 16px; margin: 0; }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: space-between; gap: 28px; padding: 13px 16px; border: 1px solid var(--rule);
+       font: 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--text); text-decoration: none; background: none; min-width: 230px; }
+.btn::after { content: "\2192"; color: var(--red); letter-spacing: 0; }
+.btn:hover { border-color: var(--text); color: var(--text); }
+.btn.primary { background: var(--red); border-color: var(--red); color: #140504; font-weight: 700; }
+.btn.primary::after { color: #140504; }
+.btn.primary:hover { filter: brightness(1.1); color: #140504; }
+
+/* hero */
+.hero { border-bottom: 1px solid var(--rule); }
+.hero .wrap { display: grid; grid-template-columns: 1fr 1fr; }
+.hero .copy { padding: 56px 48px 56px 0; border-right: 1px solid var(--rule); }
+.hero .label { margin: 0 0 24px; }
+h1 { font: 800 clamp(54px, 8.4vw, 112px)/.86 var(--sans); letter-spacing: -.045em; margin: 0 0 28px; text-transform: uppercase; }
+.lede { font-size: 20px; line-height: 1.5; margin: 0 0 36px; max-width: 30em; color: #d5d2cc; }
+.ctas { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.fine { color: var(--dim); font-size: 13px; margin: 26px 0 0; max-width: 30em; }
+.hero .panel { padding: 56px 0 56px 32px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+.oled { background: #050506; border: 1px solid var(--rule); padding: 8px; }
+.oled img { width: 100%; }
+.lcd { display: block; position: relative; width: 100%; overflow: hidden; background: #050506; }
+.grid4 figure { min-width: 0; }
+.caption { display: flex; justify-content: space-between; gap: 12px; font: 10px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+.readout { background: #000; border: 1px solid var(--rule); padding: 22px 24px; font: 13px/1.9 var(--mono); letter-spacing: .08em; color: #f1efe9; }
+.readout .row { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px dotted #333; }
+.readout .row:last-child { border-bottom: none; }
+.readout .row span:first-child { color: #8f8c86; }
+
+/* statement */
+.statement { border-bottom: 1px solid var(--rule); }
+.statement .wrap { display: grid; grid-template-columns: 280px 1fr; }
+.statement .side { padding: 56px 32px 56px 0; border-right: 1px solid var(--rule); }
+.statement h2 { font: 800 34px/1.02 var(--sans); letter-spacing: -.03em; margin: 14px 0 0; text-transform: uppercase; }
+.statement .body { padding: 56px 0 56px 48px; }
+.statement p { margin: 0 0 18px; font-size: 18px; line-height: 1.65; color: #d5d2cc; max-width: 44em; }
+.statement p:last-child { margin: 0; }
+.statement strong { color: var(--text); }
+.notice { border: 1px solid var(--red); padding: 18px 20px; margin: 0 0 32px; }
+.notice h3 { font: 700 12px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--red); margin: 0 0 10px; }
+.notice p { margin: 0; color: #d5d2cc; font-size: 15px; max-width: none; }
+.go-wild { display: inline-block; margin-top: 8px; font: 700 13px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--red); }
+
+/* spec table */
+.spec { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--rule); }
+.spec div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.spec div:nth-child(3n+1), .spec div:nth-child(3n+2) { padding-right: 24px; border-right: 1px solid var(--line); }
+.spec div:nth-child(3n+2), .spec div:nth-child(3n) { padding-left: 24px; }
+.spec div:nth-last-child(-n+3) { border-bottom: none; }
+.spec span { font: 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.spec b { font: 800 26px/1 var(--sans); letter-spacing: -.02em; white-space: nowrap; }
+
+/* sections, numbered in display order */
+main { counter-reset: sec; }
+.sec { display: grid; grid-template-columns: 280px 1fr; border-bottom: 1px solid var(--rule); }
+.sec > .side { padding: 56px 32px 56px 0; border-right: 1px solid var(--rule); }
+.sec > .side .num { font: 800 54px/1 var(--sans); letter-spacing: -.04em; color: var(--red); }
+.sec > .side .num::before { counter-increment: sec; content: counter(sec, decimal-leading-zero); }
+.sec > .side .label { margin-top: 10px; }
+.sec > .main { padding: 56px 0 64px 48px; min-width: 0; }
+h2.big { font: 800 clamp(30px, 3.6vw, 46px)/1.02 var(--sans); letter-spacing: -.03em; margin: 0 0 16px; text-transform: uppercase; }
+.intro { color: var(--dim); font-size: 18px; max-width: 40em; margin: 0 0 40px; }
+.feature { display: block; padding: 32px 0; border-top: 1px solid var(--line); }
+.feature > div:first-child { max-width: 52em; margin-bottom: 24px; }
+.feature h3 { font: 700 20px/1.25 var(--sans); margin: 0 0 12px; }
+.feature p { color: #cfccc6; margin: 0 0 12px; font-size: 15.5px; }
+.feature ul { margin: 12px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.feature li { padding: 8px 0; border-bottom: 1px solid var(--line); color: var(--dim); font-size: 14.5px; }
+.feature li::before { content: "\2014  "; color: var(--red); }
+.grid4 { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+.grid4 figure { margin: 0; background: #000; padding: 8px 8px 6px; }
+.grid4 figcaption { font: 10px/1 var(--mono); letter-spacing: .14em; color: var(--faint); text-transform: uppercase; padding-top: 6px; }
+
+/* tables of models / engines */
+.models { width: 100%; border-collapse: collapse; border-top: 1px solid var(--rule); }
+.models th, .models td { text-align: left; vertical-align: top; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.models th { width: 160px; font: 11px/1.6 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); font-weight: normal; padding-right: 16px; }
+.models th em { display: block; font-style: normal; color: var(--faint); }
+.models td { font: 13px/1.9 var(--mono); letter-spacing: .04em; color: var(--text); }
+.models td span { white-space: nowrap; display: inline-block; }
+.models td span + span::before { content: "  /  "; color: var(--faint); white-space: pre; }
+.models .n { color: var(--red); }
+.engines { width: 100%; border-collapse: collapse; border-top: 1px solid var(--rule); }
+.engines th, .engines td { text-align: left; vertical-align: top; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.engines th { width: 170px; font: 700 12px/1.6 var(--mono); letter-spacing: .12em; color: var(--red); padding-right: 16px; }
+.engines td { color: #cfccc6; font-size: 15px; }
+.engines td small { display: block; font: 11px/1.7 var(--mono); letter-spacing: .1em; color: var(--faint); text-transform: uppercase; margin-top: 2px; }
+.note { color: var(--dim); font-size: 13px; margin-top: 14px; }
+
+/* editor shot */
+.shot { border: 1px solid var(--rule); }
+
+/* install */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.steps > div { padding: 22px 24px 24px 0; }
+.steps > div + div { padding-left: 24px; border-left: 1px solid var(--line); }
+.steps b { display: block; font: 800 34px/1 var(--sans); color: var(--red); letter-spacing: -.03em; margin-bottom: 12px; }
+.steps h3 { font: 700 13px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; margin: 0 0 10px; }
+.steps p { margin: 0; color: var(--dim); font-size: 15px; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0 0 36px; }
+.facts > div { padding: 22px 24px 22px 0; border-bottom: 1px solid var(--line); }
+.facts > div + div { padding-left: 24px; border-left: 1px solid var(--line); }
+.facts h4 { margin: 0 0 10px; font: 700 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; }
+.facts h4.red { color: var(--red); }
+.facts p, .facts td { color: var(--dim); font-size: 14px; margin: 0; }
+.facts table { border-collapse: collapse; width: 100%; }
+.facts td { padding: 3px 0; vertical-align: top; }
+.facts td:first-child { font: 11px/1.9 var(--mono); letter-spacing: .1em; color: var(--text); white-space: nowrap; padding-right: 12px; }
+
+/* source */
+pre { background: #000; border: 1px solid var(--rule); padding: 18px; overflow-x: auto; font: 13px/1.6 var(--mono); color: #e8e6e1; margin: 0 0 24px; }
+pre .c { color: var(--faint); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.two p { color: #cfccc6; margin: 0 0 14px; }
+.credits { color: var(--dim); font-size: 14px; border-top: 1px solid var(--line); padding-top: 16px; }
+.credits a { color: var(--dim); }
+
+footer .wrap { display: grid; grid-template-columns: 280px 1fr; }
+footer .side { padding: 28px 32px 48px 0; border-right: 1px solid var(--rule); }
+footer .main { padding: 28px 0 48px 48px; color: var(--dim); font-size: 13px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 30px; }
+footer a { color: var(--dim); }
+
+@media (max-width: 900px) {
+  .top nav { display: none; }
+  .top .wrap { justify-content: space-between; }
+  .logo { border-right: none; }
+  .hero .wrap, .statement .wrap, .sec, footer .wrap, .two { grid-template-columns: minmax(0, 1fr); }
+  .hero .copy, .statement .side, .sec > .side, footer .side { border-right: none; padding-right: 0; }
+  .hero .copy { padding: 36px 0 32px; }
+  .hero .panel { padding: 0 0 40px; }
+  .statement .side, .sec > .side { padding: 40px 0 0; }
+  .statement .body, .sec > .main, footer .main { padding: 20px 0 48px; }
+  .sec > .side { display: flex; align-items: baseline; gap: 16px; }
+  .sec > .side .num { font-size: 32px; }
+  .spec { grid-template-columns: 1fr 1fr; }
+  .spec div { padding-left: 0 !important; padding-right: 0 !important; border-right: none !important; border-bottom: 1px solid var(--line) !important; }
+  .spec div:nth-child(odd) { padding-right: 16px !important; border-right: 1px solid var(--line) !important; }
+  .spec div:nth-child(even) { padding-left: 16px !important; }
+  .steps, .facts { grid-template-columns: 1fr; }
+  .steps > div + div, .facts > div + div { padding-left: 0; border-left: none; border-top: 1px solid var(--line); }
+  .models th, .engines th { width: 110px; }
+  .grid4 { grid-template-columns: minmax(0, 1fr); }
+  .btn { min-width: 0; width: 100%; }
+  .ctas { align-items: stretch; }
+}
+</style>
+</head>
+<body data-fw="metamorph">
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="#"><i></i>VICTOR METAMORPH</a>
+  <nav>
+    <a data-fw="metamorph" href="#sound">Sound</a><a data-fw="metamorph" href="#modulation">Modulation</a><a data-fw="metamorph" href="#models">Models</a><a data-fw="metamorph" href="#editor">Editor</a>
+    <a data-fw="romulus" href="#bank">The bank</a><a data-fw="romulus" href="#engines">Engines</a><a data-fw="romulus" href="#shared">Shared</a>
+    <a href="#install">Install</a><a href="#source">Source</a>
+  </nav>
+  <a class="go" href="flash.html">Install</a>
+</div></header>
+
+<div class="picker"><div class="wrap">
+  <div class="lead"><h2>Choose a firmware</h2><span class="label">Same hardware, same interface, different sound engines</span></div>
+  <div class="fwpick" role="tablist" aria-label="Choose a firmware">
+    <button class="fw" role="tab" data-pick="metamorph" aria-selected="true">
+      <span class="fw-top"><span class="fw-no">01</span><span class="fw-state"></span></span>
+      <span class="splash" data-splash="metamorph" role="img" aria-label="Metamorph boot splash"></span>
+      <span class="fw-name">Metamorph</span>
+      <span class="fw-kind">Macro oscillator</span>
+      <span class="fw-list"><span>41 synthesis models: vector, wavetable, analog, FM, granular, physical</span><span>16-route modulation matrix, 4 LFOs, 4 envelopes</span><span>Sequencer, 8 filters, 8 delays, 4 reverbs</span><span>Browser editor with the engine built in</span></span>
+    </button>
+    <button class="fw" role="tab" data-pick="romulus" aria-selected="false">
+      <span class="fw-top"><span class="fw-no">02</span><span class="fw-state"></span></span>
+      <span class="splash" data-splash="romulus" role="img" aria-label="Romulus boot splash"></span>
+      <span class="fw-name">Romulus</span>
+      <span class="fw-kind">General MIDI ROMpler</span>
+      <span class="fw-list"><span>128 sampled instruments from any SoundFont you choose</span><span>13 sample engines: multisample, bent ROM, grains, vocoder</span><span>The same pages, matrix, sequencer and effects</span><span>Edits from the browser editor</span></span>
+    </button>
+  </div>
+  <p class="picker-note label">Install either one, and switch between them whenever you like. The page below follows your choice.</p>
+</div></div>
+
+<div class="hero"><div class="wrap">
+  <div class="copy" data-fw="metamorph">
+    <p class="label">Firmware 01 &mdash; Behringer Victor &mdash; MIT</p>
+    <h1>Meta&shy;morph</h1>
+    <p class="lede">Your Victor, rebuilt as a stereo macro oscillator: 41 synthesis models, a modulation matrix, motion-recorded LFOs and envelopes, a sequencer, filters and effects. Installed from a web page; Behringer's bootloader is never touched.</p>
+    <div class="ctas">
+      <a class="btn primary" href="flash.html">Install Metamorph</a>
+      <a class="btn" href="editor.html">Play it in your browser</a>
+      <a class="btn" href="manual/manual.html">Read the manual</a>
+    </div>
+    <p class="fine">Needs desktop Chrome or Edge and a USB cable. No other files required. Unofficial and unsupported: use at your own risk (see Install).</p>
+  </div>
+  <div class="panel" data-fw="metamorph">
+    <div class="oled"><img data-lcd src="manual/img/play.png" width="512" height="256" alt="PLAY page: the vector pad, the output waveform and VECTOR X/Y"></div>
+    <div class="caption"><span>PLAY &mdash; vector pad</span><span>128 &times; 64 OLED, real capture</span></div>
+    <div class="oled"><img data-lcd src="manual/img/mod.png" width="512" height="256" alt="MOD page: the modulation matrix grid"></div>
+    <div class="caption"><span>MOD &mdash; the matrix</span><span>16 routes, 67 destinations</span></div>
+  </div>
+
+  <div class="copy" data-fw="romulus">
+    <p class="label">Firmware 02 &mdash; Behringer Victor &mdash; MIT</p>
+    <h1>Romu&shy;lus</h1>
+    <p class="lede">Your Victor as a General MIDI ROMpler: 128 sampled instruments from any SoundFont, played through multisample vectors, a circuit-bent ROM bus, grains, time stretch and a vocoder, with Metamorph's modulation, sequencer and effects.</p>
+    <div class="ctas">
+      <a class="btn primary" href="flash.html">Install Romulus</a>
+      <a class="btn" href="manual/romulus-manual.html">Read the manual</a>
+      <a class="btn" href="#engines">See the engines</a>
+    </div>
+    <p class="fine">Needs desktop Chrome or Edge, a USB cable and a General MIDI SoundFont (.sf2). The flasher builds the sample bank in your browser.</p>
+  </div>
+  <div class="panel" data-fw="romulus">
+    <div class="readout" aria-label="Example sample bank">
+      <div class="row"><span>SOURCE</span><span>2 MB GM SOUNDFONT</span></div>
+      <div class="row"><span>PROGRAMS</span><span>128 (GM BANK 0)</span></div>
+      <div class="row"><span>ZONES / SAMPLES</span><span>819 / 323</span></div>
+      <div class="row"><span>AUDIO</span><span>16-BIT 44.1 KHZ MONO</span></div>
+      <div class="row"><span>IN FLASH</span><span>1,315,858 BYTES</span></div>
+      <div class="row"><span>PLAYBACK</span><span>8-POINT SINC</span></div>
+      <div class="row"><span>ENGINES</span><span>13 SAMPLE + 9 SYNTH</span></div>
+    </div>
+    <div class="caption"><span>Example bank</span><span>larger SoundFonts: halve the sample rate</span></div>
+  </div>
+</div></div>
+
+<div class="statement"><div class="wrap">
+  <div class="side">
+    <span class="label red">Fair warning</span>
+    <h2>This is a lot.</h2>
+  </div>
+  <div class="body">
+    <p>These firmwares have more in them than any one instrument needs, maybe too much. I wanted to push this hardware to its edges and find out what it could do. The goal was never a polished, carefully minimal instrument; it was a <strong>multifunction tool and generator</strong>: one module that can be a wavetable voice, a sample player, a drone machine, a granular cloud, a modulation source, a sequencer or a CV generator, depending on the patch.</p>
+    <p>So there are dozens of models, 16 pages, a 16-route matrix, four LFOs, four envelopes, eight filter types, eight delays, four reverbs, and stereo outputs that double as CV. Some corners are rough, and some features exist simply because they could.</p>
+    <p>Honing it into something focused is up to whoever picks it up next. The complete source is open: take it apart, strip it down to one perfect idea, or build a completely new firmware on the drivers. It's out in the open now.</p>
+    <span class="go-wild">Go wild.</span>
+  </div>
+</div></div>
+
+<main class="wrap">
+  <div class="spec" data-fw="metamorph">
+    <div><span>Synthesis models</span><b>41</b></div>
+    <div><span>Modulation destinations</span><b>67</b></div>
+    <div><span>LFOs / envelopes</span><b>4 / 4</b></div>
+    <div><span>Sequencer / arp steps</span><b>16</b></div>
+    <div><span>Quantizer scales</span><b>32</b></div>
+    <div><span>Patches / factory</span><b>64 / 50</b></div>
+  </div>
+  <div class="spec" data-fw="romulus">
+    <div><span>GM programs</span><b>128</b></div>
+    <div><span>Sample engines</span><b>13</b></div>
+    <div><span>Synth models</span><b>9</b></div>
+    <div><span>Sample memory</span><b>1.3 MB</b></div>
+    <div><span>Quantizer scales</span><b>32</b></div>
+    <div><span>Patch slots</span><b>32</b></div>
+  </div>
+
+  <!-- ================= Metamorph ================= -->
+  <div class="sec" id="sound" data-fw="metamorph">
+    <div class="side"><div class="num"></div><div class="label">Sound</div></div>
+    <div class="main">
+      <h2 class="big">One voice, many ways of making it.</h2>
+      <p class="intro">Every model is played with the same four macro controls (TIMBRE, COLOR, X and Y), so modulation, presets and your hands carry across all of them. Everything is stereo, from the model to the reverb tail.</p>
+      <div class="feature">
+        <div>
+          <h3>Vector synthesis, and far beyond</h3>
+          <p>It starts where the Victor starts: four wave families at the corners of the joystick, Prophet VS style, now with per-wave tuning and a 126-wave bank grouped into families that SCAN morphs through from dark to bright.</p>
+          <p>From there: analog and supersaw stacks, wavefolders, through-zero FM, phase distortion, additive swarms, formants and VOSIM, granular clouds, Karplus&ndash;Strong strings, a glitchy dual waveguide, and D-50-style linear arithmetic. Mutable Instruments' Plaits engines and Braids oscillators load from flash as add-on models.</p>
+        </div>
+        <div class="grid4">
+          <figure><img data-lcd src="manual/img/model.png" alt="MODEL page"><figcaption>Model</figcaption></figure>
+          <figure><img data-lcd src="manual/img/model_tuning.png" alt="Per-wave tuning"><figcaption>Wave tuning</figcaption></figure>
+          <figure><img data-lcd src="manual/img/scope_wav.png" alt="Waveform scope"><figcaption>Scope: wave</figcaption></figure>
+          <figure><img data-lcd src="manual/img/scope_spc.png" alt="Spectrum scope"><figcaption>Scope: spectrum</figcaption></figure>
+        </div>
+      </div>
+      <div class="feature">
+        <div>
+          <h3>A full stereo signal chain</h3>
+          <p>After the model: a filter with eight types (12 dB low-pass, ladder, band-pass, high-pass, notch, formant, comb and phaser), then chorus, a delay with eight characters (digital, BBD, tape, ping-pong, multitap, reverse, stutter and shimmer), a plate reverb in four voicings, and a compressor or look-ahead limiter.</p>
+          <ul><li>X OUT and Y OUT carry true stereo, or any modulation as CV</li><li>MORPH crossfades any two patches, and is itself modulatable</li></ul>
+        </div>
+        <div class="grid4">
+          <figure><img data-lcd src="manual/img/flt.png" alt="Filter page"><figcaption>Filter</figcaption></figure>
+          <figure><img data-lcd src="manual/img/dly.png" alt="Delay page"><figcaption>Delay</figcaption></figure>
+          <figure><img data-lcd src="manual/img/vrb.png" alt="Reverb page"><figcaption>Reverb</figcaption></figure>
+          <figure><img data-lcd src="manual/img/dyn.png" alt="Dynamics page"><figcaption>Dynamics</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec" id="modulation" data-fw="metamorph">
+    <div class="side"><div class="num"></div><div class="label">Modulation</div></div>
+    <div class="main">
+      <h2 class="big">Everything moves everything.</h2>
+      <p class="intro">The joystick, both knobs, every input jack, four LFOs, four envelopes and the sequencer can drive any of 67 destinations, through a 16-route matrix you can read at a glance.</p>
+      <div class="feature">
+        <div>
+          <h3>Assign by touch</h3>
+          <p>Hold Y/MOD on any parameter and move a control: that control now drives it. The matrix page draws every route as a grid of depths, and a tidy-up menu keeps it from turning into spaghetti.</p>
+          <p>Inputs get their own conditioning (level, polarity, response curve, smoothing and offset), so a wobbly CV can be tamed before it reaches the sound.</p>
+        </div>
+        <div class="grid4">
+          <figure><img data-lcd src="manual/img/assign.png" alt="ASSIGN"><figcaption>Assign</figcaption></figure>
+          <figure><img data-lcd src="manual/img/route_editor.png" alt="Route editor"><figcaption>Route</figcaption></figure>
+          <figure><img data-lcd src="manual/img/io.png" alt="I/O page"><figcaption>Inputs</figcaption></figure>
+          <figure><img data-lcd src="manual/img/tidy.png" alt="Tidy routes"><figcaption>Tidy routes</figcaption></figure>
+        </div>
+      </div>
+      <div class="feature">
+        <div>
+          <h3>Record a gesture, keep it forever</h3>
+          <p>Any LFO or envelope can record a joystick movement and play it back: looping at any speed, or once per gate. The gesture is saved with the patch.</p>
+          <p>The 16-step sequencer and arpeggiator run from their own clock, from GATE IN or from MIDI clock, and quantize to 32 scales, from the church modes to ragas, gamelan, bagpipes and microtonal tunings.</p>
+        </div>
+        <div class="grid4">
+          <figure><img data-lcd src="manual/img/lfo.png" alt="LFO page"><figcaption>LFO</figcaption></figure>
+          <figure><img data-lcd src="manual/img/env.png" alt="Envelope page"><figcaption>Envelope</figcaption></figure>
+          <figure><img data-lcd src="manual/img/seq.png" alt="Sequencer page"><figcaption>Sequencer</figcaption></figure>
+          <figure><img data-lcd src="manual/img/seq_steps.png" alt="Sequencer steps"><figcaption>Steps</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec" id="models" data-fw="metamorph">
+    <div class="side"><div class="num"></div><div class="label">Models</div></div>
+    <div class="main">
+      <h2 class="big">41 models in eight families.</h2>
+      <p class="intro">Native models (in red) were written for this firmware. The rest are Mutable Instruments engines, running on hardware they were never meant for.</p>
+      <table class="models">
+        <tr><th>Wavetable<em>5</em></th><td><span class="n">VECTOR</span><span class="n">SCAN</span><span>WAVETABLE</span><span>WAVE TERRAIN</span><span>WAVE MORPH</span></td></tr>
+        <tr><th>Analog<em>7</em></th><td><span class="n">ANALOG</span><span>VIRTUAL ANALOG</span><span class="n">SUPERSAW</span><span>SAW SQUARE</span><span class="n">NOTCHED SAW</span><span>SUB OSC</span><span>DUAL SYNC</span></td></tr>
+        <tr><th>FM / phase<em>6</em></th><td><span class="n">FM</span><span>TWO OP FM</span><span>RAW FM</span><span>PHASE DISTORT</span><span>PHASE WEAVE</span><span>RING MOD</span></td></tr>
+        <tr><th>Shaping<em>4</em></th><td><span class="n">FOLD</span><span>WAVEFOLDER</span><span class="n">COMPLEX OSC</span><span>TOY OSC</span></td></tr>
+        <tr><th>Additive<em>4</em></th><td><span>HARMONICS</span><span>HARMONIC OSC</span><span>SWARM</span><span>PHASE FLOCK</span></td></tr>
+        <tr><th>Vocal<em>5</em></th><td><span>VOWEL</span><span>VOSIM</span><span class="n">CHOIR</span><span>GRAIN FORMANT</span><span>PULSAR</span></td></tr>
+        <tr><th>Granular<em>5</em></th><td><span>GRAIN CLOUD</span><span>GLISSON</span><span>PARTICLE BURST</span><span>PARTICLES</span><span>FILTER NOISE</span></td></tr>
+        <tr><th>Physical / LA<em>5</em></th><td><span class="n">STRING</span><span>PLUCKED</span><span>REED PIPE</span><span class="n">TWIN GUIDE</span><span class="n">LA</span></td></tr>
+      </table>
+      <p class="note">LA can add PCM attacks from dumps of your own Roland D-50 ROMs; without them it plays its synthesized part.</p>
+    </div>
+  </div>
+
+  <div class="sec" id="editor" data-fw="metamorph">
+    <div class="side"><div class="num"></div><div class="label">Editor</div></div>
+    <div class="main">
+      <h2 class="big">The same engine, in your browser.</h2>
+      <p class="intro">The firmware's own C code, compiled to WebAssembly, runs in the editor: edit every parameter, route and generator with the mouse while the module follows along, or play and build patches with no Victor at all and load them later.</p>
+      <div class="shot"><img src="img/editor-play.png" alt="The Metamorph editor's Play page: scope, modulation meters, performance controls and a joystick pad" loading="lazy"></div>
+      <p style="margin:24px 0 0"><a class="btn" href="editor.html">Open the editor</a></p>
+    </div>
+  </div>
+
+  <!-- ================= Romulus ================= -->
+  <div class="sec" id="bank" data-fw="romulus">
+    <div class="side"><div class="num"></div><div class="label">The bank</div></div>
+    <div class="main">
+      <h2 class="big">Any SoundFont, in the module.</h2>
+      <p class="intro">Choose a General MIDI SoundFont in the flasher. It is converted in your browser: the 128 programs of GM bank 0, flattened into self-contained zones and written to the Victor's flash.</p>
+      <div class="feature">
+        <div>
+          <h3>Real multisamples</h3>
+          <p>Each note uses the SoundFont's own zones: key splits, velocity layers and stacked layers (up to three per note), each with its SF2 volume envelope, root key, tuning and loop. Samples play through 8-point windowed-sinc interpolation, so notes far below the recorded pitch stay clean.</p>
+          <p>Programs are chosen with DATA from a named list, or by MIDI Program Change.</p>
+        </div>
+        <div>
+          <h3>What fits</h3>
+          <p>About 1.3 MB of 16-bit mono sample data. A 2 MB GM SoundFont fills it with all 128 programs; for larger ones, the flasher can halve every sample rate with a windowed-sinc low-pass first.</p>
+          <ul><li>Drum kits (bank 128), filters, modulators and pan are not used</li><li>Stereo pairs play their left channel; the Victor's MIX OUT is mono</li><li>A new SoundFont means installing again; firmware updates keep the bank</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec" id="engines" data-fw="romulus">
+    <div class="side"><div class="num"></div><div class="label">Engines</div></div>
+    <div class="main">
+      <h2 class="big">Thirteen ways to play a sample.</h2>
+      <p class="intro">Every engine uses the same four macro controls as Metamorph. The ROM engines keep the SoundFont's envelopes; the experimental ones treat the samples as raw material.</p>
+      <table class="engines">
+        <tr><th>MONOROM</th><td>One GM program, with its splits, layers and envelopes.<small>Start &middot; tone &middot; attack &middot; release</small></td></tr>
+        <tr><th>MULTIROM</th><td>Four programs on every note, mixed by the joystick like VECTOR, each with coarse and fine tuning.<small>Start &middot; tone &middot; vector X / Y</small></td></tr>
+        <tr><th>VARIROM</th><td>The samples as an oscillator core: plays the attack once, then loops a window that moves through the sample.<small>Smooth &middot; tone &middot; position &middot; length</small></td></tr>
+        <tr><th>MULTIVARI</th><td>VARIROM with four parts mixed by the joystick.<small>Position &middot; tone &middot; vector X / Y</small></td></tr>
+        <tr><th>BENT</th><td>The sample read through an emulated, circuit-bent mask-ROM bus: patched address lines, clock stutter and data bleed, swept mildest first.<small>Route &middot; tone &middot; clock &middot; data</small></td></tr>
+        <tr><th>GRAIN</th><td>Eight stereo grains scattered through the sample, forwards or reversed.<small>Position &middot; size &middot; density &middot; scatter</small></td></tr>
+        <tr><th>TIME</th><td>Time stretch, from as recorded to frozen, with pitch kept separate.<small>Stretch &middot; size &middot; start &middot; jitter</small></td></tr>
+        <tr><th>GM WAVES</th><td>Each program's loop as a single-cycle wavetable, four of them in a vector.<small>Scan &middot; tone &middot; vector X / Y</small></td></tr>
+        <tr><th>RESONATOR</th><td>The sample excites a Karplus&ndash;Strong string, from a pluck to a bow.<small>Damping &middot; brightness &middot; exciter &middot; inharmonic</small></td></tr>
+        <tr><th>ROMFM</th><td>Through-zero FM of the sample's read position, by a sine or a second sample.<small>Index &middot; ratio &middot; mod wave &middot; feedback</small></td></tr>
+        <tr><th>VINTAGE</th><td>The converter chains of classic samplers: MPC60, SP-1200, Emulator II, Fairlight, Mirage, an 11 kHz PC card and an 8 kHz phone line.<small>Machine &middot; drive &middot; rate &middot; age</small></td></tr>
+        <tr><th>ENSEMBLE</th><td>Six detuned copies spread in stereo, or stacked into chords.<small>Detune &middot; mix &middot; spread &middot; chord</small></td></tr>
+        <tr><th>VOCODER</th><td>A 14-band vocoder: one sample is the voice, a saw or a second sample the carrier.<small>Shift &middot; sibilance &middot; carrier &middot; release</small></td></tr>
+      </table>
+      <p class="note">Also included from Metamorph: ANALOG, SUPERSAW, NOTCHED SAW, FOLD, COMPLEX OSC, FM, STRING, TWIN GUIDE and CHOIR, with generated waves in place of the wave bank.</p>
+    </div>
+  </div>
+
+  <div class="sec" id="shared" data-fw="romulus">
+    <div class="side"><div class="num"></div><div class="label">Shared</div></div>
+    <div class="main">
+      <h2 class="big">Everything else is Metamorph.</h2>
+      <p class="intro">The pages, the 16-route modulation matrix, four LFOs and envelopes with motion recording, the sequencer and arpeggiator, the filter, chorus, delay, reverb and dynamics, MIDI learn and USB updates all work exactly as in Metamorph, and the Metamorph manual covers them.</p>
+      <div class="feature">
+        <div>
+          <h3>Additions</h3>
+          <ul><li>TONE: a tilt EQ around 1 kHz, &plusmn;15 dB</li><li>32 quantizer scales, also used by the sequencer</li><li>GATE IN = TRIGGER for short pulses: sample envelopes play out in full</li><li>32 patch slots, two copies each</li></ul>
+        </div>
+        <div class="grid4">
+          <figure><img data-lcd src="manual/img/mod.png" alt="MOD page"><figcaption>Matrix</figcaption></figure>
+          <figure><img data-lcd src="manual/img/lfo.png" alt="LFO page"><figcaption>LFO</figcaption></figure>
+          <figure><img data-lcd src="manual/img/flt.png" alt="Filter page"><figcaption>Filter</figcaption></figure>
+          <figure><img data-lcd src="manual/img/seq_steps.png" alt="Sequencer steps"><figcaption>Sequencer</figcaption></figure>
+        </div>
+      </div>
+      <p class="note">The browser editor and its built-in engine are made for Metamorph.</p>
+    </div>
+  </div>
+
+  <!-- ================= Both ================= -->
+  <div class="sec" id="install">
+    <div class="side"><div class="num"></div><div class="label">Install</div></div>
+    <div class="main">
+      <h2 class="big">From a web page, in minutes.</h2>
+      <div class="notice"><h3>At your own risk &mdash; no warranty, no support</h3><p>This firmware is experimental and comes without any warranty. Flashing can fail and can leave a module unusable (&ldquo;bricked&rdquo;), and it may void your warranty. Nobody involved accepts responsibility for damaged, bricked or misbehaving devices, or for lost patches or data. No support is offered: please do not expect help with a bricked module, troubleshooting or replies of any kind. Behringer&rsquo;s bootloader is not modified, which normally leaves their own updater available for reinstalling, but that is not guaranteed. This project is not affiliated with Behringer / Music Tribe: do not contact them about it.</p></div>
+      <p class="intro">The flasher does everything in the browser: it builds the images, puts the Victor into Behringer's own updater and writes them. Nothing is uploaded anywhere.</p>
+      <div class="steps">
+        <div><b>1</b><h3>Connect</h3><p>Plug the Victor into a computer by USB and open the flasher in desktop Chrome or Edge.</p></div>
+        <div data-fw="metamorph"><b>2</b><h3>Choose</h3><p>Metamorph. Optionally add dumps of your own D-50 ROMs for the LA model.</p></div>
+        <div data-fw="romulus"><b>2</b><h3>Choose</h3><p>Romulus and a General MIDI SoundFont; the page builds the sample bank.</p></div>
+        <div><b>3</b><h3>Install</h3><p>The page puts the module into update mode and writes the firmware. Later updates go over USB MIDI and keep your patches.</p></div>
+      </div>
+      <div class="facts">
+        <div><h4>Boot buttons</h4><table>
+          <tr><td>NONE</td><td>Metamorph or Romulus</td></tr>
+          <tr><td>SAVE</td><td>Behringer's firmware, if kept at install</td></tr>
+          <tr><td>X/MOD+SAVE</td><td>Behringer's updater, to reinstall</td></tr></table></div>
+        <div><h4>Switching and going back</h4><p>Switch between Metamorph and Romulus at any time with the flasher. Behringer's bootloader is not modified, so the original firmware can normally be put back with Behringer's V1.06 update files (not guaranteed).</p></div>
+        <div><h4 class="red">Before you start</h4><p>Installing erases the module's external flash; back up patches first (the flasher can). Unofficial, no warranty, no support: see the notice above.</p></div>
+      </div>
+      <a class="btn primary" href="flash.html">Open the flasher</a>
+    </div>
+  </div>
+
+  <div class="sec" id="source">
+    <div class="side"><div class="num"></div><div class="label">Source</div></div>
+    <div class="main">
+      <h2 class="big">Take it. Change it. Make it yours.</h2>
+      <div class="two">
+        <div>
+          <p>Everything is here: both firmwares, the drivers and startup for the Victor's STM32H750, the boot selector, the browser engine, the flasher, and the hardware notes (pins, flash and EEPROM maps, clocks). MIT licensed.</p>
+          <p>Strip either firmware down to the one idea you love, build a sequencer firmware on the drivers, or start from nothing with a working, documented board support package.</p>
+          <p style="margin-top:22px"><a class="btn" id="repo" href="#source">Source code on GitHub</a></p>
+        </div>
+        <div>
+          <pre><span class="c"># Python 3 + arm-none-eabi-gcc</span>
+python devkit/build.py metamorph/firmware
+python devkit/build.py romulus/firmware
+<span class="c"># then: flasher, "Use my own build"</span>
+
+<span class="c"># model packages, editor engine, release files</span>
+python tools/fetch_third_party.py
+python tools/build_release.py</pre>
+          <p class="credits">Built on the work of others: Plaits, Braids, Rings and stmlib by &Eacute;milie Gillet / <a href="https://github.com/pichenettes/eurorack">Mutable Instruments</a>; <a href="https://github.com/lylepmills/eurorack">Palette</a> engines by Lyle Mills; the Symbiote reverb by <a href="https://github.com/leandrob13/eurorack">Leandro B</a>; waves from <a href="https://github.com/KristofferKarlAxelEkstrand/AKWF-FREE">AKWF-FREE</a> (CC0); fonts from <a href="https://github.com/mcer12/PixelFonts">PixelFonts</a>. All MIT unless noted.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <div class="side"><span class="label">Victor Metamorph</span></div>
+  <div class="main">
+    <span>Independent, unofficial firmware, provided as is: no warranty, no support, use at your own risk. Not made, endorsed or supported by Behringer / Music Tribe. Behringer and Victor are their trademarks, used only to name the hardware.</span>
+    <span><a href="flash.html">Flasher</a> &middot; <a href="editor.html">Editor</a> &middot; <a href="manual/manual.html">Metamorph manual</a> &middot; <a href="manual/romulus-manual.html">Romulus manual</a> &middot; <a href="manual/print/">PDFs and print booklets</a></span>
+  </div>
+</div></footer>
+
+<script src="lcd.js"></script>
+<script>
+/* Firmware selector: Metamorph by default, #romulus selects Romulus. */
+(() => {
+  const picks = document.querySelectorAll('[data-pick]');
+  const set = (fw, scroll) => {
+    document.body.dataset.fw = fw;
+    picks.forEach(p => p.setAttribute('aria-selected', p.dataset.pick === fw ? 'true' : 'false'));
+    document.title = fw === 'romulus' ? 'Romulus: General MIDI ROMpler firmware for the Behringer Victor' : 'Victor Metamorph and Romulus: open-source custom firmware for the Behringer Victor';
+    if (window.Splash) Splash.select(fw, scroll !== false);   /* a click plays the boot animation; arriving by link does not need to */
+    if (scroll === false) return;
+    history.replaceState(null, '', fw === 'romulus' ? '#romulus' : location.pathname + location.search);
+  };
+  picks.forEach(p => p.addEventListener('click', () => set(p.dataset.pick)));
+  picks.forEach(p => p.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { const o = p.dataset.pick === 'metamorph' ? 'romulus' : 'metamorph'; set(o); document.querySelector('[data-pick="' + o + '"]').focus(); }
+  }));
+  const fromHash = () => {
+    const h = location.hash.slice(1);
+    if (h === 'romulus' || ['bank', 'engines', 'shared'].includes(h)) set('romulus', false);
+    else if (['sound', 'modulation', 'models', 'editor'].includes(h)) set('metamorph', false);
+  };
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+})();
+/* On GitHub Pages (user.github.io/repo/), link the repository. */
+(() => {
+  const a = document.getElementById('repo'), h = location.hostname;
+  if (h.endsWith('.github.io')) {
+    const user = h.slice(0, -'.github.io'.length), repo = location.pathname.split('/').filter(Boolean)[0];
+    a.href = `https://github.com/${user}/${repo || user + '.github.io'}`;
+  } else a.textContent = 'Source: this site’s repository';
+})();
+</script>
+</body>
+</html>

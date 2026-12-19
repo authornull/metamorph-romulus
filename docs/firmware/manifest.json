@@ -1,0 +1,270 @@
+{
+ "metamorph": {
+  "file": "metamorph.bin",
+  "version": "0.4.14",
+  "bytes": 188616,
+  "sha256": "33f22006719dd94ea7f3cd94d4cb926e8618afff717331830222a75ece7c616a",
+  "overlays": [
+   {
+    "name": "plaits_va",
+    "file": "overlays/plaits_va.pkg",
+    "start": 1835008,
+    "end": 1843200,
+    "bytes": 5896,
+    "sha256": "e63e9e708d047c03df35ea5f3a9ff5def3d7bbc4f1f90facc8ff987bd5b53e68"
+   },
+   {
+    "name": "vosim",
+    "file": "overlays/vosim.pkg",
+    "start": 1851392,
+    "end": 1859584,
+    "bytes": 8188,
+    "sha256": "87387fa9167999d49539c94f469ae2893384234715a409ae645fb18dd0d1b7ae"
+   },
+   {
+    "name": "vowel",
+    "file": "overlays/vowel.pkg",
+    "start": 1859584,
+    "end": 1867776,
+    "bytes": 5644,
+    "sha256": "2b0e27fb9ab2fea7c77e2ed2fdd51dd3e913d145539e378f6a8539a0ce2410b0"
+   },
+   {
+    "name": "glisson",
+    "file": "overlays/glisson.pkg",
+    "start": 1867776,
+    "end": 1875968,
+    "bytes": 7844,
+    "sha256": "aa60ede2b77ccecb1fd1f3adcf0196a79e8a909890fec2cd94a9d4e64c23dd85"
+   },
+   {
+    "name": "raw_fm",
+    "file": "overlays/raw_fm.pkg",
+    "start": 1875968,
+    "end": 1884160,
+    "bytes": 7376,
+    "sha256": "657763b95b5f7993d1f3a9d87378c1e19ebd6e35aa5660c92259126e4d8178ae"
+   },
+   {
+    "name": "ring_mod",
+    "file": "overlays/ring_mod.pkg",
+    "start": 1884160,
+    "end": 1892352,
+    "bytes": 7204,
+    "sha256": "f96fd065c31104a76fc41a844df61aea32988c24ebba2554e5fbc789aa4f7894"
+   },
+   {
+    "name": "toy",
+    "file": "overlays/toy.pkg",
+    "start": 1892352,
+    "end": 1900544,
+    "bytes": 4268,
+    "sha256": "55fdc9f008ef00928bbf80c82b84ad4da69aeac290586c5093fb4362ac7a9edb"
+   },
+   {
+    "name": "saw_square",
+    "file": "overlays/saw_square.pkg",
+    "start": 1900544,
+    "end": 1908736,
+    "bytes": 4520,
+    "sha256": "554470cc2801faa5d694cafd0021b6b6c2d6d44aa76baf3b2392c8fa2b4cbe23"
+   },
+   {
+    "name": "dual_sync",
+    "file": "overlays/dual_sync.pkg",
+    "start": 1908736,
+    "end": 1916928,
+    "bytes": 4980,
+    "sha256": "b6d92ad06c48214f1961e85ed8a92ebdfd5966c5faf25ad7a551b3b633c71d5e"
+   },
+   {
+    "name": "fold",
+    "file": "overlays/fold.pkg",
+    "start": 1916928,
+    "end": 1929216,
+    "bytes": 9192,
+    "sha256": "12d7733e82f3ccc9a8ea922926f733ee50d26e3b7703678e0729bdce5f3fea06"
+   },
+   {
+    "name": "sub_oscillator",
+    "file": "overlays/sub_oscillator.pkg",
+    "start": 1929216,
+    "end": 1937408,
+    "bytes": 4760,
+    "sha256": "80d10f7ed52f77faa89872b64c4beb2da4e008922265fac96c0800975ecc7b30"
+   },
+   {
+    "name": "phase_weave",
+    "file": "overlays/phase_weave.pkg",
+    "start": 1937408,
+    "end": 1945600,
+    "bytes": 7216,
+    "sha256": "1880668bbf26254d805bd269402998eb201e11c9abb4286e795a1eb6982928fd"
+   },
+   {
+    "name": "pulsar",
+    "file": "overlays/pulsar.pkg",
+    "start": 1945600,
+    "end": 1953792,
+    "bytes": 6672,
+    "sha256": "d44fff720c35d38ffd7aba3683f0db5c6db5ee3c0d4f6ab11e1d20af457c9afc"
+   },
+   {
+    "name": "harmonics",
+    "file": "overlays/harmonics.pkg",
+    "start": 1953792,
+    "end": 1961984,
+    "bytes": 6820,
+    "sha256": "c8cf720cf94b4c023f0d5a9e09787a65a1635ba6170463cff26150eb11da9c39"
+   },
+   {
+    "name": "morph",
+    "file": "overlays/morph.pkg",
+    "start": 1961984,
+    "end": 1974272,
+    "bytes": 8576,
+    "sha256": "57ec57674ff1087c4a6f84a7a20a25e20ad5dfd84b9f52c78b0c830d4f5afb33"
+   },
+   {
+    "name": "granular_cloud",
+    "file": "overlays/granular_cloud.pkg",
+    "start": 1974272,
+    "end": 1982464,
+    "bytes": 7216,
+    "sha256": "4cac45a2b4cf0fc34fd9adaef30061c4d41fad95c7a4d81bf4d5eab3d84feb6c"
+   },
+   {
+    "name": "particle_burst",
+    "file": "overlays/particle_burst.pkg",
+    "start": 1982464,
+    "end": 1986560,
+    "bytes": 2892,
+    "sha256": "4476fa50d3aca637f95e8f9a6792e601e08d3505684f4ac54502436cb094d352"
+   },
+   {
+    "name": "phase_flock",
+    "file": "overlays/phase_flock.pkg",
+    "start": 1986560,
+    "end": 1994752,
+    "bytes": 7496,
+    "sha256": "d3d58f089191a4ba3bd7ab7a45341fd4b70bc6bcaa89c9b497e4b00537c15147"
+   },
+   {
+    "name": "reed_pipe",
+    "file": "overlays/reed_pipe.pkg",
+    "start": 1994752,
+    "end": 2002944,
+    "bytes": 4940,
+    "sha256": "886d8a7eb23ea5a9e95fe07ac2b4af2ee174536a6ee33b56d8a752f5a5b8e903"
+   },
+   {
+    "name": "plucked",
+    "file": "overlays/plucked.pkg",
+    "start": 2002944,
+    "end": 2011136,
+    "bytes": 6504,
+    "sha256": "7e8e32a4ba0f62f5684545a0b90c1c32520caf6b89b3e4b464ca64af92f78fbc"
+   },
+   {
+    "name": "stock_fm",
+    "file": "overlays/stock_fm.pkg",
+    "start": 2011136,
+    "end": 2019328,
+    "bytes": 7208,
+    "sha256": "1070b8dff7e9452449b2ec5b857a9dc191e72d7cd74191ccd6cf1461e0277384"
+   },
+   {
+    "name": "stock_grain",
+    "file": "overlays/stock_grain.pkg",
+    "start": 2019328,
+    "end": 2027520,
+    "bytes": 7884,
+    "sha256": "eb9ec6c8fa80c4fb59d694664f944c7e81f991e9add1fd306bbcccab52449e13"
+   },
+   {
+    "name": "stock_additive",
+    "file": "overlays/stock_additive.pkg",
+    "start": 2027520,
+    "end": 2035712,
+    "bytes": 7268,
+    "sha256": "be1aa807e62cc008f9233ad0d95e2ed721cb72c860842cfa1000e68e8a4b48a2"
+   },
+   {
+    "name": "stock_swarm",
+    "file": "overlays/stock_swarm.pkg",
+    "start": 2035712,
+    "end": 2043904,
+    "bytes": 7324,
+    "sha256": "b41cd4faf96cf4570babc847ccd332cd6568257716c97fef6df57caa9378d7d1"
+   },
+   {
+    "name": "stock_noise",
+    "file": "overlays/stock_noise.pkg",
+    "start": 2043904,
+    "end": 2052096,
+    "bytes": 4640,
+    "sha256": "663a087a2ecba804707e5d660c7e1eac389661f0f53d4b024349bfdc6e47fc37"
+   },
+   {
+    "name": "stock_particle",
+    "file": "overlays/stock_particle.pkg",
+    "start": 2052096,
+    "end": 2060288,
+    "bytes": 5144,
+    "sha256": "17ed630e091aa0849ed19bace342d8c6dd7b9b7d18a07d1c966e844a86cddc68"
+   },
+   {
+    "name": "stock_wavetable",
+    "file": "overlays/stock_wavetable.pkg",
+    "start": 2060288,
+    "end": 2072576,
+    "bytes": 4612,
+    "sha256": "32e44943d1847d183c59808b0bc032cb5177806710c6b59b2f3bb3c6da51c4d5"
+   },
+   {
+    "name": "stock_phase_distortion",
+    "file": "overlays/stock_phase_distortion.pkg",
+    "start": 2072576,
+    "end": 2084864,
+    "bytes": 8572,
+    "sha256": "461c6605c17368fbf25f87c9e4edd74235a185269adf3bf0a2a49197ef012320"
+   },
+   {
+    "name": "stock_wave_terrain",
+    "file": "overlays/stock_wave_terrain.pkg",
+    "start": 2084864,
+    "end": 2093056,
+    "bytes": 7424,
+    "sha256": "7d140901903e1b80e328dfb0a55d94ee45bc61b8ad33a36bbd6d4d1939023811"
+   }
+  ],
+  "waves": {
+   "file": "waves.bin",
+   "at": 264200,
+   "bytes": 258048,
+   "sha256": "b35f920969d60d8a23e79870ac4b6c665a4a4c61c2bc2f8c95a385e57a9f06a5"
+  },
+  "wave_names": {
+   "file": "wave-names.bin",
+   "at": 71564,
+   "bytes": 1386,
+   "sha256": "7b7f417532e2c610ce5daead214693460459e853e08106c1fa23937d62d5d947"
+  }
+ },
+ "romulus": {
+  "file": "romulus.bin",
+  "version": "R0.4.2",
+  "bytes": 193956,
+  "sha256": "00a4d7cc24043bed8070de35cdd591f0b3fba74497dd57cada3a4224cc8fbe7e"
+ },
+ "selector": {
+  "file": "selector-patch.bin",
+  "bytes": 912,
+  "sha256": "3aaed4b0923ddf902901efaa812574ba1087fdc4ffbe623c1a41a9141246a1f5"
+ },
+ "selector_nostock": {
+  "file": "selector-nostock.bin",
+  "bytes": 77744,
+  "sha256": "8e969a95c4a6e89f92485e6957abbec4c372c7619a2953903c5b1d0c51166acf"
+ }
+}

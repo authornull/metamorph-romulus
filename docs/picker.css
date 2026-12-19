@@ -1,0 +1,33 @@
+/* Firmware picker shared by index.html and editor.html. Each page defines
+   --hl (highlight), --pk-bg (selected panel), --rule, --line, --dim, --faint,
+   --text, --mono and --sans. */
+.fwpick { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--rule); }
+.fw { overflow: hidden; appearance: none; background: none; border: none; border-top: 4px solid transparent; border-radius: 0; color: var(--dim); text-align: left;
+      cursor: pointer; padding: 18px 24px 26px; font: inherit; letter-spacing: 0; display: block; min-width: 0; }
+.fw + .fw { border-left: 1px solid var(--rule); }
+.fw-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+.fw-no { font: 800 30px/1 var(--sans); letter-spacing: -.03em; color: var(--faint); }
+.fw-state { font: 11px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--faint); }
+.fw-state::before { content: "Choose"; }
+.splash { display: block; aspect-ratio: 2 / 1; background: #050506; border: 1px solid var(--rule); opacity: .5; transition: opacity .15s; overflow: hidden; }
+.splash.lcd { aspect-ratio: auto; position: relative; }
+.fw-name { display: block; font: 800 clamp(30px, 4.6vw, 56px)/.92 var(--sans); letter-spacing: -.045em; text-transform: uppercase; margin-top: 20px; color: var(--text); }
+.fw-kind { display: block; font: 11px/1.4 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--faint); margin: 10px 0 16px; }
+.fw-list { display: block; border-bottom: 1px solid var(--line); }
+.fw-list span { display: block; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14.5px; line-height: 1.4; }
+.fw[aria-selected="true"] { border-top-color: var(--hl); background: var(--pk-bg); color: #cfccc6; }
+.fw[aria-selected="true"] .fw-no, .fw[aria-selected="true"] .fw-state { color: var(--hl); }
+.fw[aria-selected="true"] .fw-state::before { content: "Selected"; }
+.fw[aria-selected="true"] .splash { opacity: 1; border-color: var(--hl); }
+.fw:hover:not([aria-selected="true"]) .splash { opacity: .85; }
+.fw:hover:not([aria-selected="true"]) .fw-state { color: var(--text); }
+.fw:focus-visible { outline: 1px solid var(--text); outline-offset: -3px; }
+@media (max-width: 700px) {
+  .fw { padding: 12px 12px 18px; }
+  .fw-no { font-size: 20px; }
+  .fw-state { font-size: 9px; letter-spacing: .12em; }
+  .fw-name { font-size: 19px; margin-top: 12px; letter-spacing: -.03em; overflow-wrap: anywhere; }
+  .fw-kind { font-size: 9px; letter-spacing: .1em; }
+  .fw-list span { font-size: 12.5px; padding: 6px 0; }
+}
+@media (prefers-reduced-motion: reduce) { .splash { transition: none; } }

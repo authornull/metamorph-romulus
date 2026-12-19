@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Victor Metamorph Editor: edit Behringer Victor patches in the browser</title>
+<meta name="description" content="Browser editor and librarian for Metamorph and Romulus on the Behringer Victor: every page, modulation route, LFO and envelope, with the firmware engine running in WebAssembly.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230d0e0f'/%3E%3Crect x='3' y='3' width='10' height='10' fill='%23ff4b3e'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0d0e0f">
+<link rel="canonical" href="https://SITE_URL/editor.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Victor Metamorph and Romulus">
+<meta property="og:title" content="Victor Metamorph Editor: edit Behringer Victor patches in the browser"><meta property="og:description" content="Browser editor and librarian for Metamorph and Romulus on the Behringer Victor: every page, modulation route, LFO and envelope, with the firmware engine running in WebAssembly.">
+<meta property="og:url" content="https://SITE_URL/editor.html">
+<meta property="og:image" content="https://SITE_URL/img/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Metamorph and Romulus boot screens on the Behringer Victor's OLED">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Victor Metamorph Editor: edit Behringer Victor patches in the browser"><meta name="twitter:description" content="Browser editor and librarian for Metamorph and Romulus on the Behringer Victor: every page, modulation route, LFO and envelope, with the firmware engine running in WebAssembly."><meta name="twitter:image" content="https://SITE_URL/img/og-card.png">
+<link rel="stylesheet" href="picker.css">
+<style>
+:root { --bg:#0d0e0f; --panel:#131415; --line:#2b2d2f; --rule:#3a3c3f; --text:#e8e6e1; --dim:#8f8c86; --faint:#5d5b57; --accent:#ff4b3e; --hl:#ff4b3e; --pk-bg:#131415; --on-accent:#140504; --warn:#ffb347; --pos:#ff4b3e; --neg:#ff7a7a;
+        --mono:ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace; --sans:"Helvetica Neue", Helvetica, Arial, system-ui, sans-serif; }
+:root[data-theme="light"] { --bg:#f0eee9; --panel:#fbfaf7; --line:#d4d0c7; --rule:#b9b5ab; --text:#1b1a18; --dim:#6a675f; --faint:#9a968c; --accent:#d8291c; --hl:#d8291c; --pk-bg:#fbfaf7; --on-accent:#fff; --warn:#a85f00; --pos:#d8291c; --neg:#c43c3c; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 var(--sans); }
+:root[data-theme="light"] canvas { background:#fff; }
+header { display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; padding:10px 16px; border-bottom:1px solid var(--rule); }
+.brand { display:flex; align-items:center; gap:10px; color:var(--text); text-decoration:none; font:12px/1 var(--mono); letter-spacing:.2em; white-space:nowrap; margin-right:6px; }
+.brand i { width:9px; height:9px; background:var(--accent); display:inline-block; }
+.brand span { color:var(--dim); font-size:10px; letter-spacing:.16em; text-transform:uppercase; }
+.fwtag { font:11px/1 var(--mono); letter-spacing:.14em; text-transform:uppercase; border:1px solid var(--accent); color:var(--accent); padding:5px 8px; }
+.group { display:flex; gap:6px; align-items:center; flex-wrap:nowrap; }
+.spacer { flex:1; }
+@media (max-width:1400px) { .brand span { display:none; } #volume { width:56px !important; } header { gap:10px 8px; } }
+@media (max-width:700px) { .group { flex-wrap:wrap; } header { padding:10px 12px; } }
+.vol { display:flex; align-items:center; gap:6px; color:var(--dim); font-size:11px; letter-spacing:.08em; }
+a.button { display:inline-block; text-decoration:none; background:var(--panel); color:var(--text); border:1px solid var(--rule); border-radius:0; padding:6px 11px; font:12px/1.2 var(--mono); letter-spacing:.06em; }
+a.button:hover { border-color:var(--text); }
+button, select, input[type=text] { background:var(--panel); color:var(--text); border:1px solid var(--rule); border-radius:0; padding:6px 11px; font:12px/1.2 var(--mono); letter-spacing:.06em; }
+select { letter-spacing:.02em; }
+button:hover { border-color:var(--text); cursor:pointer; }
+button:disabled { opacity:.4; cursor:not-allowed; border-color:var(--line); }
+button.primary { border-color:var(--accent); background:var(--accent); color:var(--on-accent); font-weight:700; }
+#status { color:var(--dim); font-size:12px; margin-left:auto; text-align:right; }
+#status.ok { color:var(--accent); }
+nav { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; padding:8px 16px; border-bottom:1px solid var(--rule); }
+#tabs { display:flex; flex-wrap:wrap; gap:4px; }
+#tabs button { text-transform:uppercase; letter-spacing:.12em; font-size:11px; }
+#tabs button.active { background:var(--text); color:var(--bg); border-color:var(--text); }
+main { padding:16px; max-width:1440px; margin:0 auto; }
+.hint { color:var(--dim); font-size:12px; margin:2px 2px 16px; }
+.welcome { max-width:1120px; margin:8px auto 24px; }
+body[data-fw="metamorph"] [data-fw="romulus"], body[data-fw="romulus"] [data-fw="metamorph"] { display:none !important; }
+.welcome h2 { font:800 clamp(28px,4vw,44px)/1 var(--sans); letter-spacing:-.03em; text-transform:uppercase; margin:0 0 10px; }
+.welcome > p { color:var(--dim); margin:0 0 22px; max-width:46em; font-size:15px; }
+.cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:1px; background:var(--rule); border:1px solid var(--rule); margin-bottom:18px; }
+.card { background:var(--panel); padding:18px; display:flex; flex-direction:column; gap:12px; }
+.card h3 { margin:0; font:700 11px/1.3 var(--mono); letter-spacing:.18em; text-transform:uppercase; }
+.card p { margin:0; color:var(--dim); font-size:13.5px; flex:1; }
+.card button, .card a.button { align-self:flex-start; }
+.panel { background:var(--panel); border:1px solid var(--rule); border-radius:0; padding:14px; margin-bottom:14px; }
+.panel h2 { font:11px/1.4 var(--mono); margin:0 0 12px; color:var(--dim); text-transform:uppercase; letter-spacing:.16em; }
+.params { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:8px 20px; }
+.param { display:grid; grid-template-columns:minmax(72px, 110px) minmax(0, 1fr) 72px; align-items:center; gap:8px; min-height:30px; }
+.param select { width:100%; min-width:0; }
+.param:has(select) { grid-template-columns:minmax(72px, 110px) minmax(0, 1fr); }
+.param:has(select) .value { display:none; }
+.param label { color:var(--dim); font:11px/1.2 var(--mono); letter-spacing:.06em; text-transform:uppercase; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.param .value { text-align:right; font-variant-numeric:tabular-nums; font-size:12px; }
+.param .mod { color:var(--warn); }
+input[type=range] { width:100%; accent-color:var(--accent); }
+canvas { width:100%; display:block; background:var(--bg); border:1px solid var(--line); border-radius:0; }
+.row { display:flex; flex-wrap:wrap; gap:14px; }
+.row > .panel { flex:1 1 320px; }
+table { border-collapse:collapse; width:100%; }
+td, th { padding:4px 6px; border-bottom:1px solid var(--line); text-align:left; font-size:13px; }
+tr.current td { color:var(--accent); }
+.grid-wrap { overflow-x:auto; }
+.grid td { padding:1px; border:none; }
+.grid th { font-size:10px; color:var(--dim); font-weight:normal; writing-mode:vertical-rl; transform:rotate(180deg); height:110px; padding:2px; }
+.grid th.src { writing-mode:horizontal-tb; transform:none; height:auto; text-align:right; padding-right:8px; white-space:nowrap; }
+.cell { width:20px; height:20px; border:1px solid var(--line); border-radius:0; position:relative; cursor:ns-resize; user-select:none; }
+.cell .fill { position:absolute; left:2px; right:2px; }
+.cell.focus { outline:2px solid var(--accent); }
+.meter { height:6px; background:var(--line); border-radius:0; position:relative; overflow:hidden; }
+.meter i { position:absolute; top:0; bottom:0; background:var(--accent); }
+.meters { display:grid; grid-template-columns:90px 1fr; gap:4px 10px; align-items:center; font-size:12px; color:var(--dim); }
+.note { color:var(--dim); font-size:12px; }
+.hidden { display:none; }
+.pad { width:180px; height:180px; touch-action:none; cursor:crosshair; }
+.keys { display:flex; gap:2px; user-select:none; }
+.keys div { width:26px; height:70px; border:1px solid var(--line); border-radius:0; background:var(--panel); cursor:pointer; font-size:10px; color:var(--dim); display:flex; align-items:flex-end; justify-content:center; }
+.keys div.black { background:var(--line); height:46px; }
+.keys div.on { background:var(--accent); color:var(--bg); }
+</style>
+</head>
+<body data-fw="metamorph">
+<header>
+  <a class="brand" href="index.html" title="Victor Metamorph home"><i></i>VICTOR METAMORPH<span>editor</span></a>
+  <div class="group">
+    <button id="connect" class="primary">Connect</button>
+    <button id="offline" title="Edit and play in the browser only">Use without module</button>
+  </div>
+  <div class="group">
+    <button id="sound" title="Play the patch in the browser, with the firmware's own engine">Browser sound: off</button>
+    <select id="monitor" title="What the browser plays"><option value="mix">MIX OUT (mono)</option><option value="xy">X / Y OUT (stereo)</option><option value="mixy">MIX left, Y OUT right</option></select>
+    <label class="vol" title="Browser volume">VOL <input id="volume" type="range" min="0" max="100" value="70" style="width:80px"></label>
+  </div>
+  <span class="spacer"></span>
+  <span id="fwtag" class="fwtag hidden"></span>
+  <span id="patchname" class="note"></span>
+  <div class="group">
+    <button id="firmware" title="Install or update the firmware (the flasher page)">Firmware</button>
+    <button id="theme" title="Light / dark">&#9680;</button>
+  </div>
+</header>
+<nav><div id="tabs"></div><span id="status">Not connected.</span></nav>
+<main id="main"><section class="welcome">
+  <div class="fwpick" role="tablist" aria-label="Choose a firmware">
+    <button class="fw" role="tab" data-pick="metamorph" aria-selected="true">
+      <span class="fw-top"><span class="fw-no">01</span><span class="fw-state"></span></span>
+      <span class="splash" data-splash="metamorph" role="img" aria-label="Metamorph boot splash"></span>
+      <span class="fw-name">Metamorph</span>
+      <span class="fw-kind">Macro oscillator</span>
+      <span class="fw-list"><span>41 synthesis models: vector, wavetable, analog, FM, granular, physical</span><span>16-route modulation matrix, 4 LFOs, 4 envelopes</span><span>Sequencer, 8 filters, 8 delays, 4 reverbs</span><span>Browser editor with the engine built in</span></span>
+    </button>
+    <button class="fw" role="tab" data-pick="romulus" aria-selected="false">
+      <span class="fw-top"><span class="fw-no">02</span><span class="fw-state"></span></span>
+      <span class="splash" data-splash="romulus" role="img" aria-label="Romulus boot splash"></span>
+      <span class="fw-name">Romulus</span>
+      <span class="fw-kind">General MIDI ROMpler</span>
+      <span class="fw-list"><span>128 sampled instruments from any SoundFont you choose</span><span>13 sample engines: multisample, bent ROM, grains, vocoder</span><span>The same pages, matrix, sequencer and effects</span><span>Edits from the browser editor</span></span>
+    </button>
+  </div>
+  <div style="height:28px"></div>
+  <h2 data-fw="metamorph">Edit Metamorph from the browser</h2>
+  <h2 data-fw="romulus">Edit Romulus from the browser</h2>
+  <p data-fw="metamorph">Every page, route, LFO and envelope of the module, with the mouse. The firmware's own engine runs here too, compiled to WebAssembly, so you can also play and edit without a Victor at all.</p>
+  <p data-fw="romulus">The pages, modulation matrix, LFOs, envelopes, sequencer and effects are the same as Metamorph's, and the editor reads the module's own list of models and parameters, so it follows Romulus automatically. Its samples live on the module, so the browser engine is not available.</p>
+  <div class="cards">
+    <div class="card"><h3>With your Victor</h3><p data-fw="metamorph">Connect it by USB with Metamorph running. Every edit goes to the module at once; the Library loads, saves, exports and imports patches.</p><p data-fw="romulus">Connect it by USB with Romulus running. Every edit goes to the module at once; the Library loads, saves, exports and imports its 32 patches.</p><button class="primary" onclick="connect()">Connect</button></div>
+    <div class="card"><h3>Without a module</h3><p data-fw="metamorph">The same engine and the same 50 factory sounds, in this browser. Patches are kept here; export them to load onto a Victor later.</p><p data-fw="romulus">Not available for Romulus: its sound comes from the SoundFont installed on the module. Pick Metamorph to try the browser engine.</p><button data-fw="metamorph" onclick="useOffline()">Try it in the browser</button><button data-fw="romulus" disabled>Metamorph only</button></div>
+    <div class="card"><h3>Install or update</h3><p>Firmware not on your Victor yet, or a newer version available? The flasher installs either one, keeps your patches when updating, and can put the original firmware back.</p><a class="button" href="flash.html">Open the flasher</a></div>
+  </div>
+  <p class="note">Needs desktop Chrome or Edge (Web MIDI with SysEx; the browser asks for permission). The editor detects the firmware on a connected module by itself.</p>
+</section></main>
+<script src="lcd.js"></script>
+<script src="victor_engine.js"></script>
+<script src="victor_overlays.js"></script>
+<script>
+'use strict';
+/* ---------------- protocol (PROTOCOL.md) ---------------- */
+const HDR = [0xF0, 0x7D, 0x56, 0x4D];
+let midiIn = null, midiOut = null, pending = [], chain = Promise.resolve();
+/* The link answering requests: the module (USB MIDI) or the browser engine.
+   With the module connected and browser sound on, edits are mirrored to the
+   browser engine so both play the same patch. */
+let primary = null, virt = null, mirror = false;
+const MIRRORED = new Set([0x11, 0x12, 0x13, 0x25]);
+function send(cmd, bytes) {
+  primary.send(bytes);
+  if (mirror && virt && MIRRORED.has(cmd)) virt.send(bytes);
+}
+
+function request(cmd, payload = [], timeout = 4000) {
+  const run = () => new Promise((resolve, reject) => {
+    const t = setTimeout(() => { pending = pending.filter(p => p.t !== t); reject(new Error('timeout ' + cmd.toString(16))); }, timeout);
+    pending.push({ cmd, t, resolve });
+    send(cmd, [...HDR, cmd, ...payload, 0xF7]);
+  });
+  const p = chain.then(run, run);
+  chain = p.catch(() => {});
+  return p;
+}
+function fire(cmd, payload = []) { if (primary) send(cmd, [...HDR, cmd, ...payload, 0xF7]); }
+function onMessage(e) {
+  const d = e.data;
+  if (d[0] !== 0xF0 || d[1] !== 0x7D || d[2] !== 0x56 || d[3] !== 0x4D) return;
+  const reply = d[4], body = d.slice(5, d.length - 1);
+  const want = reply === 0x7E ? body[0] : reply & 0x3F;
+  const i = pending.findIndex(p => p.cmd === want);
+  if (i >= 0) { const p = pending.splice(i, 1)[0]; clearTimeout(p.t); p.resolve(reply === 0x7E ? { ack: body[1] } : body); }
+}
+const u14 = (d, i) => d[i] | d[i + 1] << 7;
+const u21 = (d, i) => d[i] | d[i + 1] << 7 | d[i + 2] << 14;
+const s32 = (d, i) => (u21(d, i) | u14(d, i + 3) << 21) | 0;
+function str(d, i) { let s = ''; while (d[i]) s += String.fromCharCode(d[i++]); return [s, i + 1]; }
+const p14 = v => [v & 127, v >> 7 & 127];
+const p21 = v => [v & 127, v >> 7 & 127, v >> 14 & 127];
+function unpack(d) {
+  const out = [];
+  for (let i = 0; i < d.length; i += 8) { const m = d[i]; for (let j = 1; j < 8 && i + j < d.length; ++j) out.push(d[i + j] | ((m >> (j - 1)) & 1) << 7); }
+  return new Uint8Array(out);
+}
+function pack(b) {
+  const out = [];
+  for (let i = 0; i < b.length; i += 7) { const k = Math.min(7, b.length - i); let m = 0; for (let j = 0; j < k; ++j) m |= (b[i + j] >> 7) << j; out.push(m); for (let j = 0; j < k; ++j) out.push(b[i + j] & 127); }
+  return out;
+}
+
+/* ---------------- model of the instrument ---------------- */
+const UNIT = { NONE: 0, HZ: 1, SEC: 2, SEMI: 3, CENT: 4, PCT: 5, DEG: 6, ENUM: 7, NOTE: 8, OCT: 9, MS: 10 };
+const CURVE = { LIN: 0, EXP: 1, INT: 2 };
+let info = null, params = [], models = [], sources = [], cur = null;
+
+function toValue(p, n) {
+  n = Math.min(1, Math.max(0, n));
+  if (p.curve === CURVE.EXP) return p.min * Math.pow(p.max / p.min, n);
+  const v = p.min + n * (p.max - p.min);
+  return p.curve === CURVE.INT ? Math.round(v) : v;
+}
+function fromValue(p, v) {
+  v = Math.min(p.max, Math.max(p.min, v));
+  if (p.max === p.min) return 0;
+  if (p.curve === CURVE.EXP) return Math.log(v / p.min) / Math.log(p.max / p.min);
+  return (v - p.min) / (p.max - p.min);
+}
+const NOTES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+function fmt(p, n) {
+  const v = toValue(p, n), r = Math.round(v), sign = x => (x > 0 ? '+' : '') + x;
+  switch (p.unit) {
+    case UNIT.ENUM: return p.labels[r - p.min] ?? r;
+    case UNIT.HZ: return (v < 1 ? v.toFixed(2) : v < 10 ? v.toFixed(1) : v.toFixed(0)) + ' Hz';
+    case UNIT.SEC: return v < 0.1 ? Math.round(v * 1000) + ' ms' : v.toFixed(2) + ' s';
+    case UNIT.SEMI: return (p.min < 0 ? sign(r) : r) + ' st';
+    case UNIT.CENT: return sign(r) + ' ct';
+    case UNIT.PCT: return (p.min < 0 ? sign(r) : r) + '%';
+    case UNIT.DEG: return r + ' deg';
+    case UNIT.NOTE: return NOTES[r % 12] + (Math.floor(r / 12) - 1);
+    case UNIT.OCT: return r + ' oct';
+    case UNIT.MS: return r + ' ms';
+    default: return String(r);
+  }
+}
+function decodePatch(b) {
+  const dv = new DataView(b.buffer, b.byteOffset, b.byteLength);
+  const version = dv.getUint16(4, true);
+  let q = 16, name = '';
+  for (let i = 0; i < 12; ++i) if (b[q + i]) name += String.fromCharCode(b[q + i]);
+  q += 12;
+  let count = 80;
+  if (version >= 3) { count = dv.getUint16(q, true); q += 2; }
+  const base = params.map(p => p ? fromValue(p, p.def) : 0);
+  for (let id = 0; id < count; ++id, q += 2) {
+    const p = params[id], raw = dv.getUint16(q, true);
+    if (!p) continue;
+    base[id] = p.curve === CURVE.INT ? fromValue(p, raw - 32768) : raw / 65535;
+  }
+  const routes = [];
+  for (let r = 0; r < 16; ++r, q += 8)
+    routes.push({ enabled: b[q], source: b[q + 1], dest: b[q + 2], depth: dv.getInt16(q + 4, true) / 32767, offset: dv.getInt16(q + 6, true) / 32767 });
+  const motion = [];
+  for (let g = 0; g < 8; ++g) {
+    const dur = dv.getUint16(q, true); q += 2;
+    const x = Array.from(new Int8Array(b.buffer, b.byteOffset + q, 128)); q += 128;
+    const y = Array.from(new Int8Array(b.buffer, b.byteOffset + q, 128)); q += 128;
+    motion.push({ dur, x, y });
+  }
+  return { name, base, routes, motion, raw: b };
+}
+
+/* ---------------- connection ---------------- */
+let family = 'metamorph';
+function setFamily(f, version) {
+  family = f; document.body.dataset.fw = f;
+  const tag = document.getElementById('fwtag');
+  if (version) { tag.textContent = (f === 'romulus' ? 'Romulus ' : 'Metamorph ') + version; tag.classList.remove('hidden'); }
+  const snd = document.getElementById('sound');
+  snd.disabled = f === 'romulus';
+  snd.title = f === 'romulus' ? 'The browser engine plays Metamorph only' : "Play the patch in the browser, with the firmware's own engine";
+  document.title = (f === 'romulus' ? 'Romulus' : 'Metamorph') + ' Editor';
+  document.querySelectorAll('[data-pick]').forEach(x => x.setAttribute('aria-selected', String(x.dataset.pick === f)));
+  if (window.Splash) Splash.select(f);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-pick]');
+  if (b && !cur) { setFamily(b.dataset.pick); if (window.Splash) Splash.select(b.dataset.pick, true); }
+});
+async function connect() {
+  const status = document.getElementById('status');
+  try {
+    const access = await navigator.requestMIDIAccess({ sysex: true });
+    midiIn = [...access.inputs.values()].find(p => /VICTOR/i.test(p.name));
+    midiOut = [...access.outputs.values()].find(p => /VICTOR/i.test(p.name));
+    if (!midiIn || !midiOut) throw new Error('VICTOR METAMORPH port not found. Is the module connected and running the custom firmware?');
+    midiIn.onmidimessage = onMessage;
+    primary = { send: b => midiOut.send(b) };
+    mirror = !!virt;
+    await readInstrument('Connected');
+  } catch (e) { status.textContent = e.message; status.className = ''; }
+}
+async function useOffline() {
+  const status = document.getElementById('status');
+  try {
+    if (!virt) await startSound();
+    if (!virt) return;
+    primary = virt; mirror = false;
+    await readInstrument('Browser only (no module)');
+  } catch (e) { status.textContent = e.message; status.className = ''; }
+}
+let polling = false;
+async function readInstrument(doneText) {
+  const status = document.getElementById('status');
+  status.textContent = 'Reading the instrument…';
+  const h = await request(0x00);
+  const fw = (() => { const i = str(h, 9)[1]; return i < h.length ? str(h, i)[0] : ''; })();   // version after the name (0.1.0+)
+  setFamily(/^R/.test(fw) ? 'romulus' : 'metamorph', fw);
+  info = { proto: h[0], params: u14(h, 1), models: h[3], sources: h[4], routes: h[5], slots: h[6], inputs: h[7], points: h[8] };
+  params = [];
+  for (let id = 0; id < info.params; ++id) {
+    const d = await request(0x01, p14(id));
+    if (!d[2]) { params.push(null); continue; }
+    const p = { id, unit: d[3], curve: d[4], mod: d[5], min: s32(d, 6) / 1000, max: s32(d, 11) / 1000, def: s32(d, 16) / 1000 };
+    let i; [p.name, i] = str(d, 21);
+    const n = d[i++]; p.labels = [];
+    for (let k = 0; k < n; ++k) { let s; [s, i] = str(d, i); p.labels.push(s); }
+    params.push(p);
+    if (id % 16 === 0) status.textContent = `Reading parameters ${id}/${info.params}…`;
+  }
+  models = [];
+  for (let m = 0; m < info.models; ++m) {
+    const d = await request(0x02, [m]);
+    let i = 1, s; const names = [];
+    for (let k = 0; k < 9; ++k) { [s, i] = str(d, i); names.push(s); }
+    let group = '', position = m, choices = [];         // 0.1.5+: group and browse position; 0.2.0+: choices
+    if (i < d.length) { [group, i] = str(d, i); if (i < d.length) position = d[i++]; }
+    if (i < d.length) { const nc = d[i++]; for (let k = 0; k < nc; ++k) { let c; [c, i] = str(d, i); choices.push(c); } }
+    models.push({ name: names[0], macro: names.slice(1, 5), waves: names.slice(5, 9), group, position, choices });
+  }
+  sources = [];
+  for (let s = 0; s < info.sources; ++s) { const d = await request(0x03, [s]); sources.push(str(d, 1)[0]); }
+  await refreshCurrent();
+  status.textContent = doneText + (fw ? ` (firmware ${fw})` : ''); status.className = 'ok';
+  buildTabs(); show(currentTab);
+  if (!polling) { polling = true; poll(); }
+}
+async function refreshCurrent() {
+  const d = await request(0x10, [], 6000);
+  cur = decodePatch(unpack(d.slice(3)));
+  cur.slot = d[0]; cur.dirty = d[2];
+  if (mirror) virt.send([...HDR, 0x11, ...pack(cur.raw), 0xF7]);   // browser engine follows
+  document.getElementById('patchname').textContent = `Patch ${String(cur.slot + 1).padStart(2, '0')} ${cur.name}${cur.dirty ? ' *' : ''}`;
+}
+let lastSend = {};
+function setParam(id, n) {
+  cur.base[id] = n; cur.dirty = 1;
+  const now = performance.now();
+  if (lastSend[id] && now - lastSend[id].t < 25) { clearTimeout(lastSend[id].h); }
+  const send = () => { fire(0x12, [...p14(id), ...p21(Math.round(n * 65535))]); lastSend[id] = { t: performance.now() }; };
+  lastSend[id] = { t: now, h: setTimeout(send, 20) };
+}
+
+/* ---------------- pages ---------------- */
+const modelNow = () => cur ? Math.round(toValue(params[0], cur.base[0])) : 0;
+function label(id) {
+  const m = models[modelNow()];
+  if (m) { if (id === 4) return m.macro[0]; if (id === 5) return m.macro[1]; if (id === 6) return m.macro[2]; if (id === 7) return m.macro[3];
+           if (id >= 8 && id <= 11) return m.waves[id - 8] || null; }
+  if (id === 119 && cur && Math.round(toValue(params[115], cur.base[115])) === 2) return 'FEEDBACK';   // Clouds reverb
+  return params[id]?.name;
+}
+const PAGES = {
+  'Play': () => playPage(),
+  'Model': () => { paramPage([0, 8, 160, 164, 9, 161, 165, 10, 162, 166, 11, 163, 167, 4, 5, 6, 7, 3]); paramPage([131, 132], 'Morph (MORPH TO = slot, 0 = off)'); },
+  'FX': () => { paramPage([133, 139, 134, 135, 138, 136, 137], 'Filter (FLT)'); paramPage([112, 113, 114], 'Chorus', refreshDeps); paramPage([146, 150, 148, 147, 149, 151, 152], 'Delay'); paramPage([115, 116, 117, 118, 119], 'Reverb', refreshDeps); paramPage([153, 154, 155, 156, 157, 158], 'Dynamics (DYN)'); },
+  'Tune': () => paramPage([80, 81, 1, 2, 82, 83, 84, 85]),
+  'I/O': () => ioPage(),
+  'Mod': () => gridPage(),
+  'Seq': () => { paramPage([120, 121, 122, 123, 125, 126], 'Sequencer / arpeggiator'); paramPage([124, 127], 'SEQ (steps are edited on the module)'); paramPage([128, 129, 130], 'ARP'); },
+  'LFO': () => genPage('LFO'),
+  'ENV': () => genPage('ENV'),
+  'Library': () => libraryPage(),
+};
+let currentTab = 'Play';
+function buildTabs() {
+  const nav = document.getElementById('tabs'); nav.innerHTML = '';
+  for (const t of Object.keys(PAGES)) {
+    const b = document.createElement('button'); b.textContent = t;
+    b.onclick = () => show(t); if (t === currentTab) b.className = 'active'; nav.appendChild(b);
+  }
+}
+function show(t) {
+  currentTab = t; buildTabs(); const m = document.getElementById('main');
+  if (!cur) return;                                   /* keep the welcome screen until connected */
+  m.innerHTML = ''; PAGES[t]();
+  if (m.querySelector('.params')) m.append(el('div', { className: 'hint', textContent: 'Double-click a slider to reset it to its default. A ~ after a name means it is modulated.' }));
+}
+function el(tag, attrs = {}, ...kids) { const e = document.createElement(tag); Object.assign(e, attrs); for (const k of kids) e.append(k); return e; }
+function panel(title, ...kids) { const p = el('div', { className: 'panel' }, el('h2', { textContent: title })); kids.forEach(k => p.append(k)); document.getElementById('main').append(p); return p; }
+
+function paramControl(id, onChange) {
+  const p = params[id]; const name = label(id);
+  if (!p || name === null) return null;
+  const val = el('span', { className: 'value', textContent: fmt(p, cur.base[id]) });
+  let input;
+  const choices = id === 8 ? (models[modelNow()]?.choices || []) : [];
+  if (choices.length) {                                  // WAVE A as named choices (LA tones)
+    input = el('select');
+    choices.forEach((c, k) => input.append(el('option', { value: k, textContent: c })));
+    input.value = Math.min(choices.length - 1, Math.round(toValue(p, cur.base[id])));
+    input.onchange = () => { const n = fromValue(p, +input.value); setParam(id, n); val.textContent = choices[+input.value]; onChange && onChange(); };
+    const v0 = el('span', { className: 'value', textContent: choices[+input.value] || '' });
+    return el('div', { className: 'param' }, el('label', { textContent: name }), input, v0);
+  } else if (p.unit === UNIT.ENUM) {
+    input = el('select');
+    if (id === 0 && models.length && models[0].group) {      // MODEL: grouped, in the module's browse order
+      const order = models.map((m, i) => ({ ...m, i })).sort((a, b) => a.position - b.position);
+      let og = null;
+      for (const m of order) {
+        if (!og || og.label !== m.group) { og = el('optgroup', { label: m.group }); input.append(og); }
+        og.append(el('option', { value: m.i, textContent: m.name }));
+      }
+    } else p.labels.forEach((l, i) => input.append(el('option', { value: p.min + i, textContent: l })));
+    input.value = toValue(p, cur.base[id]);
+    input.onchange = () => { const n = fromValue(p, +input.value); setParam(id, n); val.textContent = fmt(p, n); onChange && onChange(); refreshDeps(); };
+  } else if (p.curve === CURVE.INT) {
+    input = el('input', { type: 'range', min: p.min, max: p.max, step: 1, value: toValue(p, cur.base[id]) });
+    input.oninput = () => { const n = fromValue(p, +input.value); setParam(id, n); val.textContent = fmt(p, n); onChange && onChange(); };
+  } else {
+    input = el('input', { type: 'range', min: 0, max: 1000, value: Math.round(cur.base[id] * 1000) });
+    input.oninput = () => { const n = input.value / 1000; setParam(id, n); val.textContent = fmt(p, n); onChange && onChange(); };
+  }
+  input.ondblclick = () => { const n = fromValue(p, p.def); setParam(id, n); show(currentTab); };
+  const routed = cur.routes.some(r => r.enabled && r.source && r.dest === id);
+  return el('div', { className: 'param' }, el('label', { textContent: name + (routed ? ' ~' : ''), title: routed ? 'modulated' : name }), input, val);
+}
+function refreshDeps() { if (['Model', 'LFO', 'ENV', 'FX'].includes(currentTab)) setTimeout(() => show(currentTab), 50); }
+function paramPage(ids, title = currentTab, onChange) {
+  const g = el('div', { className: 'params' });
+  for (const id of ids) { const c = paramControl(id, onChange); if (c) g.append(c); }
+  panel(title, g);
+}
+
+/* Play: scope, meters, main controls */
+let scopeCanvas = null, meterBox = null;
+function playPage() {
+  scopeCanvas = el('canvas', { width: 600, height: 160 });
+  const row = el('div', { className: 'row' });
+  const left = el('div', { className: 'panel' }, el('h2', { textContent: 'Output (one cycle)' }), scopeCanvas);
+  meterBox = el('div', { className: 'meters' });
+  const right = el('div', { className: 'panel' }, el('h2', { textContent: 'Modulation sources' }), meterBox);
+  row.append(left, right); document.getElementById('main').append(row);
+  paramPage([0, 4, 5, 6, 7, 3], 'Performance');
+  if (virt) previewPanel();
+}
+function drawScope(pts) {
+  if (!scopeCanvas || !document.body.contains(scopeCanvas)) return;
+  const c = scopeCanvas.getContext('2d'), w = scopeCanvas.width, h = scopeCanvas.height;
+  c.clearRect(0, 0, w, h);
+  c.strokeStyle = getComputedStyle(document.body).getPropertyValue('--line'); c.beginPath(); c.moveTo(0, h / 2); c.lineTo(w, h / 2); c.stroke();
+  c.strokeStyle = getComputedStyle(document.body).getPropertyValue('--accent'); c.lineWidth = 2; c.beginPath();
+  pts.forEach((v, i) => { const x = i / (pts.length - 1) * w, y = h / 2 - (v - 64) / 63 * (h / 2 - 6); i ? c.lineTo(x, y) : c.moveTo(x, y); });
+  c.stroke();
+}
+function drawMeters(vals) {
+  if (!meterBox || !document.body.contains(meterBox)) return;
+  meterBox.innerHTML = '';
+  vals.forEach((v, s) => {
+    if (s === 0) return;
+    const m = el('div', { className: 'meter' }), i = el('i');
+    const a = Math.min(v, 0), b = Math.max(v, 0);
+    i.style.left = (50 + a * 50) + '%'; i.style.width = ((b - a) * 50) + '%';
+    m.append(i); meterBox.append(el('span', { textContent: sources[s] }), m);
+  });
+}
+
+/* I/O */
+let inputSel = 0;
+function ioPage() {
+  paramPage([159, 12, 13], 'Outputs');
+  const names = ['JOY X', 'JOY Y', 'X IN', 'Y IN', 'FM IN', 'FM KNOB'];
+  const sel = el('select'); names.forEach((n, i) => sel.append(el('option', { value: i, textContent: n }))); sel.value = inputSel;
+  sel.onchange = () => { inputSel = +sel.value; show('I/O'); };
+  const p = panel('Input conditioning', el('div', { className: 'param' }, el('label', { textContent: 'INPUT' }), sel, el('span')));
+  const g = el('div', { className: 'params' });
+  [140 + inputSel].concat([88, 89, 90, 91].map(id => id + 4 * inputSel)).forEach(id => { const c = paramControl(id); if (c) g.append(c); });
+  p.append(g);
+}
+
+/* LFO / ENV with graphs */
+let genSel = { LFO: 0, ENV: 0 }, genCanvas = null, genKind = null;
+function genPage(kind) {
+  genKind = kind;
+  const sel = el('select'); for (let i = 0; i < 4; ++i) sel.append(el('option', { value: i, textContent: `${kind} ${i + 1}` }));
+  sel.value = genSel[kind]; sel.onchange = () => { genSel[kind] = +sel.value; show(kind); };
+  genCanvas = el('canvas', { width: 600, height: 150 });
+  panel(`${kind} ${genSel[kind] + 1}`, el('div', { className: 'param' }, el('label', { textContent: kind }), sel, el('span')), genCanvas);
+  const b = (kind === 'LFO' ? 16 : 48) + 8 * genSel[kind];
+  const order = kind === 'LFO' ? [1, 0, 2, 3, 4, 5, 6, 7] : [0, 1, 2, 3, 4, 5, 6, 7];
+  const motion = kind === 'LFO' ? Math.round(toValue(params[b + 1], cur.base[b + 1])) === 6 : Math.round(toValue(params[b], cur.base[b])) === 2;
+  paramPage(order.map(o => b + o).filter(id => motion || ![23, 55].includes(id - 8 * genSel[kind])), 'Settings', () => drawGen());
+  if (motion) panel('Motion', el('div', { className: 'note', textContent: 'Record motions on the module (RECORD MOTION on this page). The recording is part of the patch.' }));
+  drawGen();
+}
+function lfoValue(shape, width, p, mo, axis) {
+  p -= Math.floor(p);
+  switch (shape) {
+    case 0: return Math.sin(2 * Math.PI * p);
+    case 1: return 1 - 4 * Math.abs(p - 0.5);
+    case 2: return 1 - 2 * p;
+    case 3: return 2 * p - 1;
+    case 4: return p < width ? 1 : -1;
+    case 6: { if (!mo || !mo.dur) return 0; const a = axis ? mo.y : mo.x, x = p * 127, i = Math.min(126, Math.floor(x)); return (a[i] + (x - i) * (a[i + 1] - a[i])) / 127; }
+    default: return [0.6, -0.3, 0.9, -0.8, 0.1, -0.5, 0.4, -0.1][Math.floor(p * 8) & 7];
+  }
+}
+function envShape(x, curve) {
+  x = Math.min(1, Math.max(0, x));
+  if (curve > 0) return 1 - Math.pow(1 - x, 1 + 4 * curve);
+  if (curve < 0) return Math.pow(x, 1 - 4 * curve);
+  return x;
+}
+let livePhase = [0, 0, 0, 0], liveStage = [0, 0, 0, 0], liveSrc = [];
+function drawGen() {
+  if (!genCanvas || !document.body.contains(genCanvas)) return;
+  const c = genCanvas.getContext('2d'), w = genCanvas.width, h = genCanvas.height, n = genSel[genKind];
+  const css = k => getComputedStyle(document.body).getPropertyValue(k);
+  c.clearRect(0, 0, w, h); c.lineWidth = 2; c.strokeStyle = css('--accent'); c.beginPath();
+  const v = id => toValue(params[id], cur.base[id]);
+  if (genKind === 'LFO') {
+    const b = 16 + 8 * n, shape = Math.round(v(b + 1)), width = v(b + 2) / 100, off = v(b + 3) / 360, axis = Math.round(v(b + 7));
+    for (let x = 0; x <= w; ++x) { const y = h / 2 - lfoValue(shape, width, x / w + off, cur.motion[n], axis) * (h / 2 - 8); x ? c.lineTo(x, y) : c.moveTo(x, y); }
+    c.stroke();
+    const px = (livePhase[n] % 1) * w; c.strokeStyle = css('--warn'); c.beginPath(); c.moveTo(px, 0); c.lineTo(px, h); c.stroke();
+  } else {
+    const b = 48 + 8 * n, mode = Math.round(v(b)), A = cur.base[b + 1], D = cur.base[b + 2], S = v(b + 3) / 100, R = cur.base[b + 4], curve = v(b + 5) / 100;
+    const ys = l => h - 8 - l * (h - 16);
+    if (mode === 2) {
+      const mo = cur.motion[4 + n];
+      for (let x = 0; x <= w; ++x) { const t = lfoValue(6, 0, x / w * 0.999, mo, Math.round(v(b + 7))); const y = ys(0.5 * (t + 1)); x ? c.lineTo(x, y) : c.moveTo(x, y); }
+    } else {
+      const ad = mode === 1, wa = 25 * A, wd = 25 * D, ws = ad ? 0 : 16, wr = ad ? 0 : 25 * R, tot = wa + wd + ws + wr, sc = tot > 0.01 ? w / tot : 0;   // shortest time = vertical edge
+      const segs = [[0, 1, wa], [1, ad ? 0 : S, wd]]; if (!ad) segs.push([S, S, ws], [S, 0, wr]);
+      let x0 = 0; c.moveTo(0, ys(0));
+      segs.forEach(([from, to, wi], k) => { const sw = wi * sc; for (let x = 0; x <= sw; ++x) { const f = sw > 0 ? x / sw : 1, l = from + (to - from) * (k === 2 ? f : envShape(f, curve)); c.lineTo(x0 + x, ys(l)); } x0 += sw; });
+    }
+    c.stroke();
+    const lvl = liveSrc[14 + n] ?? 0;   // SRC_ENV1 = 14
+    c.fillStyle = css('--warn'); c.fillRect(w - 14, ys(Math.max(0, lvl)) - 3, 8, 6);
+  }
+}
+
+/* MOD grid */
+const GRID_SOURCES = [3, 4, 5, 6, 7, 18, 9, 10, 11, 12, 13, 14, 15, 16, 17];
+function gridPage() {
+  // Signal order, as on the module: sound, FILTER, CHORUS / REVERB, MORPH, SEQ, X/Y OUT CV, LFO, ENV.
+  const ORDER = [[0, 11], [160, 167], [133, 139], [112, 114], [146, 152], [115, 119], [153, 159], [131, 131], [120, 130], [12, 15], [16, 79]];
+  const rank = id => { const k = ORDER.findIndex(([a, b]) => id >= a && id <= b); return k < 0 ? ORDER.length : k; };
+  const dests = params.filter(p => p && p.mod).map(p => p.id).sort((a, b) => rank(a) - rank(b) || a - b);
+  const t = el('table', { className: 'grid' }), head = el('tr');
+  head.append(el('th', { className: 'src' }));
+  dests.forEach(d => head.append(el('th', { textContent: label(d) ?? params[d].name, title: params[d].name })));
+  t.append(head);
+  const info2 = el('div', { className: 'note', textContent: 'Drag a cell up or down to set the depth. Double-click to remove the route.' });
+  for (const s of GRID_SOURCES) {
+    const tr = el('tr'); tr.append(el('th', { className: 'src', textContent: sources[s] }));
+    for (const d of dests) {
+      const cell = el('div', { className: 'cell' }), fill = el('div', { className: 'fill' });
+      cell.append(fill);
+      const paint = () => {
+        const r = cur.routes.find(r => r.source === s && r.dest === d && r.source);
+        const depth = r ? r.depth : 0, a = Math.abs(depth);
+        fill.style.background = r && !r.enabled ? 'var(--dim)' : depth >= 0 ? 'var(--pos)' : 'var(--neg)';
+        fill.style.height = (a * 16) + 'px';
+        fill.style.top = depth >= 0 ? (18 - a * 16) + 'px' : '1px';
+        cell.title = `${sources[s]} > ${label(d) ?? params[d].name}: ${r ? Math.round(depth * 100) + '%' : 'no route'}`;
+      };
+      paint();
+      cell.onpointerdown = ev => {
+        cell.setPointerCapture(ev.pointerId);
+        const y0 = ev.clientY, r = cur.routes.find(r => r.source === s && r.dest === d && r.source), d0 = r ? r.depth : 0;
+        cell.onpointermove = mv => { const depth = Math.max(-1, Math.min(1, Math.round((d0 + (y0 - mv.clientY) / 150) * 100) / 100)); setRoute(s, d, depth); paint(); info2.textContent = cell.title; };
+        cell.onpointerup = () => { cell.onpointermove = null; };
+      };
+      cell.ondblclick = () => { setRoute(s, d, 0); paint(); };
+      const td = el('td'); td.append(cell); tr.append(td);
+    }
+    t.append(tr);
+  }
+  panel('Modulation matrix (sources × destinations)', el('div', { className: 'grid-wrap' }, t), info2);
+}
+let routeTimer = {};
+function setRoute(src, dst, depth) {
+  let slot = cur.routes.findIndex(r => r.source === src && r.dest === dst && r.source);
+  if (slot < 0) { if (!depth) return; slot = cur.routes.findIndex(r => !r.source); if (slot < 0) { alert('All 16 routes are in use.'); return; } }
+  const r = cur.routes[slot];
+  Object.assign(r, depth ? { enabled: 1, source: src, dest: dst, depth } : { enabled: 0, source: 0, dest: 0, depth: 0, offset: 0 });
+  clearTimeout(routeTimer[slot]);
+  routeTimer[slot] = setTimeout(async () => {
+    const res = await request(0x13, [slot, r.enabled, r.source, ...p14(r.dest), ...p21(Math.round(r.depth * 32767) + 65536), ...p21(Math.round(r.offset * 32767) + 65536)]);
+    if (res.ack === 5) { alert('Route refused: it would create a modulation loop.'); await refreshCurrent(); show('Mod'); }
+  }, 30);
+}
+
+/* Library */
+async function libraryPage() {
+  const d = await request(0x20, [], 5000);
+  let i = 1; const list = [];
+  for (let s = 0; s < d[0]; ++s) { const valid = d[i++]; let name; [name, i] = str(d, i); list.push({ valid, name }); }
+  const current = d[i];
+  const t = el('table');
+  t.append(el('tr', {}, el('th', { textContent: 'Slot' }), el('th', { textContent: 'Name' }), el('th', { textContent: '' })));
+  list.forEach((p, s) => {
+    const tr = el('tr', { className: s === current ? 'current' : '' });
+    const acts = el('td');
+    const btn = (txt, fn) => { const b = el('button', { textContent: txt }); b.onclick = fn; acts.append(b, ' '); };
+    if (p.valid) btn('Load', async () => { if (cur.dirty && !confirm('Discard unsaved edits?')) return; await request(0x23, [s]); await new Promise(r => setTimeout(r, 100)); await refreshCurrent(); show('Library'); });
+    btn('Save here', async () => { if (p.valid && s !== cur.slot && !confirm(`Overwrite slot ${s + 1} (${p.name})?`)) return; const r = await request(0x24, [s], 6000); if (r.ack) alert('Save failed'); await refreshCurrent(); show('Library'); });
+    if (p.valid) btn('Export', async () => { const r = await request(0x21, [s], 6000); download(unpack(r.slice(3)), `${String(s + 1).padStart(2, '0')}-${p.name || 'patch'}.vmp`); });
+    btn('Import…', () => pickFile(async bytes => { if (p.valid && !confirm(`Overwrite slot ${s + 1}?`)) return; const r = await request(0x22, [s, ...pack(bytes)], 8000); if (r.ack) alert('Import failed (' + r.ack + ')'); show('Library'); }));
+    if (p.valid) btn('Copy to…', async () => { const to = parseInt(prompt('Copy to slot (1-64):') || '', 10) - 1; if (!(to >= 0 && to < 64)) return; if (list[to].valid && !confirm(`Overwrite slot ${to + 1} (${list[to].name})?`)) return; const r = await request(0x21, [s], 6000); const w = await request(0x22, [to, ...r.slice(3)], 8000); if (w.ack) alert('Copy failed'); show('Library'); });
+    tr.append(el('td', { textContent: String(s + 1).padStart(2, '0') }), el('td', { textContent: p.valid ? p.name : '— empty —' }), acts);
+    t.append(tr);
+  });
+  const name = el('input', { type: 'text', value: cur.name, maxLength: 12 });
+  const ren = el('button', { textContent: 'Rename' }); ren.onclick = async () => { await request(0x25, [...name.value.toUpperCase().slice(0, 12)].map(c => c.charCodeAt(0) & 127)); await refreshCurrent(); show('Library'); };
+  const exp = el('button', { textContent: 'Export current' }); exp.onclick = async () => { await refreshCurrent(); download(cur.raw, `${cur.name || 'patch'}.vmp`); };
+  const imp = el('button', { textContent: 'Open file into edit buffer' }); imp.onclick = () => pickFile(async bytes => { const r = await request(0x11, pack(bytes), 8000); if (r.ack) alert('Not a valid patch file'); await new Promise(r => setTimeout(r, 100)); await refreshCurrent(); show('Library'); });
+  panel('Current patch', el('div', { className: 'row' }, name, ren, exp, imp));
+  panel('Patch slots', t);
+}
+function download(bytes, name) { const a = el('a', { href: URL.createObjectURL(new Blob([bytes])), download: name }); a.click(); }
+function pickFile(fn) { const i = el('input', { type: 'file', accept: '.vmp' }); i.onchange = async () => fn(new Uint8Array(await i.files[0].arrayBuffer())); i.click(); }
+
+/* ---------------- browser engine (engine/ : the firmware as WebAssembly) ---------------- */
+const WORKLET = `
+class VictorProcessor extends AudioWorkletProcessor {
+  constructor(o) {
+    super();
+    const { wasm, flash, overlays } = o.processorOptions;
+    /* Overlay models: one small instance each, made when first selected. */
+    const compiled = {}, live = {};
+    for (const id in overlays) compiled[id] = new WebAssembly.Module(overlays[id]);
+    const ov = id => {
+      if (!(id in live)) {
+        live[id] = compiled[id] ? new WebAssembly.Instance(compiled[id], {}).exports : null;
+        if (live[id] && live[id]._initialize) live[id]._initialize();
+      }
+      return live[id];
+    };
+    const env = {
+      overlay_reset: id => { const v = ov(id); if (v) v.ov_reset(); },
+      overlay_render: (id, freq, rate, t, c, x, y, rising, high, conn, out, aux, n) => {
+        const v = ov(id);
+        if (!v) return 0;
+        v.ov_render(freq, rate, t, c, x, y, rising, high, conn, n);
+        new Float32Array(this.x.memory.buffer, out, n).set(new Float32Array(v.memory.buffer, v.ov_buffer(), n));
+        new Float32Array(this.x.memory.buffer, aux, n).set(new Float32Array(v.memory.buffer, v.ov_aux_buffer(), n));
+        return 1;
+      },
+    };
+    this.x = new WebAssembly.Instance(new WebAssembly.Module(wasm), { env }).exports;
+    const m = () => this.x.memory.buffer;
+    new Uint8Array(m(), this.x.web_flash_buffer(), flash.length).set(flash);
+    const err = this.x.web_init(sampleRate);
+    this.monitor = 'mix'; this.gen = this.x.web_flash_generation();
+    this.port.onmessage = e => {
+      const d = e.data;
+      if (d.t === 'midi') {
+        new Uint8Array(m(), this.x.web_midi_in_buffer(), d.data.length).set(d.data);
+        const n = this.x.web_midi(d.data.length);
+        if (n) this.port.postMessage({ t: 'midi', data: new Uint8Array(m(), this.x.web_midi_out_buffer(), n).slice() });
+        const g = this.x.web_flash_generation();
+        if (g !== this.gen) { this.gen = g; this.port.postMessage({ t: 'patches', data: new Uint8Array(m(), this.x.web_flash_buffer() + 0x100000, 0x80000).slice() }); }
+      } else if (d.t === 'adc') this.x.web_set_adc(d.rank, d.value);
+      else if (d.t === 'button') this.x.web_set_button(d.on);
+      else if (d.t === 'monitor') this.monitor = d.mode;
+    };
+    this.port.postMessage({ t: 'ready', err });
+  }
+  process(inputs, outputs) {
+    const out = outputs[0], n = out[0].length, b = () => this.x.memory.buffer;
+    this.x.web_render(n);
+    const mix = new Float32Array(b(), this.x.web_out_mix(), n);
+    const xo = new Float32Array(b(), this.x.web_out_x(), n), yo = new Float32Array(b(), this.x.web_out_y(), n);
+    const l = this.monitor === 'xy' ? xo : mix, r = this.monitor === 'mix' ? mix : yo;
+    out[0].set(l); if (out[1]) out[1].set(r);
+    return true;
+  }
+}
+registerProcessor('victor', VictorProcessor);`;
+
+/* Factory data the engine reads from flash: wave names, then the waves. */
+const FACTORY_RANGES = [[0x1178C, 126 * 11], [0x40808, 126 * 4 * 128 * 4]];
+const SAMPLE_RANGE = [0x1B1000, 0xF000];   // LA model PCM, if installed on the module (read each connect, kept in this browser)
+function idb(op, key, value) {
+  return new Promise(resolve => {
+    try {
+      const rq = indexedDB.open('victor-editor', 1);
+      rq.onupgradeneeded = () => rq.result.createObjectStore('kv');
+      rq.onerror = () => resolve(null);
+      rq.onsuccess = () => {
+        const tx = rq.result.transaction('kv', op === 'get' ? 'readonly' : 'readwrite').objectStore('kv');
+        const r = op === 'get' ? tx.get(key) : tx.put(value, key);
+        r.onsuccess = () => resolve(op === 'get' ? r.result ?? null : true);
+        r.onerror = () => resolve(null);
+      };
+    } catch (e) { resolve(null); }
+  });
+}
+const validFactory = parts => { const n = parts[0][1]; return String.fromCharCode(...n.slice(32 * 11, 32 * 11 + 4)) === 'SINE'; };
+async function readFactoryFromModule(status) {
+  const parts = [];
+  for (const [off, len] of FACTORY_RANGES) {
+    const buf = new Uint8Array(len);
+    for (let at = 0; at < len; at += 1024) {
+      const n = Math.min(1024, len - at), d = await request(0x30, [...p21(off + at), ...p14(n)], 4000);
+      if (d.ack !== undefined) throw new Error('This module firmware cannot send its waves yet (update it).');
+      buf.set(unpack(d.slice(3)).slice(0, n), at);
+      if ((at & 0x7fff) === 0) status.textContent = `Reading the factory waves from the module… ${Math.round(100 * at / len)}%`;
+    }
+    parts.push([off, buf]);
+  }
+  return parts;
+}
+function pickDump() {
+  return new Promise(resolve => {
+    const i = el('input', { type: 'file', accept: '.bin' });
+    i.onchange = async () => {
+      const b = new Uint8Array(await i.files[0].arrayBuffer());
+      resolve(b.length >= 0x80000 ? FACTORY_RANGES.map(([o, n]) => [o, b.slice(o, o + n)]) : null);
+    };
+    i.click();
+  });
+}
+let audio = null, gainNode = null;
+async function startSound() {
+  const status = document.getElementById('status');
+  if (family === 'romulus') { status.textContent = 'The browser engine plays Metamorph only; Romulus sound comes from the module.'; return; }
+  let parts = await idb('get', 'factory');
+  if (!parts && primary && primary !== virt) parts = await readFactoryFromModule(status);
+  if (!parts) {
+    /* The wave bank and names the flasher installs (served next to this page). */
+    try {
+      const get = async f => new Uint8Array(await (await fetch('firmware/' + f)).arrayBuffer());
+      const b = await Promise.all([get('wave-names.bin'), get('waves.bin')]);
+      if (b[0].length === FACTORY_RANGES[0][1] && b[1].length === FACTORY_RANGES[1][1])
+        parts = FACTORY_RANGES.map(([o], i) => [o, b[i]]);
+    } catch (e) { /* opened from disk: no fetch */ }
+  }
+  if (!parts) {
+    if (!confirm('The browser engine needs the module\'s waves. Connect the module once (they are then kept in this browser), or choose a dump file (.bin) of the module\'s external flash. Choose a file now?')) return;
+    parts = await pickDump();
+  }
+  if (!parts || !validFactory(parts)) { alert('No factory waves found in that data.'); return; }
+  await idb('put', 'factory', parts);
+  let samples = await idb('get', 'samples');
+  if (primary && primary !== virt) {
+    try {
+      const [off, len] = SAMPLE_RANGE, buf = new Uint8Array(len);
+      for (let at = 0; at < len; at += 1024) {
+        const d = await request(0x30, [...p21(off + at), ...p14(1024)], 4000);
+        if (d.ack !== undefined) throw new Error('no READ FLASH');
+        buf.set(unpack(d.slice(3)).slice(0, 1024), at);
+        if (at === 0 && String.fromCharCode(...buf.slice(0, 4)) !== 'VMFW') break;   // nothing installed
+        if ((at & 0x3fff) === 0) status.textContent = `Reading the LA samples from the module… ${Math.round(100 * at / len)}%`;
+      }
+      if (String.fromCharCode(...buf.slice(0, 4)) === 'VMFW') { samples = buf; await idb('put', 'samples', samples); }
+    } catch (e) { /* older firmware: no samples */ }
+  }
+  const flash = new Uint8Array(0x200000).fill(0xff);
+  for (const [o, b] of parts) flash.set(b, o);
+  if (samples) flash.set(samples, SAMPLE_RANGE[0]);
+  const lib = await idb('get', 'patches'); if (lib) flash.set(lib, 0x100000);
+  audio = new AudioContext({ latencyHint: 'interactive' });
+  await audio.audioWorklet.addModule('data:text/javascript;base64,' + btoa(unescape(encodeURIComponent(WORKLET))));
+  const b64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+  const wasm = b64(VICTOR_ENGINE_WASM), overlays = {};
+  if (typeof VICTOR_OVERLAYS_WASM !== 'undefined') for (const id in VICTOR_OVERLAYS_WASM) overlays[id] = b64(VICTOR_OVERLAYS_WASM[id]);
+  const node = new AudioWorkletNode(audio, 'victor', { numberOfInputs: 0, outputChannelCount: [2], processorOptions: { wasm, flash, overlays } });
+  gainNode = audio.createGain(); gainNode.gain.value = volume();
+  node.connect(gainNode).connect(audio.destination);
+  await new Promise((resolve, reject) => {
+    node.port.onmessage = e => {
+      const d = e.data;
+      if (d.t === 'ready') resolve();
+      else if (d.t === 'midi') { if (primary === virt) splitSysex(d.data).forEach(m => onMessage({ data: m })); }
+      else if (d.t === 'patches') idb('put', 'patches', d.data);
+    };
+    setTimeout(() => reject(new Error('The browser engine did not start.')), 5000);
+  });
+  virt = { send: b => node.port.postMessage({ t: 'midi', data: Uint8Array.from(b) }), port: node.port };
+  virt.port.postMessage({ t: 'monitor', mode: document.getElementById('monitor').value });
+  previewInputs();
+  if (primary && primary !== virt) { mirror = true; if (cur) virt.send([...HDR, 0x11, ...pack(cur.raw), 0xF7]); }
+  if (cur && currentTab === 'Play') show('Play');
+  soundLabel();
+}
+function splitSysex(b) { const out = []; let s = 0; for (let i = 0; i < b.length; ++i) if (b[i] === 0xF7) { out.push(b.slice(s, i + 1)); s = i + 1; } return out; }
+const volume = () => Math.pow(document.getElementById('volume').value / 100, 2);
+function soundLabel() { document.getElementById('sound').textContent = 'Browser sound: ' + (audio && audio.state === 'running' ? 'on' : 'off'); }
+async function toggleSound() {
+  try {
+    if (!audio) await startSound();
+    else if (audio.state === 'running') await audio.suspend();
+    else await audio.resume();
+  } catch (e) { document.getElementById('status').textContent = e.message; }
+  soundLabel();
+}
+
+/* Preview inputs: the browser engine's joystick, knobs, gate and notes (the
+   module's own controls are not affected). */
+const pv = { x: 0, y: 0, voct: 0.6, fm: 0, held: new Set() };
+function previewInputs() {
+  if (!virt) return;
+  const adc = (rank, v) => virt.port.postMessage({ t: 'adc', rank, value: Math.round(Math.min(1, Math.max(0, v)) * 65535) });
+  adc(0, (1 - pv.x) / 2); adc(1, (1 - pv.y) / 2);      // joystick axes read inverted
+  adc(2, pv.voct); adc(5, pv.fm);
+}
+function previewNote(n, on) {
+  if (!virt) return;
+  virt.send(on ? [0x90, n, 100] : [0x80, n, 0]);
+  on ? pv.held.add(n) : pv.held.delete(n);
+  document.querySelectorAll('.keys div').forEach(k => k.classList.toggle('on', pv.held.has(+k.dataset.n)));
+}
+const KEYMAP = 'awsedftgyhujk';   // C .. C, computer keyboard
+function previewPanel() {
+  const pad = el('canvas', { className: 'pad', width: 180, height: 180, title: 'Joystick: drag (double-click to centre). Shift-drag or right-drag also holds the joystick press (gate).' });
+  const drawPad = () => {
+    const c = pad.getContext('2d'), css = k => getComputedStyle(document.body).getPropertyValue(k);
+    c.clearRect(0, 0, 180, 180); c.strokeStyle = css('--line'); c.strokeRect(0.5, 0.5, 179, 179);
+    c.beginPath(); c.moveTo(90, 0); c.lineTo(90, 180); c.moveTo(0, 90); c.lineTo(180, 90); c.stroke();
+    c.fillStyle = css('--accent'); c.beginPath(); c.arc(90 + pv.x * 84, 90 - pv.y * 84, 7, 0, 7); c.fill();
+  };
+  const setXY = ev => { const r = pad.getBoundingClientRect(); pv.x = Math.max(-1, Math.min(1, ((ev.clientX - r.left) / r.width) * 2 - 1)); pv.y = Math.max(-1, Math.min(1, 1 - ((ev.clientY - r.top) / r.height) * 2)); previewInputs(); drawPad(); };
+  pad.onpointerdown = ev => { pad.setPointerCapture(ev.pointerId); if (ev.button === 2 || ev.shiftKey) virt.port.postMessage({ t: 'button', on: 1 }); setXY(ev); pad.onpointermove = setXY; };
+  pad.onpointerup = () => { pad.onpointermove = null; virt.port.postMessage({ t: 'button', on: 0 }); };
+  pad.oncontextmenu = e => e.preventDefault();
+  pad.ondblclick = () => { pv.x = pv.y = 0; previewInputs(); drawPad(); };
+  drawPad();
+  const knob = (name, key, title) => {
+    const i = el('input', { type: 'range', min: 0, max: 1000, value: pv[key] * 1000, title });
+    i.oninput = () => { pv[key] = i.value / 1000; previewInputs(); };
+    return el('div', { className: 'param' }, el('label', { textContent: name }), i, el('span'));
+  };
+  const keys = el('div', { className: 'keys' });
+  for (let k = 0; k < 13; ++k) {
+    const n = 60 + k, black = [1, 3, 6, 8, 10].includes(k % 12);
+    const d = el('div', { className: black ? 'black' : '', textContent: KEYMAP[k].toUpperCase() }); d.dataset.n = n;
+    d.onpointerdown = () => previewNote(n, true); d.onpointerup = d.onpointerleave = () => pv.held.has(n) && previewNote(n, false);
+    keys.append(d);
+  }
+  const gate = el('button', { textContent: 'GATE (hold)' });
+  gate.onpointerdown = () => virt.port.postMessage({ t: 'button', on: 1 }); gate.onpointerup = gate.onpointerleave = () => virt.port.postMessage({ t: 'button', on: 0 });
+  const right = el('div', { style: 'flex:1 1 300px' }, knob('V/OCT KNOB', 'voct', 'The browser engine\'s V/OCT knob (KNOB RANGE and BASE on Tune)'), knob('FM KNOB', 'fm', 'The browser engine\'s FM knob'),
+    el('div', { className: 'note', textContent: 'Notes: click the keys or type A W S E D F T G Y H U J K (with MIDI PITCH on, the note is added to the knob, C4 = no change).' }), keys, gate);
+  const p = panel('Browser preview: joystick, knobs, notes', el('div', { className: 'row' }, pad, right));
+}
+document.addEventListener('keydown', e => {
+  if (e.repeat || (e.target.tagName === 'INPUT' && e.target.type === 'text')) return;
+  const k = KEYMAP.indexOf(e.key.toLowerCase()); if (k >= 0 && virt) previewNote(60 + k, true);
+});
+document.addEventListener('keyup', e => { const k = KEYMAP.indexOf(e.key.toLowerCase()); if (k >= 0 && virt) previewNote(60 + k, false); });
+
+/* live polling */
+async function poll() {
+  for (;;) {
+    try {
+      if (currentTab === 'Play') { const d = await request(0x15); drawScope(Array.from(d)); }
+      if (['Play', 'LFO', 'ENV'].includes(currentTab)) {
+        const d = await request(0x14); const n = d[0]; let i = 1;
+        liveSrc = []; for (let s = 0; s < n; ++s, i += 2) liveSrc.push((u14(d, i) - 8192) / 8191);
+        i += 1; for (let g = 0; g < 4; ++g, i += 2) livePhase[g] = u14(d, i) / 16383;
+        drawMeters(liveSrc); drawGen();
+      }
+    } catch (e) { /* keep polling */ }
+    await new Promise(r => setTimeout(r, 80));
+  }
+}
+
+document.getElementById('connect').onclick = connect;
+document.getElementById('offline').onclick = useOffline;
+document.getElementById('sound').onclick = toggleSound;
+document.getElementById('monitor').onchange = e => virt && virt.port.postMessage({ t: 'monitor', mode: e.target.value });
+document.getElementById('volume').oninput = () => gainNode && (gainNode.gain.value = volume());
+document.getElementById('firmware').onclick = () => { location.href = 'flash.html'; };
+if (location.hash === '#romulus') document.querySelector('[data-pick="romulus"]').click();
+document.getElementById('theme').onclick = () => { const r = document.documentElement; r.dataset.theme = r.dataset.theme === 'light' ? 'dark' : 'light'; };
+buildTabs();
+</script>
+</body>
+</html>
