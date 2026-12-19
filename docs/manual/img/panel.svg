@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1010" font-family="Segoe UI, Arial, sans-serif">
+  <!-- The Victor front panel, drawn after the hardware (Eurorack, vertical).
+       Numbered callouts match the legend in the manuals. -->
+  <defs>
+    <radialGradient id="knob" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#3a3f45"/><stop offset="1" stop-color="#121417"/></radialGradient>
+    <radialGradient id="btn" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ff7b70"/><stop offset="1" stop-color="#d8261c"/></radialGradient>
+    <radialGradient id="joy" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#34383d"/><stop offset="1" stop-color="#1a1c1f"/></radialGradient>
+    <g id="jack"><circle r="27" fill="#0e1012" stroke="#2c3035" stroke-width="2"/><circle r="19" fill="#c9ccd0"/><circle r="15" fill="#8d9298"/><circle r="11" fill="#060708"/></g>
+  </defs>
+  <rect x="2" y="2" width="596" height="1006" rx="10" fill="#1d1f22"/>
+  <!-- screws -->
+  <g fill="#2a2d31" stroke="#141618"><circle cx="40" cy="34" r="15"/><circle cx="560" cy="34" r="15"/><circle cx="40" cy="976" r="15"/><circle cx="560" cy="976" r="15"/></g>
+
+  <!-- USB-C, display, DATA -->
+  <rect x="62" y="98" width="30" height="66" rx="13" fill="#0c0d0f" stroke="#7c8288" stroke-width="3"/>
+  <rect x="72" y="110" width="10" height="42" rx="4" fill="#2b2e32"/>
+  <text x="77" y="78" font-size="15" fill="#e8eaec" text-anchor="middle">USB</text>
+  <rect x="92" y="120" width="104" height="12" fill="#1aa0e6"/><rect x="402" y="120" width="48" height="12" fill="#1aa0e6"/>
+  <rect x="194" y="82" width="210" height="110" rx="8" fill="#050607" stroke="#2c3035" stroke-width="2"/>
+  <path d="M212 136 h34 l4 -30 l5 40 l5 -22 l6 18 l5 -30 l6 34 l7 -18 l6 10 l6 -24 l5 30 l6 -14 l6 8 l6 -20 l5 36 l6 -28 l5 10 h58" stroke="#43c8ff" stroke-width="2.2" fill="none"/>
+  <circle cx="500" cy="132" r="56" fill="url(#knob)" stroke="#0b0c0e" stroke-width="3"/>
+  <text x="500" y="62" font-size="20" font-weight="700" fill="#f2f3f4" text-anchor="middle">DATA</text>
+
+  <!-- PAGE / SELECT buttons and the six LEDs -->
+  <g font-weight="700" fill="#f2f3f4">
+    <text x="84" y="252" font-size="19" text-anchor="middle">PAGE</text>
+    <text x="508" y="252" font-size="19" text-anchor="middle">SELECT</text>
+    <text x="122" y="303" font-size="19" fill="#43b6f0">XMOD</text>
+    <text x="122" y="396" font-size="19" fill="#43b6f0">YMOD</text>
+    <text x="466" y="303" font-size="19" fill="#43b6f0" text-anchor="end">SAVE</text>
+    <text x="466" y="396" font-size="19" fill="#43b6f0" text-anchor="end">FREQ</text>
+  </g>
+  <circle cx="84" cy="296" r="25" fill="url(#btn)"/><circle cx="84" cy="389" r="25" fill="url(#btn)"/>
+  <circle cx="508" cy="296" r="25" fill="url(#btn)"/><circle cx="508" cy="389" r="25" fill="url(#btn)"/>
+  <g fill="#f2f3f4"><path d="M30 286 l14 10 l-14 10z"/><path d="M48 379 l-14 10 l14 10z"/><path d="M548 286 l14 10 l-14 10z"/><path d="M566 379 l-14 10 l14 10z"/></g>
+  <g font-size="9.5" font-weight="800" text-anchor="middle">
+    <rect x="200" y="246" width="27" height="24" rx="3" fill="#e9ebed"/><text x="213.5" y="256" fill="#15171a">OSC</text><text x="213.5" y="267" fill="#15171a">A</text>
+    <rect x="231" y="246" width="27" height="24" rx="3" fill="#e9ebed"/><text x="244.5" y="256" fill="#15171a">OSC</text><text x="244.5" y="267" fill="#15171a">B</text>
+    <rect x="262" y="246" width="27" height="24" rx="3" fill="#e9ebed"/><text x="275.5" y="256" fill="#15171a">OSC</text><text x="275.5" y="267" fill="#15171a">C</text>
+    <rect x="293" y="246" width="27" height="24" rx="3" fill="#e9ebed"/><text x="306.5" y="256" fill="#15171a">OSC</text><text x="306.5" y="267" fill="#15171a">D</text>
+    <rect x="324" y="246" width="27" height="24" rx="3" fill="#e9ebed"/><text x="337.5" y="256" fill="#15171a">MIX</text><text x="337.5" y="267" fill="#15171a">ENV</text>
+    <rect x="355" y="246" width="27" height="24" rx="3" fill="#e9ebed"/><path d="M359 258 q4.5 -9 9 0 t9 0" stroke="#15171a" stroke-width="2" fill="none"/>
+  </g>
+  <g><circle cx="213.5" cy="298" r="8" fill="#3a3e43"/><circle cx="244.5" cy="298" r="8" fill="#3a3e43"/><circle cx="275.5" cy="298" r="8" fill="#3a3e43"/>
+     <circle cx="306.5" cy="298" r="8" fill="#5ee06a"/><circle cx="337.5" cy="298" r="8" fill="#3a3e43"/><circle cx="368.5" cy="298" r="8" fill="#3a3e43"/></g>
+
+  <!-- Joystick with A / B / C / D -->
+  <g fill="#1aa0e6"><path d="M268 356 h60 l-30 -24z"/><path d="M268 618 h60 l-30 24z"/><path d="M168 486 v-56 l-26 28z"/><path d="M428 486 v-56 l26 28z"/></g>
+  <g font-size="18" font-weight="800" font-style="italic" fill="#f2f3f4" text-anchor="middle">
+    <text x="298" y="352">B</text><text x="298" y="636">D</text><text x="156" y="465">A</text><text x="440" y="465">C</text></g>
+  <circle cx="298" cy="487" r="118" fill="#0b0c0e"/>
+  <circle cx="298" cy="487" r="104" fill="#141618" stroke="#2a2d31" stroke-width="3"/>
+  <circle cx="298" cy="487" r="80" fill="url(#joy)" stroke="#090a0b" stroke-width="2"/>
+
+  <!-- input / output boxes and lines from A and C -->
+  <g fill="none" stroke="#e8eaec" stroke-width="2.5">
+    <path d="M142 458 H82 V632"/><path d="M454 458 H514 V632"/>
+    <rect x="34" y="632" width="96" height="214" rx="5"/><rect x="466" y="632" width="96" height="214" rx="5"/>
+  </g>
+  <g font-size="19" font-weight="700" fill="#f2f3f4" text-anchor="middle">
+    <text x="82" y="660">X IN</text><text x="82" y="767">Y IN</text>
+    <text x="514" y="660">X OUT</text><text x="514" y="767">Y OUT</text>
+    <text x="82" y="874">GATE IN</text><text x="228" y="874">V/OCT</text><text x="514" y="874">MIX OUT</text>
+    <text x="228" y="708">FREQ</text><text x="372" y="708">FM</text>
+  </g>
+  <use href="#jack" x="82" y="706"/><use href="#jack" x="82" y="812"/>
+  <use href="#jack" x="514" y="706"/><use href="#jack" x="514" y="812"/>
+  <use href="#jack" x="82" y="918"/><use href="#jack" x="228" y="918"/><use href="#jack" x="372" y="918"/><use href="#jack" x="514" y="918"/>
+
+  <!-- FREQ and FM knobs; the FM knob sets the level of the FM jack below it -->
+  <circle cx="228" cy="752" r="26" fill="url(#knob)" stroke="#0b0c0e" stroke-width="2"/><rect x="204" y="749" width="14" height="5" rx="2" fill="#f2f3f4"/>
+  <circle cx="372" cy="752" r="26" fill="url(#knob)" stroke="#0b0c0e" stroke-width="2"/><rect x="369" y="728" width="5" height="14" rx="2" fill="#f2f3f4"/>
+  <g stroke="#e8eaec" stroke-width="2.5"><line x1="372" y1="790" x2="372" y2="884"/></g>
+  <g font-size="20" font-weight="700" fill="#f2f3f4"><text x="340" y="796">−</text><text x="390" y="796">+</text></g>
+
+  <!-- callouts -->
+  <g font-size="15" font-weight="800" fill="#06090c" text-anchor="middle">
+    <g fill="#ffd33d"><circle cx="190" cy="80" r="13"/><circle cx="392" cy="298" r="13"/><circle cx="34" cy="250" r="13"/><circle cx="558" cy="96" r="13"/>
+      <circle cx="574" cy="246" r="13"/><circle cx="190" cy="740" r="13"/><circle cx="412" cy="740" r="13"/><circle cx="20" cy="640" r="13"/><circle cx="580" cy="640" r="13"/><circle cx="104" cy="96" r="13"/>
+      <circle cx="404" cy="918" r="13"/></g>
+    <text x="190" y="85">1</text><text x="392" y="303">2</text><text x="34" y="255">3</text><text x="558" y="101">4</text>
+    <text x="574" y="251">5</text><text x="190" y="745">6</text><text x="412" y="745">7</text><text x="20" y="645">8</text><text x="580" y="645">9</text><text x="104" y="101">10</text>
+    <text x="404" y="923">8</text>
+  </g>
+</svg>

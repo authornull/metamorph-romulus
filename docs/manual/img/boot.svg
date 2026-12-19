@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 128" font-family="Segoe UI, Arial, sans-serif">
+  <g text-anchor="middle">
+    <rect x="4" y="4" width="200" height="120" rx="10" fill="#15191d"/>
+    <text x="104" y="34" font-size="10" fill="#9fdcff" letter-spacing="2">NO BUTTON</text>
+    <text x="104" y="64" font-size="17" font-weight="800" fill="#fff">METAMORPH</text>
+    <text x="104" y="86" font-size="10" fill="#c9d6df">the custom firmware</text>
+    <text x="104" y="104" font-size="9" fill="#8a9ba8">normal start</text>
+
+    <rect x="220" y="4" width="200" height="120" rx="10" fill="#fff" stroke="#15191d" stroke-width="1.5"/>
+    <text x="320" y="34" font-size="10" fill="#0b7fb8" letter-spacing="2">HOLD SAVE</text>
+    <text x="320" y="64" font-size="17" font-weight="800" fill="#15191d">ORIGINAL</text>
+    <text x="320" y="86" font-size="10" fill="#5b6670">the Behringer firmware</text>
+    <text x="320" y="104" font-size="9" fill="#8a9ba8">and its update mode</text>
+
+    <rect x="436" y="4" width="200" height="120" rx="10" fill="#fff" stroke="#15191d" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="536" y="34" font-size="10" fill="#b5521b" letter-spacing="2">HOLD X/MOD</text>
+    <text x="536" y="64" font-size="17" font-weight="800" fill="#15191d">USB DFU</text>
+    <text x="536" y="86" font-size="10" fill="#5b6670">STM32 bootloader</text>
+    <text x="536" y="104" font-size="9" fill="#8a9ba8">for developers / recovery</text>
+  </g>
+</svg>

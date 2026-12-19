@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 222" font-family="Segoe UI, Arial, sans-serif">
+  <!-- Pages and their LEDs: green = first page, red = second -->
+  <g font-size="10.5" text-anchor="middle">
+    <g transform="translate(55 0)">
+      <circle cx="0" cy="22" r="11" fill="#3bd16f"/><path d="M0 11 a11 11 0 0 1 0 22z" fill="#e5484d"/>
+      <text y="52" font-weight="800" fill="#15191d">LED 1</text>
+      <rect x="-48" y="62" width="96" height="30" rx="5" fill="#e7f6ec" stroke="#3bd16f"/><text y="81" font-weight="700" fill="#1d6b3c">PLAY</text>
+      <rect x="-48" y="100" width="96" height="30" rx="5" fill="#fdeaea" stroke="#e5484d"/><text y="119" font-weight="700" fill="#a62f33">SCOPE</text>
+    </g>
+    <g transform="translate(161 0)">
+      <circle cx="0" cy="22" r="11" fill="#3bd16f"/><path d="M0 11 a11 11 0 0 1 0 22z" fill="#e5484d"/>
+      <text y="52" font-weight="800" fill="#15191d">LED 2</text>
+      <rect x="-48" y="62" width="96" height="30" rx="5" fill="#e7f6ec" stroke="#3bd16f"/><text y="81" font-weight="700" fill="#1d6b3c">MODEL</text>
+      <rect x="-48" y="100" width="96" height="116" rx="5" fill="#fdeaea" stroke="#e5484d"/><text y="117" font-weight="700" fill="#a62f33">FX tabs</text>
+      <text y="134" fill="#a62f33">FLT · CHR</text><text y="150" fill="#a62f33">DLY · VRB</text><text y="166" fill="#a62f33">DYN</text>
+      <text y="188" font-size="8.5" fill="#7a4a4c">filter → chorus →</text><text y="200" font-size="8.5" fill="#7a4a4c">delay → reverb</text><text y="211" font-size="8.5" fill="#7a4a4c">→ dynamics</text>
+    </g>
+    <g transform="translate(267 0)">
+      <circle cx="0" cy="22" r="11" fill="#3bd16f"/><path d="M0 11 a11 11 0 0 1 0 22z" fill="#e5484d"/>
+      <text y="52" font-weight="800" fill="#15191d">LED 3</text>
+      <rect x="-48" y="62" width="96" height="30" rx="5" fill="#e7f6ec" stroke="#3bd16f"/><text y="81" font-weight="700" fill="#1d6b3c">TUNE</text>
+      <rect x="-48" y="100" width="96" height="30" rx="5" fill="#fdeaea" stroke="#e5484d"/><text y="119" font-weight="700" fill="#a62f33">I/O</text>
+    </g>
+    <g transform="translate(373 0)">
+      <circle cx="0" cy="22" r="11" fill="#3bd16f"/><path d="M0 11 a11 11 0 0 1 0 22z" fill="#e5484d"/>
+      <text y="52" font-weight="800" fill="#15191d">LED 4</text>
+      <rect x="-48" y="62" width="96" height="30" rx="5" fill="#e7f6ec" stroke="#3bd16f"/><text y="81" font-weight="700" fill="#1d6b3c">MOD</text>
+      <rect x="-48" y="100" width="96" height="30" rx="5" fill="#fdeaea" stroke="#e5484d"/><text y="119" font-weight="700" fill="#a62f33">SEQ</text>
+    </g>
+    <g transform="translate(479 0)">
+      <circle cx="0" cy="22" r="11" fill="#3bd16f"/><path d="M0 11 a11 11 0 0 1 0 22z" fill="#e5484d"/>
+      <text y="52" font-weight="800" fill="#15191d">LED 5</text>
+      <rect x="-48" y="62" width="96" height="30" rx="5" fill="#e7f6ec" stroke="#3bd16f"/><text y="81" font-weight="700" fill="#1d6b3c">LFO 1–4</text>
+      <rect x="-48" y="100" width="96" height="30" rx="5" fill="#fdeaea" stroke="#e5484d"/><text y="119" font-weight="700" fill="#a62f33">ENV 1–4</text>
+    </g>
+    <g transform="translate(585 0)">
+      <circle cx="0" cy="22" r="11" fill="#3bd16f"/><path d="M0 11 a11 11 0 0 1 0 22z" fill="#e5484d"/>
+      <text y="52" font-weight="800" fill="#15191d">LED 6</text>
+      <rect x="-48" y="62" width="96" height="30" rx="5" fill="#e7f6ec" stroke="#3bd16f"/><text y="81" font-weight="700" fill="#1d6b3c">PATCH</text>
+      <rect x="-48" y="100" width="96" height="30" rx="5" fill="#fdeaea" stroke="#e5484d"/><text y="119" font-weight="700" fill="#a62f33">SYSTEM</text>
+    </g>
+  </g>
+  <g font-size="9.5" fill="#5b6670">
+    <text x="8" y="160">X/MOD → next page</text>
+    <text x="8" y="174">Y/MOD → previous</text>
+    <text x="8" y="188">FREQ (hold) → overview</text>
+  </g>
+</svg>

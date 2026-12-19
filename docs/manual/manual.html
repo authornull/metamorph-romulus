@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Victor Metamorph User Manual: Behringer Victor macro oscillator firmware</title>
+<meta name="description" content="User manual for Metamorph, the open-source macro-oscillator firmware for the Behringer Victor: 41 models, modulation matrix, LFOs, envelopes, sequencer and effects.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230d0e0f'/%3E%3Crect x='3' y='3' width='10' height='10' fill='%23ff4b3e'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0d0e0f">
+<link rel="canonical" href="https://SITE_URL/manual/manual.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Victor Metamorph and Romulus">
+<meta property="og:title" content="Victor Metamorph User Manual: Behringer Victor macro oscillator firmware"><meta property="og:description" content="User manual for Metamorph, the open-source macro-oscillator firmware for the Behringer Victor: 41 models, modulation matrix, LFOs, envelopes, sequencer and effects.">
+<meta property="og:url" content="https://SITE_URL/manual/manual.html">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+
+<!-- ================= COVER ================= -->
+<section class="cover">
+  <div>
+    <div class="kicker">User Manual</div>
+    <h1>VICTOR<br>METAMORPH<span>MACRO OSCILLATOR FIRMWARE</span></h1>
+  </div>
+  <div class="screen"><span class="oled big" style="display:block"><img src="img/play.png" alt="" style="width:100%"></span></div>
+  <div class="meta"><span>For the Behringer Victor · Firmware 0.4</span><span>Independent firmware, not affiliated with Behringer / Music Tribe</span></div>
+</section>
+
+<div class="sheet">
+
+<!-- ================= CONTENTS ================= -->
+<section>
+  <h1 style="font-size:22pt;margin:0 0 6mm">Contents</h1>
+  <nav class="toc">
+    <a href="#c1"><span>1</span>Introduction</a>
+    <a href="#c2"><span>2</span>The panel</a>
+    <a href="#c3"><span>3</span>Starting up</a>
+    <a href="#c4"><span>4</span>Working with the interface</a>
+    <a href="#c5"><span>5</span>PLAY and SCOPE</a>
+    <a href="#c6"><span>6</span>MODEL: the sound engine</a>
+    <a href="#c7"><span>7</span>Filter and effects</a>
+    <a href="#c8"><span>8</span>TUNE: pitch</a>
+    <a href="#c9"><span>9</span>I/O: inputs and outputs</a>
+    <a href="#c10"><span>10</span>Modulation</a>
+    <a href="#c11"><span>11</span>LFOs, envelopes and motion</a>
+    <a href="#c12"><span>12</span>SEQ: sequencer and arpeggiator</a>
+    <a href="#c13"><span>13</span>PATCH: sounds and slots</a>
+    <a href="#c14"><span>14</span>SYSTEM: settings and calibration</a>
+    <a href="#c15"><span>15</span>MIDI, USB and updates</a>
+    <a href="#a"><span>A</span>Models</a>
+    <a href="#b"><span>B</span>Factory sounds</a>
+    <a href="#c"><span>C</span>Modulation reference</a>
+    <a href="#d"><span>D</span>Troubleshooting</a>
+    <a href="#e"><span>E</span>Specifications</a>
+  </nav>
+
+  <p class="caution"><b>No warranty, no support</b>Unofficial firmware, provided as is and used entirely at your own risk. Flashing can fail and can leave a module unusable; no responsibility is accepted for damaged or bricked devices or lost data, and no support or help is offered. Behringer's bootloader is not modified, which normally leaves their updater available for reinstalling, but that is not guaranteed.</p>
+  <h2>About this manual</h2>
+  <table class="plain">
+    <tr><th style="width:42mm">You see</th><th>It means</th></tr>
+    <tr><td><span class="k">SAVE</span></td><td>A front-panel control: press briefly and release.</td></tr>
+    <tr><td><span class="k hold">SAVE</span></td><td>Hold for about half a second (a long press).</td></tr>
+    <tr><td><span class="k">X/MOD</span> + <span class="k">DATA</span></td><td>Hold the first control while turning or pressing the second.</td></tr>
+    <tr><td><span class="s">SAVE TO 01</span></td><td>Text as it appears on the display.</td></tr>
+    <tr><td><span class="jack">GATE IN</span></td><td>A jack.</td></tr>
+    <tr><td>MODEL › WAVE A</td><td>A row (WAVE A) on a page (MODEL).</td></tr>
+  </table>
+  <p class="note"><b>Note</b>Every screen in this manual is a real capture of the firmware, made by running its own interface code.</p>
+</section>
+
+<!-- ================= 1 INTRODUCTION ================= -->
+<section class="chapter" id="c1">
+  <h1><span class="num">1</span>Introduction</h1>
+  <p class="lead">Metamorph replaces the Victor's firmware with a stereo macro oscillator: one voice, many ways of making it.</p>
+  <p>The Victor's joystick, knobs, jacks and screen stay as they are; what they do changes. At its centre is a choice of
+  <b>41 synthesis models</b>, from the Victor's own vector synthesis to wavefolding, FM, granular and physical models. Every model
+  is played with the same four macro controls, so modulation and presets carry across models. Around the model sit a
+  filter, chorus, delay, reverb and dynamics, all in stereo. A modulation system ties it together: four LFOs, four envelopes,
+  the joystick and every input can move any of 67 destinations.</p>
+
+  <h2>At a glance</h2>
+  <div class="cols">
+    <h3>Sound</h3>
+    <ul><li>41 models in 8 groups (native, Mutable Instruments Plaits engines, Braids ports)</li>
+        <li>Stereo throughout: each model's main and second (AUX) output</li>
+        <li>126 single-cycle waves (from the AKWF library) in families, with per-wave tuning on VECTOR</li>
+        <li>Morph between any two patches</li></ul>
+    <h3>Processing</h3>
+    <ul><li>Filter: 8 types (SVF, ladder, formant, comb, phaser…)</li>
+        <li>Chorus, delay (8 types), reverb (4 voicings)</li>
+        <li>Compressor or look-ahead limiter</li>
+        <li>Patch VOLUME and a global MASTER</li></ul>
+    <h3>Modulation</h3>
+    <ul><li>4 LFOs (7 shapes) and 4 envelopes (3 modes)</li>
+        <li>Joystick motion recording into any LFO or envelope</li>
+        <li>16-route matrix; ASSIGN by moving a control</li>
+        <li>Input conditioning: level, polarity, response, smoothing, offset</li></ul>
+    <h3>Play and store</h3>
+    <ul><li>16-step sequencer and arpeggiator, internal, gate or MIDI clock</li>
+        <li>64 patch slots, 50 factory sounds</li>
+        <li>USB MIDI with MIDI learn, and a browser editor</li>
+        <li>Firmware updates over USB</li></ul>
+  </div>
+
+  <h2>How it is organised</h2>
+  <div class="diagram"><img src="img/signal.svg" alt="Signal flow"></div>
+  <p>Sound flows left to right: the model makes a stereo pair; the filter shapes it; LEVEL (usually played by envelope 1) gates it;
+  chorus, delay and reverb add space; dynamics control it; VOLUME and MASTER set the final level. Chapters 5 to 14 follow the pages
+  in the same order as the panel.</p>
+</section>
+
+<!-- ================= 2 PANEL ================= -->
+<section class="chapter" id="c2">
+  <h1><span class="num">2</span>The panel</h1>
+  <p class="lead">A Eurorack panel: a display, DATA, four buttons, six page LEDs, the joystick, two knobs, eight jacks and USB.</p>
+  <div class="panelgrid">
+    <div class="diagram" style="margin:0"><img src="img/panel.svg" alt="The Victor front panel"></div>
+    <div>
+      <h2 style="margin-top:0;border-top:0">Controls</h2>
+      <table class="tight">
+        <tr><th>#</th><th>Control</th><th>Function</th></tr>
+        <tr><td>1</td><td>Display</td><td>128 × 64 pixels: the current page, tabs, lists, graphs and popups.</td></tr>
+        <tr><td>2</td><td>Page LEDs</td><td>The six LEDs under OSC A, OSC B, OSC C, OSC D, MIX ENV and the wave symbol are page LEDs 1–6. Each stands for two pages: green for the first, red for the second (chapter 4).</td></tr>
+        <tr><td>3</td><td>PAGE: <span class="k">X/MOD</span> <span class="k">Y/MOD</span></td><td>Next / previous page. Held: modulation (chapter 10).</td></tr>
+        <tr><td>4</td><td><span class="k">DATA</span></td><td>Endless encoder: moves the highlight, changes values (faster when turned quickly).</td></tr>
+        <tr><td>5</td><td>SELECT: <span class="k">SAVE</span> <span class="k">FREQ</span></td><td>Select / confirm and back / cancel. Held: actions and the page overview.</td></tr>
+        <tr><td>J</td><td>Joystick</td><td>Two modulation sources (JOY X, JOY Y), by default VECTOR X / Y: A west, B north, C east, D south. Pressing it plays the envelopes like a gate.</td></tr>
+        <tr><td>6</td><td>FREQ knob</td><td>Pitch, over KNOB RANGE octaves from KNOB BASE (TUNE page).</td></tr>
+        <tr><td>7</td><td>FM knob</td><td>A modulation source (FM KNOB), by default to TIMBRE.</td></tr>
+        <tr><td>10</td><td>USB-C</td><td>MIDI, the browser editor and firmware updates.</td></tr>
+      </table>
+      <p style="font-size:8.5pt;color:var(--dim)">Button LEDs light while held; SAVE stays lit while you edit a value.</p>
+    </div>
+  </div>
+
+  <h2>Jacks</h2>
+  <table>
+    <tr><th>Jack</th><th>Kind</th><th>Use</th></tr>
+    <tr><td>V/OCT</td><td>Input</td><td>Pitch, 1 V/octave, after calibration (SYSTEM › CALIBRATE V/OCT). Ignored until calibrated.</td></tr>
+    <tr><td>GATE IN</td><td>Input</td><td>Plays the envelopes, clocks the sequencer when CLOCK = GATE IN. Plugging a cable also decides LEVEL ENV = AUTO (chapter 14).</td></tr>
+    <tr><td>X IN, Y IN</td><td>Input</td><td>CV, by default added to VECTOR X / Y. Modulation sources X IN / Y IN; read 0 when unplugged.</td></tr>
+    <tr><td>FM IN</td><td>Input</td><td>The jack under the FM knob. CV, by default to TIMBRE. Modulation source FM IN.</td></tr>
+    <tr><td>X OUT, Y OUT</td><td>Output</td><td>Stereo audio (STR L / STR R, the factory setting) or control voltages: joystick, LFOs, envelopes, gate or a matrix mix (I/O page). DC-coupled, 12-bit.</td></tr>
+    <tr><td>MIX OUT</td><td>Output</td><td>Mono audio: the left channel or the sum, as SYSTEM › OUTPUT sets.</td></tr>
+  </table>
+  <p class="caution"><b>Caution</b>X OUT and Y OUT are DC-coupled. Only the pitch sources are calibrated (SYSTEM › CALIBRATE X/Y OUT); check other voltages with a meter before
+  relying on a precise voltage, and use inputs that accept DC.</p>
+</section>
+
+<!-- ================= 3 STARTING UP ================= -->
+<section class="chapter" id="c3">
+  <h1><span class="num">3</span>Starting up</h1>
+  <p class="lead">What happens when you switch on, and how to choose between Metamorph and the original firmware.</p>
+  <div class="diagram"><img src="img/boot.svg" alt="Start-up choices"></div>
+  <p>On a Victor set up with the Metamorph boot chooser, the button you hold at power-on decides what starts:</p>
+  <ul>
+    <li><b>No button:</b> Metamorph. If its firmware is missing or damaged, the original firmware starts instead (or DFU, if the original firmware was not kept at installation).</li>
+    <li><span class="k hold">SAVE</span>: the original Behringer firmware, if it was kept at installation (otherwise DFU).</li>
+    <li><span class="k hold">X/MOD</span>: the STM32 USB DFU bootloader, used by developers and for recovery.</li>
+  </ul>
+  <p>Metamorph shows a short start-up animation, then comes back exactly where you left it: the same patch, the same page, and any
+  edits you had not saved (marked as unsaved). Settings such as brightness and MIDI channel are kept too.</p>
+  <p class="tip"><b>Tip</b>Unsaved edits are kept automatically a few seconds after you stop changing the sound. Switching off right after an edit may lose
+  only the last few seconds.</p>
+
+  <h2>A first sound</h2>
+  <ol class="steps">
+    <li>Connect <span class="jack">MIX OUT</span>, or <span class="jack">X OUT</span> and <span class="jack">Y OUT</span> for stereo.</li>
+    <li>Switch on. With no cable in <span class="jack">GATE IN</span>, the patch plays continuously; with one, play it with gates or by pressing the joystick.</li>
+    <li>Move the joystick and turn the FM knob. Turn the FREQ knob for pitch.</li>
+    <li>Load other sounds from the PATCH page (chapter 13).</li>
+  </ol>
+</section>
+
+<!-- ================= 4 INTERFACE ================= -->
+<section class="chapter" id="c4">
+  <h1><span class="num">4</span>Working with the interface</h1>
+  <p class="lead">Sixteen pages in six groups, one way of editing everywhere.</p>
+
+  <h2>Pages and LEDs</h2>
+  <div class="diagram"><img src="img/pages.svg" alt="Pages and LEDs"></div>
+  <p><span class="k">X/MOD</span> steps to the next page and <span class="k">Y/MOD</span> to the previous one, through the groups in this order.
+  The current page lights its LED in its colour. The pages of a group appear as <b>tabs</b> in the title bar, with the current one boxed.</p>
+  <div class="side">
+    <figure><span class="oled"><img src="img/overview.png" alt=""></span><figcaption>The page overview (hold FREQ).</figcaption></figure>
+    <div>
+      <h3>Jump anywhere</h3>
+      <p>Hold <span class="k">FREQ</span>: the overview shows every page as an icon, one column per LED. Keep holding, turn <span class="k">DATA</span> to a
+      page (its full name appears at the bottom) and let go to go there.</p>
+      <h3>Other LED signals</h3>
+      <ul><li>LED 1 glows amber while the gate is on.</li>
+          <li>LED 5 follows the selected LFO (green) and envelope (red); amber while recording motion.</li>
+          <li>LED 6 is amber while the patch has unsaved edits, and blinks during COMPARE.</li></ul>
+    </div>
+  </div>
+
+  <h2>Editing</h2>
+  <div class="side">
+    <figure><span class="oled"><img src="img/flt.png" alt=""></span><figcaption>A page with a graph above a four-row list.</figcaption></figure>
+    <ol class="steps">
+      <li>Turn <span class="k">DATA</span> to highlight a row.</li>
+      <li>Press <span class="k">SAVE</span>: the value is boxed and <span class="k">DATA</span> changes it.</li>
+      <li>Press <span class="k">SAVE</span> to keep the value, or <span class="k">FREQ</span> to cancel. <span class="k">X/MOD</span> / <span class="k">Y/MOD</span> also keep it and change page.</li>
+    </ol>
+  </div>
+  <ul>
+    <li><b>Sliders</b> show continuous values; bipolar ones fill from the centre. A <b>tick</b> marks the live value when the parameter is modulated.</li>
+    <li><b>~</b> after a name: one source modulates it. <b>~2</b>, <b>~3</b>: several.</li>
+    <li><b>Hidden rows:</b> rows that do nothing in the current mode are hidden. Names can follow the mode: the delay's MOD row reads WOW on TAPE and SWING on MULTITAP.</li>
+    <li><span class="k">FREQ</span> at a page's top level returns to PLAY.</li>
+  </ul>
+  <div class="side">
+    <figure><span class="oled"><img src="img/popup.png" alt=""></span><figcaption>The value popup.</figcaption></figure>
+    <p>While you turn <span class="k">DATA</span>, a large <b>popup</b> shows the value, with the name and any modulation source. It disappears on its own.
+    It can be switched off in SYSTEM › VALUE POPUP, as can the page-change animation (PAGE SLIDE).</p>
+  </div>
+
+  <h2>Three menus</h2>
+  <div class="shots three">
+    <figure><span class="oled"><img src="img/actions.png" alt=""></span><figcaption><span class="k hold">SAVE</span>: actions (chapter 13).</figcaption></figure>
+    <figure><span class="oled"><img src="img/routes_menu.png" alt=""></span><figcaption><span class="k hold">Y/MOD</span>: this parameter's modulation (chapter 10).</figcaption></figure>
+    <figure><span class="oled"><img src="img/tidy.png" alt=""></span><figcaption><span class="k hold">Y/MOD</span> on MOD: tidy routes.</figcaption></figure>
+  </div>
+  <p>In any menu, <span class="k">DATA</span> chooses, <span class="k">SAVE</span> runs the item, <span class="k">FREQ</span> closes it. Anything that deletes asks first:
+  <span class="s">SAVE = YES   FREQ = NO</span>.</p>
+</section>
+
+<!-- ================= 5 PLAY / SCOPE ================= -->
+<section class="chapter" id="c5">
+  <h1><span class="num">5</span>PLAY and SCOPE</h1>
+  <p class="lead">The performance page, and a page for seeing what you hear. LED 1.</p>
+  <h2>PLAY</h2>
+  <div class="side">
+    <figure><span class="oled"><img src="img/play.png" alt=""></span><figcaption>PLAY with 01 VECTOR PAD.</figcaption></figure>
+    <div>
+      <p>The top line shows the slot, patch name and model. On the left, the <b>vector pad</b>: the joystick's position, with the four
+      wave positions A–D. On the right, one cycle of the current waveform. Below, the joystick's two destinations and values.</p>
+      <p>The bottom line is <b>DATA's target</b>, with its value and bar, then eight small meters: LFO 1–4 and ENV 1–4.</p>
+    </div>
+  </div>
+  <table>
+    <tr><th>Control on PLAY</th><th>Does</th></tr>
+    <tr><td><span class="k">DATA</span></td><td>Changes the target shown at the bottom.</td></tr>
+    <tr><td><span class="k">SAVE</span></td><td>Steps the target: TIMBRE › COLOR › LEVEL › COARSE › MASTER. The first four are the model's names (for example SCAN and TONE on VECTOR).</td></tr>
+    <tr><td><span class="k hold">Y/MOD</span></td><td>Modulation for the target (chapter 10).</td></tr>
+  </table>
+  <div class="side">
+    <figure><span class="oled"><img src="img/play_master.png" alt=""></span><figcaption>MASTER: the global output level.</figcaption></figure>
+    <p><b>MASTER</b> is the volume of the whole module, not of the patch: it stays when you change sounds and is kept with the settings.
+    It scales every audio output after everything else, with an audio taper (50% = −12 dB). Control voltages on X / Y OUT are not affected.</p>
+  </div>
+
+  <h2>SCOPE</h2>
+  <p>Three views as tabs. <span class="k">SAVE</span> steps through them; <span class="k">DATA</span> zooms.</p>
+  <div class="shots three">
+    <figure><span class="oled"><img src="img/scope_wav.png" alt=""></span><figcaption><b>WAV</b>: tuner and oscilloscope.</figcaption></figure>
+    <figure><span class="oled"><img src="img/scope_spc.png" alt=""></span><figcaption><b>SPC</b>: spectrogram.</figcaption></figure>
+    <figure><span class="oled"><img src="img/scope_vec.png" alt=""></span><figcaption><b>VEC</b>: stereo vector.</figcaption></figure>
+  </div>
+  <ul>
+    <li><b>WAV:</b> the note, cents (with a ±50 cent bar) and frequency the oscillator is set to, V/OCT input included, so you can check tracking without a tuner. Below, the waveform, triggered on a rising zero crossing; <span class="k">DATA</span> shows 1, 2, 4 or 8 cycles.</li>
+    <li><b>SPC:</b> a scrolling spectrogram of the final output, 40 Hz to 8 kHz on a logarithmic axis, newest at the right. <span class="k">DATA</span> sets the speed.</li>
+    <li><b>VEC:</b> a stereo vector display. Mono is a vertical line; wide stereo spreads sideways. The bar at the right is the correlation: +1 (mono) at the top, −1 (out of phase) at the bottom. <span class="k">DATA</span> zooms ×1–×8.</li>
+  </ul>
+</section>
+
+<!-- ================= 6 MODEL ================= -->
+<section class="chapter" id="c6">
+  <h1><span class="num">6</span>MODEL: the sound engine</h1>
+  <p class="lead">Choose the synthesis model and set its controls. LED 2, green.</p>
+  <div class="side">
+    <figure><span class="oled"><img src="img/model.png" alt=""></span><figcaption>MODEL with VECTOR.</figcaption></figure>
+    <div>
+      <h3>Choosing a model</h3>
+      <ol class="steps">
+        <li>Highlight <span class="s">MODEL</span> and press <span class="k">SAVE</span>.</li>
+        <li>Turn <span class="k">DATA</span>: the popup shows each model with its group. Hold <span class="k">SAVE</span> while turning to jump to the next group's first model.</li>
+        <li>Press <span class="k">SAVE</span> to switch. <span class="k">FREQ</span> keeps the old model.</li>
+      </ol>
+      <p>The change happens only when you confirm, so browsing never interrupts the sound.</p>
+    </div>
+  </div>
+
+  <h2>The four macro controls</h2>
+  <p>Every model has the same four controls, <b>TIMBRE</b>, <b>COLOR</b>, <b>X</b> and <b>Y</b>, and names them on screen after what they do: on
+  VECTOR they are SCAN, TONE, VECTOR X and VECTOR Y; on SUPERSAW they are DETUNE, MIX, SPREAD and SUB. Because the controls are shared,
+  routes and joystick settings keep working when you change model. Appendix A lists every model's names.</p>
+  <p class="note"><b>Note</b>Where a model's original joystick control changed the pitch (detune, ratio, chord), it is moved to TIMBRE so that the
+  joystick never detunes the sound by accident.</p>
+
+  <h2>LEVEL</h2>
+  <p>LEVEL is the amplifier after the filter. In the factory sounds, envelope 1 plays it, so it opens with the gate. With no cable in
+  <span class="jack">GATE IN</span> it stays open (SYSTEM › LEVEL ENV).</p>
+
+  <h2>VECTOR</h2>
+  <div class="side">
+    <figure><span class="oled"><img src="img/model_tuning.png" alt=""></span><figcaption>Each wave has its own tuning.</figcaption></figure>
+    <div>
+      <p>VECTOR mixes four waves placed at the compass points of the joystick: <b>A west, B north, C east, D south</b>. The edges of the square
+      are pure waves; corners blend two; the centre blends all four.</p>
+      <p><b>WAVE A–D</b> choose a wave family (for example ARCH 1–9). <b>SCAN</b> (TIMBRE) moves through each family from dark to bright, crossfading
+      smoothly. <b>TONE</b> (COLOR) is a gentle low-pass.</p>
+      <p>Under each WAVE, <b>COARSE</b> (±24 semitones) and <b>FINE</b> (±100 cents) tune that wave alone, as on the original Victor: stack
+      fifths and octaves across the square, or detune for movement. Each wave is band-limited at its own pitch.</p>
+    </div>
+  </div>
+
+  <h2>MORPH</h2>
+  <p>At the bottom of the MODEL page, <b>MORPH TO</b> picks another patch slot and <b>MORPH</b> (0–100%) blends this sound toward it.
+  Continuous parameters glide; stepped ones (model, waves, menu settings) switch at 50%. Pitch, inputs, outputs, the sequencer and
+  the routes stay this patch's. MORPH is routable: put an LFO or the joystick on it to move between two complete sounds.</p>
+  <p class="tip"><b>Tip</b>Hold <span class="k">SAVE</span> › <span class="s">MORPH TO…</span> to pick the target and set the amount on one screen. There, <span class="k">SAVE</span>
+  bakes the blend into this patch, so you can save the in-between sound.</p>
+</section>
+
+<!-- ================= 7 FX ================= -->
+<section class="chapter" id="c7">
+  <h1><span class="num">7</span>Filter and effects</h1>
+  <p class="lead">Five tabs under LED 2 (red): FLT, CHR, DLY, VRB, DYN, in signal order. All stereo.</p>
+  <div class="diagram"><img src="img/signal.svg" alt="Signal flow"></div>
+  <p>Each effect starts bypassed: TYPE OFF, or MIX / AMOUNT at 0. Every parameter except the type menus can be modulated.</p>
+
+  <h2>FLT: filter</h2>
+  <div class="side">
+    <figure><span class="oled"><img src="img/flt.png" alt=""></span><figcaption>LADDER with an LFO on CUTOFF (~2).</figcaption></figure>
+    <div>
+      <p>The graph shows the response, moving with modulation. The filter sits after the model and before LEVEL.</p>
+      <table class="tight">
+        <tr><th>TYPE</th><th>Character</th></tr>
+        <tr><td>LP 12, BP, HP, NOTCH</td><td>Clean state-variable filter</td></tr>
+        <tr><td>LADDER</td><td>4-pole, 24 dB/oct, saturating</td></tr>
+        <tr><td>FORMANT</td><td>Three vowel-like peaks</td></tr>
+        <tr><td>COMB</td><td>Tuned feedback comb</td></tr>
+        <tr><td>PHASER</td><td>Six all-pass stages with feedback</td></tr>
+      </table>
+    </div>
+  </div>
+  <table>
+    <tr><th>Row</th><th>Range</th><th>Notes</th></tr>
+    <tr><td>INPUT</td><td>0–100%</td><td>Level into the filter, before DRIVE.</td></tr>
+    <tr><td>CUTOFF</td><td>20 Hz–20 kHz</td><td>On COMB: the comb's pitch.</td></tr>
+    <tr><td>RESONANCE</td><td>0–100%</td><td>Self-oscillates at 100% on the SVF and LADDER types. COMB: feedback.</td></tr>
+    <tr><td>SPREAD</td><td>0–100%</td><td>FORMANT: peak spacing. PHASER: notch spacing. COMB: shown as DAMPING.</td></tr>
+    <tr><td>KEY TRACK</td><td>0–100%</td><td>CUTOFF follows the pitch (unchanged at C4).</td></tr>
+    <tr><td>DRIVE</td><td>0–100%</td><td>Input saturation.</td></tr>
+  </table>
+
+  <h2>CHR: chorus</h2>
+  <div class="side">
+    <figure><span class="oled small"><img src="img/chr.png" alt=""></span></figure>
+    <p>A stereo ensemble chorus. <b>CHORUS MIX</b> (0 = off), <b>RATE</b> and <b>DEPTH</b>.</p>
+  </div>
+
+  <h2>DLY: delay</h2>
+  <div class="side">
+    <figure><span class="oled"><img src="img/dly.png" alt=""></span><figcaption>MULTITAP, synced to 1/8D: the graph shows the taps.</figcaption></figure>
+    <div>
+      <p>A stereo delay of up to 0.97 s, between chorus and reverb. <b>MIX</b> (0 = off) is an equal-power dry/wet. <b>SYNC</b> locks the time to a
+      note value at the SEQ tempo (1/32 to 1/2, with triplets and dotted values); while it is on, TIME is hidden. Changing TIME glides,
+      bending the repeats' pitch like a tape delay.</p>
+    </div>
+  </div>
+  <table>
+    <tr><th>TYPE</th><th>Sound</th><th>MOD row</th></tr>
+    <tr><td>DIGITAL</td><td>Clean repeats</td><td>WOBBLE</td></tr>
+    <tr><td>BBD</td><td>Bucket-brigade: darker at long times, saturating</td><td>CHORUS</td></tr>
+    <tr><td>TAPE</td><td>Wow, flutter and saturation</td><td>WOW</td></tr>
+    <tr><td>PING-PONG</td><td>Repeats cross between left and right</td><td>WIDTH</td></tr>
+    <tr><td>MULTITAP</td><td>Four taps, left / right / left / centre</td><td>SWING</td></tr>
+    <tr><td>REVERSE</td><td>Windows played backwards</td><td>JITTER</td></tr>
+    <tr><td>STUTTER</td><td>Random slice repeats (declicked)</td><td>CHANCE</td></tr>
+    <tr><td>SHIMMER</td><td>An octave up in the feedback</td><td>OCTAVE</td></tr>
+  </table>
+  <p>Also: <b>FEEDBACK</b> and <b>TONE</b>.</p>
+
+  <h2>VRB: reverb</h2>
+  <div class="side">
+    <figure><span class="oled"><img src="img/vrb.png" alt=""></span><figcaption>The graph shows density and decay.</figcaption></figure>
+    <div>
+      <p>A plate reverb in four voicings: <b>CAVEMAN</b>, <b>RINGS</b>, <b>CLOUDS</b> and <b>ELEMENTS</b>. <b>REV AMOUNT</b> sweeps from dry (0, off) to
+      tail only (100%), with the level held steady across the sweep. <b>REV TIME</b>, <b>DIFFUSION</b> and <b>REV FILTER</b> shape it.</p>
+      <p>On CLOUDS, FILTER becomes FEEDBACK. On ELEMENTS, TIME above 95% <b>freezes</b> the tail.</p>
+    </div>
+  </div>
+
+  <h2>DYN: dynamics</h2>
+  <div class="side">
+    <figure><span class="oled"><img src="img/dyn.png" alt=""></span><figcaption>COMP: the transfer curve and, at the right, the gain reduction now.</figcaption></figure>
+    <div>
+      <p>The last stage before the volume controls. One gain for both channels, so the stereo image holds.</p>
+      <p><b>COMP</b>: THRESHOLD (−40…0 dB), RATIO (1:1…20:1), ATTACK (1–100 ms), RELEASE (10 ms–2 s), MAKEUP (0–24 dB).</p>
+      <p><b>LIMIT</b>: a mastering-style limiter with THRESHOLD, RELEASE and CEILING. Lowering THRESHOLD limits harder and raises the level by
+      as much; peaks stay at the CEILING (0 dB = full scale). It looks 0.7 ms ahead, so no peak passes the ceiling and nothing is
+      clipped.</p>
+    </div>
+  </div>
+  <p class="note"><b>Note</b>LIMIT delays the audio by 0.7 ms; switching in or out of LIMIT can click.</p>
+</section>
+
+<!-- ================= 8 TUNE ================= -->
+<section class="chapter" id="c8">
+  <h1><span class="num">8</span>TUNE: pitch</h1>
+  <p class="lead">Where pitch comes from, and how it is shaped. LED 3, green.</p>
+  <div class="side">
+    <figure><span class="oled"><img src="img/tune.png" alt=""></span></figure>
+    <p>Pitch = KNOB BASE + FREQ knob × KNOB RANGE + TRANSPOSE + COARSE + V/OCT input + MIDI note + SEQ / ARP note, then
+    quantised, then FINE.</p>
+  </div>
+  <table>
+    <tr><th>Row</th><th>Range</th><th>Does</th></tr>
+    <tr><td>KNOB RANGE</td><td>octaves</td><td>How far the FREQ knob reaches (default 5).</td></tr>
+    <tr><td>KNOB BASE</td><td>note</td><td>The note at the knob's minimum (default C1).</td></tr>
+    <tr><td>COARSE</td><td>±48 semitones</td><td>Routable.</td></tr>
+    <tr><td>FINE</td><td>±100 cents</td><td>Routable; applied after the quantizer.</td></tr>
+    <tr><td>TRANSPOSE</td><td>semitones</td><td>Fixed offset.</td></tr>
+    <tr><td>QUANTIZE</td><td>OFF and 32 scales: SEMITONE; the seven modes (IONIAN … LOCRIAN); BLUES MAJ / MIN; PENTA MAJ / MIN; FOLK, JAPANESE, GAMELAN, GYPSY, ARABIAN, FLAMENCO; WHOLE TONE; PYTHAGORAS; the quarter-tone EB/4, E /4, EA/4; the ragas BHAIRAV, MARWA, YAMAN, KAFI, BHIMPALASI, BAIRAGI; HIRAJOSHI, BAGPIPES, THAI RANAT</td><td>Snaps pitch to the scale (the Braids set, in exact 1/128-semitone steps). A held note only moves once the pitch is 0.1 semitone nearer another degree, so it does not chatter.</td></tr>
+    <tr><td>LOW FREQ</td><td>off / on</td><td>Shifts down 7 octaves, for LFO-rate sound.</td></tr>
+    <tr><td>MIDI PITCH</td><td>menu</td><td>How MIDI notes transpose (relative to C4).</td></tr>
+  </table>
+</section>
+
+<!-- ================= 9 I/O ================= -->
+<section class="chapter" id="c9">
+  <h1><span class="num">9</span>I/O: inputs and outputs</h1>
+  <p class="lead">The patch's volume, what X / Y OUT send, and how each input behaves. LED 3, red.</p>
+  <div class="side">
+    <figure><span class="oled"><img src="img/io.png" alt=""></span></figure>
+    <div>
+      <p><b>VOLUME</b> (0–100%, routable) is this patch's output level, after the dynamics. Use it to balance patches against each other;
+      MASTER on PLAY sets the overall level.</p>
+      <p><b>X OUT SRC / Y OUT SRC</b> choose what each output sends.</p>
+    </div>
+  </div>
+  <table>
+    <tr><th>Source</th><th>Sends</th></tr>
+    <tr><td>STR L / STR R</td><td>Stereo audio, after the effects (the factory setting: X = left, Y = right).</td></tr>
+    <tr><td>JOY</td><td>The joystick axis.</td></tr>
+    <tr><td>X IN, Y IN</td><td>The input, passed through (centre when unplugged).</td></tr>
+    <tr><td>LFO 1–4, ENV 1–4, GATE</td><td>A generator or the gate, directly.</td></tr>
+    <tr><td>MATRIX</td><td>A mix of routes to X OUT CV / Y OUT CV in the MOD grid.</td></tr>
+    <tr><td>CENTER</td><td>The middle output code (not a measured 0 V).</td></tr>
+    <tr><td>MIDI PITCH, SEQ PITCH, QNT PITCH</td><td>1 V/octave pitch CV: the last MIDI note, the sequencer's note, or the quantized pitch. C4 = 0 V; steps without glide. Accurate after SYSTEM › CALIBRATE X/Y OUT.</td></tr>
+    <tr><td>VELOCITY</td><td>The last MIDI note's velocity, 0–100%.</td></tr>
+  </table>
+
+  <h2>Input conditioning</h2>
+  <p>Below the outputs, <b>INPUT</b> chooses one of JOY X, JOY Y, X IN, Y IN, FM IN and FM KNOB, and the rows under it set how it behaves for every
+  route that uses it. They are applied in this order:</p>
+  <table>
+    <tr><th>Row</th><th>Does</th></tr>
+    <tr><td>OFFSET</td><td>Shifts the input (−100…+100%).</td></tr>
+    <tr><td>RESPONSE</td><td>Linear, exponential or logarithmic (the sign is kept).</td></tr>
+    <tr><td>POLARITY</td><td>Bipolar or unipolar.</td></tr>
+    <tr><td>LEVEL</td><td>An attenuverter, −100…+100%: scale or invert the input.</td></tr>
+    <tr><td>SMOOTHING</td><td>0–500 ms, to tame steppy CV.</td></tr>
+  </table>
+</section>
+
+<!-- ================= 10 MODULATION ================= -->
+<section class="chapter" id="c10">
+  <h1><span class="num">10</span>Modulation</h1>
+  <p class="lead">Sixteen routes connect 19 sources to 67 destinations. Three ways to make them: ASSIGN, the MOD grid and the route editor.</p>
+  <p>A <b>route</b> connects a source (the joystick, an input, an LFO…) to a destination parameter, with a <b>depth</b> (−100…+100%) and an
+  <b>offset</b>. The parameter's base value plus all its routes gives the live value, shown by the tick on its slider. Each patch has 16
+  routes. Appendix C lists every source and destination.</p>
+
+  <h2>ASSIGN: move a control</h2>
+  <div class="shots">
+    <figure><span class="oled"><img src="img/routes_menu.png" alt=""></span><figcaption>Hold Y/MOD on a parameter: its routes menu.</figcaption></figure>
+    <figure><span class="oled"><img src="img/assign.png" alt=""></span><figcaption>ASSIGN waits for a control to move.</figcaption></figure>
+  </div>
+  <ol class="steps">
+    <li>Highlight any routable parameter, on any page or on PLAY, and hold <span class="k">Y/MOD</span>. The parameter's <b>routes menu</b> opens.
+    (With no routes yet, it goes straight to ASSIGN.)</li>
+    <li>Choose <span class="s">ASSIGN…</span> and move a control: a joystick axis, the FM knob, or CV into X, Y or FM IN. It becomes the source.
+    Or turn <span class="k">DATA</span> to pick any source, including LFOs, envelopes and SEQ.</li>
+    <li>Press <span class="k">SAVE</span>. The route is added at 50% and the route editor opens on DEPTH: turn <span class="k">DATA</span> to set it.</li>
+  </ol>
+  <div class="side">
+    <figure><span class="oled"><img src="img/assign_joy.png" alt=""></span><figcaption>JOY X already drives VECTOR X, and FM KNOB drives SCAN.</figcaption></figure>
+    <div>
+      <p>If the control already drives something, or the parameter already follows something, the screen says so. Then:</p>
+      <ul><li><span class="k">SAVE</span> = <b>add</b>: keep the other routes.</li>
+          <li><span class="k">X/MOD</span> = <b>replace</b>: afterwards the control drives only this parameter, and the parameter follows only this control.</li></ul>
+      <p>Push the joystick <b>diagonally</b> on a pair (VECTOR X / Y, TIMBRE / COLOR, WAVE A / B, WAVE C / D, CUTOFF / RESONANCE) to assign both axes at once.</p>
+    </div>
+  </div>
+  <p class="note"><b>Note</b>Nothing changes until you press SAVE or X/MOD. Sources already moving when ASSIGN opens, such as an LFO into a jack, are ignored
+  so they cannot take over; pick them with DATA. While the screen is open the sound keeps the joystick's last position.</p>
+  <p>The routes menu also lists <span class="s">REMOVE &lt;source&gt;</span> for each route into the parameter (removed at once; the menu stays open),
+  <span class="s">CLEAR ALL HERE</span> and <span class="s">UNDO ROUTES</span>.</p>
+
+  <h2>The MOD grid</h2>
+  <div class="side">
+    <figure><span class="oled"><img src="img/mod.png" alt=""></span><figcaption>Sources down, destinations across.</figcaption></figure>
+    <div>
+      <p>The MOD page (LED 4, green) shows every route as a cell: rows are sources, columns destinations, in signal order. A cell fills with its
+      depth: from the bottom for positive, from the top for negative.</p>
+      <ul><li><span class="k">DATA</span>: the highlighted cell's depth (0 removes the route).</li>
+          <li><span class="k">X/MOD</span> + <span class="k">DATA</span>: move across destinations.</li>
+          <li><span class="k">Y/MOD</span> + <span class="k">DATA</span>: move across sources.</li>
+          <li><span class="k">X/MOD</span> + <span class="k">Y/MOD</span> held: the joystick points at a cell.</li>
+          <li><span class="k hold">X/MOD</span> on any other page jumps here, to that parameter's column.</li></ul>
+    </div>
+  </div>
+
+  <h2>Route editor</h2>
+  <div class="side">
+    <figure><span class="oled"><img src="img/route_editor.png" alt=""></span></figure>
+    <div>
+      <p>Every detail of one route: SOURCE, DESTINATION, DEPTH, OFFSET (added while the route is on) and ACTIVE. The bar shows the source live.</p>
+      <p>Open it from the routes menu, from a grid cell (hold <span class="k">SAVE</span> › <span class="s">ROUTE DETAILS</span>), from the route rows on the LFO and ENV
+      pages, or after ASSIGN.</p>
+    </div>
+  </div>
+
+  <h2>Tidying up</h2>
+  <div class="side">
+    <figure><span class="oled"><img src="img/tidy.png" alt=""></span></figure>
+    <div>
+      <p>On the MOD page, hold <span class="k">Y/MOD</span> on its own for half a second: <b>TIDY ROUTES</b>.</p>
+      <ul><li><span class="s">UNDO ROUTES</span>: reverse the last ASSIGN or tidy action.</li>
+          <li><span class="s">DEFAULT CONTROLS</span>: the joystick, FM knob and inputs back to their standard routes.</li>
+          <li><span class="s" style="white-space:normal">CLEAR JOYSTICK / FM KNOB / JACKS / LFOS / ENVS / SEQ / DISABLED / ALL</span>: each listed only when it has routes, and confirmed with a count.</li></ul>
+    </div>
+  </div>
+  <p class="note"><b>Note</b>CLEAR ENVS and CLEAR ALL keep envelope routes to LEVEL: they are the sound's amplitude envelope.</p>
+</section>
+
+<!-- ================= 11 LFO / ENV ================= -->
+<section class="chapter" id="c11">
+  <h1><span class="num">11</span>LFOs, envelopes and motion</h1>
+  <p class="lead">Four of each, with a live graph. LED 5: green LFO, red ENV.</p>
+  <p>The first row chooses which generator (1–4) the page shows. Below the parameters, the page lists that generator's routes, then
+  <span class="s">+ ADD ROUTE</span>.</p>
+  <h2>LFO</h2>
+  <div class="side">
+    <figure><span class="oled"><img src="img/lfo.png" alt=""></span><figcaption>One cycle with a moving phase marker.</figcaption></figure>
+    <table class="tight">
+      <tr><th>Row</th><th>Does</th></tr>
+      <tr><td>SHAPE</td><td>Sine, triangle, saw, ramp, pulse, S&amp;H, MOTION</td></tr>
+      <tr><td>RATE</td><td>0.01–50 Hz, routable</td></tr>
+      <tr><td>WIDTH</td><td>Pulse width / skew, routable</td></tr>
+      <tr><td>PHASE</td><td>Start phase</td></tr>
+      <tr><td>RESET</td><td>Free, or restart on the gate</td></tr>
+      <tr><td>POLARITY</td><td>Bipolar or unipolar</td></tr>
+      <tr><td>S&amp;H SMOOTH</td><td>Glide between S&amp;H steps</td></tr>
+    </table>
+  </div>
+  <h2>ENV</h2>
+  <div class="side">
+    <figure><span class="oled"><img src="img/env.png" alt=""></span><figcaption>The curve, with the edited segment bold and a live level dot.</figcaption></figure>
+    <table class="tight">
+      <tr><th>Row</th><th>Does</th></tr>
+      <tr><td>MODE</td><td>GATE ADSR, TRIG AD, MOTION</td></tr>
+      <tr><td>ATTACK, DECAY, RELEASE</td><td>1 ms–10 s, routable</td></tr>
+      <tr><td>SUSTAIN</td><td>0–100%, routable</td></tr>
+      <tr><td>CURVE</td><td>Slow start (−) to fast start (+)</td></tr>
+      <tr><td>RETRIGGER</td><td>From zero, from the current level, or ignore while running</td></tr>
+    </table>
+  </div>
+  <p>The gate comes from <span class="jack">GATE IN</span>, the joystick press, MIDI notes or the sequencer. ENV 1 plays LEVEL in the factory sounds.</p>
+
+  <h2>Motion recording</h2>
+  <p>Set an LFO's SHAPE or an envelope's MODE to <b>MOTION</b>, then choose <span class="s">RECORD</span>. Move the joystick: both axes are recorded, for up to
+  8 seconds. <span class="k">SAVE</span> keeps the take, <span class="k">FREQ</span> discards it. An LFO loops the recording (RATE 1 Hz = as recorded); an
+  envelope plays it once per gate and holds the last point. <b>AXIS</b> chooses which axis plays. Recordings are saved with the patch.</p>
+</section>
+
+<!-- ================= 12 SEQ ================= -->
+<section class="chapter" id="c12">
+  <h1><span class="num">12</span>SEQ: sequencer and arpeggiator</h1>
+  <p class="lead">A 16-step note sequencer, or an arpeggiator. LED 4, red.</p>
+  <div class="side">
+    <figure><span class="oled"><img src="img/seq.png" alt=""></span><figcaption>SEQ mode: the steps above the list.</figcaption></figure>
+    <div>
+      <p><b>MODE</b>: OFF, SEQ or ARP. Only the rows the mode and clock use are shown.</p>
+      <p><b>CLOCK</b>: INTERNAL (BPM 30–300, RATE 1/4–1/32 including triplets, SWING 50–75%), GATE IN (one step per pulse), or MIDI (24 ppqn over USB;
+      START restarts, STOP pauses).</p>
+      <p><b>GATE LEN</b>: 5–100% of a step. GATE LEN and SWING are routable.</p>
+    </div>
+  </div>
+  <h2>Editing steps</h2>
+  <div class="side">
+    <figure><span class="oled"><img src="img/seq_steps.png" alt=""></span><figcaption>The step editor.</figcaption></figure>
+    <div>
+      <p>Choose <span class="s">EDIT STEPS</span>. Then:</p>
+      <ul><li><span class="k">DATA</span> moves along the 16 steps.</li>
+          <li><span class="k">SAVE</span> edits the step's note (−24…+24 semitones).</li>
+          <li><span class="k">X/MOD</span> turns the step on or off.</li>
+          <li><span class="k">Y/MOD</span> ties it to the next (legato).</li>
+          <li><span class="k">FREQ</span> goes back.</li></ul>
+      <p>LENGTH (1–16) and DIRECTION (forward, reverse, ping-pong, random) are on the page.</p>
+    </div>
+  </div>
+  <h2>Arpeggiator</h2>
+  <p>ARP plays the MIDI keys you hold, or with none held, a <b>CHORD</b> on the current pitch: octave, fifth, major, minor, maj 7, min 7, dom 7 or sus 4.
+  <b>PATTERN</b> (up, down, up-down, random, as played) and <b>OCTAVES</b> (1–4) shape it.</p>
+  <p class="note"><b>Note</b>While MODE is on, the sequencer owns the gate (the joystick press still works) and its note adds to the pitch. The step note is
+  also a modulation source, <b>SEQ</b>.</p>
+</section>
+
+<!-- ================= 13 PATCH ================= -->
+<section class="chapter" id="c13">
+  <h1><span class="num">13</span>PATCH: sounds and slots</h1>
+  <p class="lead">64 slots, and the commands that manage them. LED 6, green.</p>
+  <div class="side">
+    <figure><span class="oled"><img src="img/patch.png" alt=""></span><figcaption>The loaded slot is marked ACTIVE.</figcaption></figure>
+    <div>
+      <p>A patch holds everything about a sound: model, every parameter, routes, motion recordings, sequence and name. Slots 01–50 hold the
+      factory sounds (appendix B); 51–64 start empty. Saving over a factory sound replaces it in that slot; deleting your save brings nothing back
+      (the slot reads empty).</p>
+      <p>Turn <span class="k">DATA</span> to a slot and press <span class="k">SAVE</span> to load it. If the current sound has unsaved edits you are asked first.</p>
+    </div>
+  </div>
+  <h2>The actions menu</h2>
+  <div class="side">
+    <figure><span class="oled"><img src="img/actions.png" alt=""></span><figcaption>Hold SAVE on any page.</figcaption></figure>
+    <p>Patch commands come first on every page, then items for the highlighted row (MIDI LEARN, RESET TO DEFAULT, route commands).</p>
+  </div>
+  <table>
+    <tr><th>Command</th><th>Does</th></tr>
+    <tr><td>SAVE TO nn</td><td>Save to the current slot.</td></tr>
+    <tr><td>SAVE HERE</td><td>PATCH page: save to the highlighted slot.</td></tr>
+    <tr><td>LOAD SOUND ONLY</td><td>PATCH page: load the slot's sound but keep this patch's TUNE, I/O and outputs.</td></tr>
+    <tr><td>COMPARE</td><td>Hear the saved version; any control returns to your edit. LED 6 blinks.</td></tr>
+    <tr><td>MORPH TO…</td><td>Pick a slot, then blend toward it (chapter 6). SAVE bakes the blend in.</td></tr>
+    <tr><td>SAVE AS…</td><td>Save to another slot, which becomes current.</td></tr>
+    <tr><td>COPY TO… / MOVE TO…</td><td>Copy a slot; MOVE also empties the source. Both ask before overwriting.</td></tr>
+    <tr><td>SWAP WITH…</td><td>Exchange two slots.</td></tr>
+    <tr><td>RENAME PATCH</td><td>DATA picks letters, X/MOD and Y/MOD move the cursor, SAVE finishes.</td></tr>
+    <tr><td>REVERT TO SAVED</td><td>Drop the edits (only shown when there are some).</td></tr>
+    <tr><td>INIT PATCH</td><td>Start from a plain VECTOR sound.</td></tr>
+    <tr><td>DELETE SLOT nn</td><td>PATCH page: empty the highlighted slot.</td></tr>
+    <tr><td>UNDO ROUTES</td><td>After a route change: reverse it.</td></tr>
+  </table>
+  <p class="tip"><b>Tip</b>Your sound survives a power cut even unsaved: edits are kept a few seconds after you stop, and come back marked unsaved.
+  The browser editor exports and imports patches as files.</p>
+</section>
+
+<!-- ================= 14 SYSTEM ================= -->
+<section class="chapter" id="c14">
+  <h1><span class="num">14</span>SYSTEM: settings and calibration</h1>
+  <p class="lead">Global settings, kept across patches and power cycles. LED 6, red.</p>
+  <div class="side">
+    <figure><span class="oled"><img src="img/system.png" alt=""></span></figure>
+    <p>The first rows show the firmware VERSION, CPU load (now and peak), PATCHES used and the GATE IN state. Settings are stored a couple of
+    seconds after you change them.</p>
+  </div>
+  <table>
+    <tr><th>Setting</th><th>Choices</th><th>Does</th></tr>
+    <tr><td>MIDI CHANNEL</td><td>OMNI, 1–16</td><td>Channel for notes and CCs.</td></tr>
+    <tr><td>MIDI CLOCK OUT</td><td>OFF / ON</td><td>Sends the internal SEQ clock as MIDI clock.</td></tr>
+    <tr><td>OUTPUT</td><td>MAIN, L+R, MAIN FX, AUX FX</td><td>What the stereo pair and MIX OUT carry (below).</td></tr>
+    <tr><td>BRIGHTNESS</td><td>0–100%</td><td>Display brightness.</td></tr>
+    <tr><td>SCREEN SAVER</td><td>OFF, 1 s–30 min</td><td>Dims at half the time, blanks at the full time. Any control wakes it.</td></tr>
+    <tr><td>VALUE POPUP</td><td>ON / OFF</td><td>The large value display while turning DATA.</td></tr>
+    <tr><td>PAGE SLIDE</td><td>ON / OFF</td><td>The page-change animation.</td></tr>
+    <tr><td>LEVEL ENV</td><td>AUTO, ENVELOPE, IGNORE</td><td>What envelopes on LEVEL do (below).</td></tr>
+    <tr><td>MIDI MAP</td><td>list</td><td>The MIDI-learned CCs; SAVE on one forgets it.</td></tr>
+    <tr><td>CALIBRATE V/OCT</td><td>procedure</td><td>Below.</td></tr>
+    <tr><td>CALIBRATE X/Y OUT</td><td>procedure</td><td>Below. Needs V/OCT calibrated first.</td></tr>
+  </table>
+  <h3>OUTPUT</h3>
+  <table class="tight">
+    <tr><th>Setting</th><th>Left / right (STR L / STR R)</th><th>MIX OUT</th></tr>
+    <tr><td>MAIN</td><td>Model main / model AUX</td><td>Left</td></tr>
+    <tr><td>L+R</td><td>Model main / model AUX</td><td>(L + R) / 2</td></tr>
+    <tr><td>MAIN FX</td><td>Model main in both, made stereo by the effects</td><td>(L + R) / 2</td></tr>
+    <tr><td>AUX FX</td><td>Model AUX in both, made stereo by the effects</td><td>(L + R) / 2</td></tr>
+  </table>
+  <h3>LEVEL ENV</h3>
+  <ul>
+    <li><b>AUTO</b> (default): decided by the <span class="jack">GATE IN</span> jack. With no cable, envelopes on LEVEL count as fully open, so the sound runs
+    for an external VCA. With a cable, they shape the level.</li>
+    <li><b>ENVELOPE</b>: they always shape the level. <b>IGNORE</b>: always fully open.</li>
+  </ul>
+  <h2>Calibrating V/OCT</h2>
+  <p>The V/OCT input is ignored until it is calibrated once. You need a precise voltage source: a calibrated keyboard interface or a sequencer.</p>
+  <ol class="steps">
+    <li>SYSTEM › <span class="s">CALIBRATE V/OCT</span>, press <span class="k">SAVE</span>.</li>
+    <li>Patch exactly <b>1.000 V</b> into <span class="jack">V/OCT IN</span> and press <span class="k">SAVE</span>. Keep it steady for about five seconds.</li>
+    <li>Patch exactly <b>3.000 V</b> and press <span class="k">SAVE</span> again.</li>
+    <li>When the screen says <span class="s">SAVED</span>, press <span class="k">FREQ</span>.</li>
+  </ol>
+  <p>Unsteady or clipped readings are rejected with a message; press <span class="k">SAVE</span> to retry. Check tracking afterwards on SCOPE › WAV.</p>
+  <h2>Calibrating X/Y OUT</h2>
+  <p>For accurate pitch CV from X OUT and Y OUT (the MIDI / SEQ / QNT PITCH sources). The calibrated V/OCT input does the measuring, so calibrate V/OCT first.</p>
+  <ol class="steps">
+    <li>SYSTEM › <span class="s">CALIBRATE X/Y OUT</span>, press <span class="k">SAVE</span>.</li>
+    <li>Patch <span class="jack">X OUT</span> into <span class="jack">V/OCT IN</span> (the screen says <span class="s">PATCH X OUT&gt;V/OCT IN</span>) and press <span class="k">SAVE</span>. Two voltages are output and measured, a second or so.</li>
+    <li>Patch <span class="jack">Y OUT</span> into <span class="jack">V/OCT IN</span> and press <span class="k">SAVE</span> again.</li>
+    <li>When the screen says <span class="s">SAVED</span>, press <span class="k">FREQ</span> and repatch.</li>
+  </ol>
+  <p><span class="s">NO SIGNAL: CHECK PATCH</span> or <span class="s">INPUT CLIPPED</span> mean the cable is missing or wrong; fix it and press <span class="k">SAVE</span> to retry.</p>
+</section>
+
+<!-- ================= 15 MIDI / USB ================= -->
+<section class="chapter" id="c15">
+  <h1><span class="num">15</span>MIDI, USB and updates</h1>
+  <p class="lead">One USB cable: MIDI, the browser editor and firmware updates.</p>
+  <h2>MIDI</h2>
+  <p>Over USB the Victor is a class-compliant MIDI device named <b>VICTOR METAMORPH</b>; no driver is needed.</p>
+  <table>
+    <tr><th>Message</th><th>Effect</th></tr>
+    <tr><td>Note on / off</td><td>Pitch (TUNE › MIDI PITCH) and gate. The ARP plays held notes.</td></tr>
+    <tr><td>CC 1 / 74 / 16 / 17 / 7</td><td>TIMBRE / COLOR / X / Y / LEVEL (default map).</td></tr>
+    <tr><td>Learned CCs</td><td>Any parameter (below); a learned CC replaces the default map.</td></tr>
+    <tr><td>Clock, start, stop</td><td>Drive the sequencer when SEQ › CLOCK = MIDI.</td></tr>
+    <tr><td>Clock out</td><td>With SYSTEM › MIDI CLOCK OUT on, the internal tempo is sent.</td></tr>
+  </table>
+  <h3>MIDI learn</h3>
+  <ol class="steps">
+    <li>Highlight a parameter and hold <span class="k">SAVE</span>.</li>
+    <li>Choose <span class="s">MIDI LEARN</span> and move a CC on your controller (<span class="k">FREQ</span> cancels).</li>
+  </ol>
+  <p>Learned CCs are global, not per patch: up to 24. To remove one, use <span class="s">FORGET CC n</span> on the parameter, or SYSTEM › MIDI MAP.</p>
+
+  <h2>The browser editor</h2>
+  <p>Open the <b>editor</b> page (linked from the flasher page) in desktop Chrome or Edge, allow MIDI with SysEx and press <b>Connect</b>. Every page, route and generator can be
+  edited with the mouse; the Library tab loads, saves, exports and imports patches. <b>Browser sound</b> plays the patch in the browser using the
+  firmware's own engine, and <b>Use without module</b> works with no Victor at all.</p>
+
+  <h2>Updating the firmware</h2>
+  <p>Use the <b>flasher</b> page (the editor's <b>Firmware</b> button opens it). It has three sections:</p>
+  <table>
+    <tr><th>Section</th><th>When</th><th>Keeps</th></tr>
+    <tr><td>1 · Update</td><td>Metamorph is running. About a minute over USB MIDI.</td><td>Everything: patches, settings, the original firmware.</td></tr>
+    <tr><td>2 · Install</td><td>First installation, or switching between Metamorph and Romulus. Needs no other files; with Behringer's V1.06 program file, the original firmware stays available (SAVE at power-on).</td><td>Settings and calibration. <b>Erases patches.</b></td></tr>
+    <tr><td>3 · Back to stock</td><td>Puts back Behringer's V1.06, from their two update files.</td><td>Behringer's presets. <b>Erases Metamorph.</b></td></tr>
+  </table>
+  <p class="caution"><b>Caution</b>Sections 2 and 3 use Behringer's own updater, which erases the whole external flash chip. Back up your patches first
+  with <b>Back up patches first</b>. Keep the USB cable connected and the power on until the page says it has finished.</p>
+  <p class="note"><b>Note</b>If an update stops part-way, leave the Victor switched on and press Update again; it keeps running the old firmware until
+  switched off.</p>
+</section>
+
+<!-- ================= APPENDIX A ================= -->
+<section class="chapter" id="a">
+  <h1><span class="num">A</span>Models</h1>
+  <p class="lead">All 41 models in browse order, with the names of their four controls.</p>
+  <table class="tight">
+    <tr><th>Model</th><th>Group</th><th>What it is</th><th>TIMBRE</th><th>COLOR</th><th>X</th><th>Y</th></tr>
+    <tr><td>VECTOR</td><td>Wavetable</td><td>Vector mix of four wave families</td><td>SCAN</td><td>TONE</td><td>VECTOR X</td><td>VECTOR Y</td></tr>
+    <tr><td>SCAN</td><td>Wavetable</td><td>Scans wave families, detuned voice and sub</td><td>SPREAD</td><td>TONE</td><td>POSITION</td><td>SUB</td></tr>
+    <tr><td>WAVETABLE</td><td>Wavetable</td><td>2-D wavetable banks</td><td>WAVE X</td><td>WAVE Y</td><td>BANK</td><td>AUX MIX</td></tr>
+    <tr><td>WAVE TERRAIN</td><td>Wavetable</td><td>An orbit over a terrain surface</td><td>RADIUS</td><td>OFFSET</td><td>TERRAIN</td><td>AUX MIX</td></tr>
+    <tr><td>WAVE MORPH</td><td>Wavetable</td><td>Morphing shapes with fuzz</td><td>SHAPE</td><td>FUZZ</td><td>TONE</td><td>DRIVE</td></tr>
+    <tr><td>ANALOG</td><td>Analog</td><td>Saw to pulse, second osc, sub, low-pass</td><td>DETUNE</td><td>CUTOFF</td><td>SHAPE</td><td>SUB</td></tr>
+    <tr><td>VIRTUAL ANALOG</td><td>Analog</td><td>Two detuned VA oscillators</td><td>DETUNE</td><td>SAW</td><td>SQUARE</td><td>AUX MIX</td></tr>
+    <tr><td>SUPERSAW</td><td>Analog</td><td>Seven saws with stereo spread</td><td>DETUNE</td><td>MIX</td><td>SPREAD</td><td>SUB</td></tr>
+    <tr><td>SAW SQUARE</td><td>Analog</td><td>Saw and square blended</td><td>SHAPE</td><td>BLEND</td><td>PHASE</td><td>SQ LEVEL</td></tr>
+    <tr><td>NOTCHED SAW</td><td>Analog</td><td>A saw with a wide notch</td><td>WIDTH</td><td>DEPTH</td><td>BEND</td><td>TILT</td></tr>
+    <tr><td>SUB OSC</td><td>Analog</td><td>Pulse with a sub-oscillator</td><td>WIDTH</td><td>SUB</td><td>WAVE</td><td>SUB WIDTH</td></tr>
+    <tr><td>DUAL SYNC</td><td>Analog</td><td>Two hard-synced oscillators</td><td>INTERVAL</td><td>BALANCE</td><td>SHAPE</td><td>RESET</td></tr>
+    <tr><td>FM</td><td>FM / phase</td><td>2-op FM on a factory wave</td><td>INDEX</td><td>RATIO</td><td>FEEDBACK</td><td>WAVE</td></tr>
+    <tr><td>TWO OP FM</td><td>FM / phase</td><td>2-op FM with feedback</td><td>RATIO</td><td>FEEDBACK</td><td>INDEX</td><td>AUX MIX</td></tr>
+    <tr><td>RAW FM</td><td>FM / phase</td><td>Harsh unfiltered FM</td><td>INDEX</td><td>RATIO</td><td>MODE</td><td>FEEDBACK</td></tr>
+    <tr><td>PHASE DISTORT</td><td>FM / phase</td><td>CZ-style phase distortion</td><td>RATIO</td><td>SHAPE</td><td>AMOUNT</td><td>AUX MIX</td></tr>
+    <tr><td>PHASE WEAVE</td><td>FM / phase</td><td>Interleaved phase patterns</td><td>SPREAD</td><td>CANCEL</td><td>PATTERN</td><td>ROTATE</td></tr>
+    <tr><td>RING MOD</td><td>FM / phase</td><td>Carrier and two modulators</td><td>MOD 1</td><td>MOD 2</td><td>DEPTH</td><td>DRIVE</td></tr>
+    <tr><td>FOLD</td><td>Shaping</td><td>Sine / triangle wavefolder</td><td>FOLD</td><td>BIAS</td><td>SINE/TRI</td><td>WARP</td></tr>
+    <tr><td>WAVEFOLDER</td><td>Shaping</td><td>Folder with symmetry and drive</td><td>FOLD</td><td>BLEND</td><td>SYMMETRY</td><td>DRIVE</td></tr>
+    <tr><td>COMPLEX OSC</td><td>Shaping</td><td>West Coast: FM into a folder</td><td>FOLD</td><td>FM INDEX</td><td>MOD RATIO</td><td>AM</td></tr>
+    <tr><td>TOY OSC</td><td>Shaping</td><td>Lo-fi toy-keyboard tones</td><td>TRACK</td><td>MANGLE</td><td>CLOCK</td><td>BIAS</td></tr>
+    <tr><td>HARMONICS</td><td>Additive</td><td>Partials around a peak</td><td>PEAK</td><td>COLOR</td><td>SPREAD</td><td>WIDTH</td></tr>
+    <tr><td>HARMONIC OSC</td><td>Additive</td><td>Spectral centroid with bumps</td><td>CENTROID</td><td>SLOPE</td><td>BUMPS</td><td>AUX MIX</td></tr>
+    <tr><td>SWARM</td><td>Additive</td><td>Eight drifting oscillators</td><td>SPREAD</td><td>SIZE</td><td>DENSITY</td><td>AUX MIX</td></tr>
+    <tr><td>PHASE FLOCK</td><td>Additive</td><td>Coupled oscillator cluster</td><td>SPREAD</td><td>CLUSTER</td><td>COUPLE</td><td>TEMP</td></tr>
+    <tr><td>VOWEL</td><td>Vocal</td><td>Vowel formants with grain</td><td>SPREAD</td><td>SHIFT</td><td>VOWEL</td><td>GRAIN</td></tr>
+    <tr><td>VOSIM</td><td>Vocal</td><td>VOSIM pulse-train formants</td><td>FORMANT 1</td><td>FORMANT 2</td><td>ATTACK</td><td>BALANCE</td></tr>
+    <tr><td>CHOIR</td><td>Vocal</td><td>Detuned voice ensemble</td><td>SPREAD</td><td>AIR</td><td>VOWEL</td><td>SMEAR</td></tr>
+    <tr><td>GRAIN FORMANT</td><td>Vocal</td><td>Grain formant oscillator</td><td>RATIO</td><td>SHAPE</td><td>FORMANT</td><td>AUX MIX</td></tr>
+    <tr><td>PULSAR</td><td>Vocal</td><td>Windowed formant pulses</td><td>FORMANT</td><td>CLUSTER</td><td>DUTY</td><td>SKEW</td></tr>
+    <tr><td>GRAIN CLOUD</td><td>Granular</td><td>Granular cloud, true stereo</td><td>GRAIN</td><td>SCATTER</td><td>SHAPE</td><td>DENSITY</td></tr>
+    <tr><td>GLISSON</td><td>Granular</td><td>Gliding grains</td><td>SCATTER</td><td>GLIDE</td><td>GRAINS</td><td>DURATION</td></tr>
+    <tr><td>PARTICLE BURST</td><td>Granular</td><td>Bursts of pitched particles</td><td>CHORD</td><td>JITTER</td><td>DENSITY</td><td>DECAY</td></tr>
+    <tr><td>PARTICLES</td><td>Granular</td><td>Dust through resonators</td><td>SPREAD</td><td>RESONANCE</td><td>DENSITY</td><td>AUX MIX</td></tr>
+    <tr><td>FILTER NOISE</td><td>Granular</td><td>Resonant filtered noise</td><td>FILTER</td><td>RESONANCE</td><td>RATE</td><td>AUX MIX</td></tr>
+    <tr><td>STRING</td><td>Physical</td><td>Plucked or bowed string</td><td>BRIGHTNESS</td><td>DECAY</td><td>PLUCK</td><td>BOW</td></tr>
+    <tr><td>PLUCKED</td><td>Physical</td><td>Plucked chords</td><td>CHORD</td><td>STRETCH</td><td>DAMPING</td><td>WIDTH</td></tr>
+    <tr><td>REED PIPE</td><td>Physical</td><td>Blown reed or pipe</td><td>BREATH</td><td>STIFFNESS</td><td>PICKUP</td><td>BRIGHT</td></tr>
+    <tr><td>TWIN GUIDE</td><td>Physical</td><td>Dual waveguide, glitchy</td><td>GENERATION</td><td>MUTATE</td><td>TYPE</td><td>BOW / COUPLE</td></tr>
+    <tr><td>LA</td><td>LA</td><td>PCM attack plus synth body, 11 tones*</td><td>BRIGHT</td><td>ATTACK</td><td>VIBRATO</td><td>CHORUS / RING</td></tr>
+  </table>
+  <p style="font-size:8pt;color:var(--dim)">AUX MIX crossfades the main output toward the second (AUX) output; the right channel is always the AUX.
+  Plaits engines and Braids ports are by Émilie Gillet / Mutable Instruments (MIT licence). *LA plays PCM attacks from an optional, separately
+  installed sample bank; without it, only its synthesised part sounds.</p>
+</section>
+
+<!-- ================= APPENDIX B ================= -->
+<section class="chapter" id="b">
+  <h1><span class="num">B</span>Factory sounds</h1>
+  <p class="lead">Slots 01–50. Each has a gate-played envelope on LEVEL and sends stereo on X / Y OUT.</p>
+  <div class="cols">
+  <table class="tight">
+    <tr><th>Slot</th><th>Name</th><th>Model</th></tr>
+    <tr><td>01</td><td>VECTOR PAD</td><td>VECTOR</td></tr><tr><td>02</td><td>WAVE SWEEP</td><td>SCAN</td></tr>
+    <tr><td>03</td><td>SOFT ANALOG</td><td>ANALOG</td></tr><tr><td>04</td><td>WEST COAST</td><td>FOLD</td></tr>
+    <tr><td>05</td><td>GLASS FM</td><td>FM</td></tr><tr><td>06</td><td>PLUCK STRING</td><td>STRING</td></tr>
+    <tr><td>07</td><td>TAPE CHOIR</td><td>CHOIR</td></tr><tr><td>08</td><td>CLASSIC VA</td><td>VIRTUAL ANALOG</td></tr>
+    <tr><td>09</td><td>CS80 SAW</td><td>NOTCHED SAW</td></tr><tr><td>10</td><td>FORMANT</td><td>VOSIM</td></tr>
+    <tr><td>11</td><td>SOFT VOWEL</td><td>VOWEL</td></tr><tr><td>12</td><td>SOFT GRAINS</td><td>GLISSON</td></tr>
+    <tr><td>13</td><td>FM BELL</td><td>RAW FM</td></tr><tr><td>14</td><td>RING TONE</td><td>RING MOD</td></tr>
+    <tr><td>15</td><td>LOFI KEYS</td><td>TOY OSC</td></tr><tr><td>16</td><td>SAW SQUARE</td><td>SAW SQUARE</td></tr>
+    <tr><td>17</td><td>SOFT SYNC</td><td>DUAL SYNC</td></tr><tr><td>18</td><td>FOLD SINE</td><td>WAVEFOLDER</td></tr>
+    <tr><td>19</td><td>SUB BASS</td><td>SUB OSC</td></tr><tr><td>20</td><td>PHASE PAD</td><td>PHASE WEAVE</td></tr>
+    <tr><td>21</td><td>PULSE FORM</td><td>PULSAR</td></tr><tr><td>22</td><td>HARM ORGAN</td><td>HARMONICS</td></tr>
+    <tr><td>23</td><td>MORPH TONE</td><td>WAVE MORPH</td></tr><tr><td>24</td><td>GRAIN CLOUD</td><td>GRAIN CLOUD</td></tr>
+    <tr><td>25</td><td>PARTICLE</td><td>PARTICLE BURST</td></tr>
+  </table>
+  <table class="tight">
+    <tr><th>Slot</th><th>Name</th><th>Model</th></tr>
+    <tr><td>26</td><td>PHASE CHOIR</td><td>PHASE FLOCK</td></tr><tr><td>27</td><td>REED PIPE</td><td>REED PIPE</td></tr>
+    <tr><td>28</td><td>PLUCKED</td><td>PLUCKED</td></tr><tr><td>29</td><td>EP FM TONE</td><td>TWO OP FM</td></tr>
+    <tr><td>30</td><td>GRAIN VOICE</td><td>GRAIN FORMANT</td></tr><tr><td>31</td><td>HARMONIC</td><td>HARMONIC OSC</td></tr>
+    <tr><td>32</td><td>STRING ENS</td><td>SWARM</td></tr><tr><td>33</td><td>SOFT NOISE</td><td>FILTER NOISE</td></tr>
+    <tr><td>34</td><td>PARTICLES</td><td>PARTICLES</td></tr><tr><td>35</td><td>WAVE TABLE</td><td>WAVETABLE</td></tr>
+    <tr><td>36</td><td>PHASE TONE</td><td>PHASE DISTORT</td></tr><tr><td>37</td><td>TERRAIN</td><td>WAVE TERRAIN</td></tr>
+    <tr><td>38</td><td>OHH CHOIR</td><td>CHOIR</td></tr><tr><td>39</td><td>AHH CHOIR</td><td>CHOIR</td></tr>
+    <tr><td>40</td><td>CHAMBER VOX</td><td>CHOIR</td></tr><tr><td>41</td><td>WARM BASS</td><td>ANALOG</td></tr>
+    <tr><td>42</td><td>BRIGHT LEAD</td><td>VIRTUAL ANALOG</td></tr><tr><td>43</td><td>PULSE BASS</td><td>SUB OSC</td></tr>
+    <tr><td>44</td><td>DIGITAL BELL</td><td>TWO OP FM</td></tr><tr><td>45</td><td>GLASS ORGAN</td><td>HARMONIC OSC</td></tr>
+    <tr><td>46</td><td>MELLOW PLUCK</td><td>PLUCKED</td></tr><tr><td>47</td><td>BOWED STRING</td><td>STRING</td></tr>
+    <tr><td>48</td><td>MELLOW VEC</td><td>VECTOR</td></tr><tr><td>49</td><td>HYPER SAW</td><td>SUPERSAW</td></tr>
+    <tr><td>50</td><td>COMPLEX LPG</td><td>COMPLEX OSC</td></tr>
+  </table>
+  </div>
+  <p>Factory sounds are built into the firmware and never use patch memory until you save over them.</p>
+</section>
+
+<!-- ================= APPENDIX C ================= -->
+<section class="chapter" id="c">
+  <h1><span class="num">C</span>Modulation reference</h1>
+  <p class="lead">What can move what.</p>
+  <h2>Sources (19)</h2>
+  <table>
+    <tr><th>Source</th><th>Range</th><th>Notes</th></tr>
+    <tr><td>JOY X, JOY Y</td><td>bipolar</td><td>The joystick only.</td></tr>
+    <tr><td>X, Y</td><td>bipolar</td><td>X / Y IN when patched, otherwise the joystick.</td></tr>
+    <tr><td>X IN, Y IN, FM IN</td><td>bipolar</td><td>The jacks (0 when unplugged).</td></tr>
+    <tr><td>V/OCT IN</td><td>bipolar</td><td>The pitch jack as a modulation source.</td></tr>
+    <tr><td>FM KNOB</td><td>0 to 1</td><td>The FM knob.</td></tr>
+    <tr><td>GATE</td><td>0 / 1</td><td>GATE IN, the joystick press, MIDI or the sequencer.</td></tr>
+    <tr><td>LFO 1–4</td><td>bipolar or unipolar</td><td>As set by POLARITY.</td></tr>
+    <tr><td>ENV 1–4</td><td>0 to 1</td><td></td></tr>
+    <tr><td>SEQ</td><td>±24 semitones = ±1</td><td>The sequencer's step note.</td></tr>
+  </table>
+  <h2>Destinations (67)</h2>
+  <div class="cols">
+    <h3>Sound</h3><p>TIMBRE, COLOR, X, Y, LEVEL, COARSE, FINE, MORPH; VECTOR's per-wave COARSE and FINE.</p>
+    <h3>Filter</h3><p>INPUT, CUTOFF, RESONANCE, SPREAD, DRIVE.</p>
+    <h3>Effects</h3><p>Chorus MIX, RATE, DEPTH; delay MIX, TIME, FEEDBACK, TONE, MOD; reverb AMOUNT, TIME, DIFFUSION, FILTER; dynamics THRESHOLD, RATIO, ATTACK, RELEASE, MAKEUP / CEILING.</p>
+    <h3>Output</h3><p>VOLUME; X OUT CV, Y OUT CV (for the MATRIX output source).</p>
+    <h3>Sequencer</h3><p>GATE LEN, SWING.</p>
+    <h3>Generators</h3><p>LFO 1–4 RATE, WIDTH; ENV 1–4 ATTACK, DECAY, SUSTAIN, RELEASE.</p>
+  </div>
+  <h2>Default routes</h2>
+  <p>A new patch (INIT) has: joystick X / Y and X / Y IN to VECTOR X / Y; the FM knob and FM IN to TIMBRE; LFO 1 drifting VECTOR X slightly; ENV 1 brightening
+  COLOR. Factory sounds add ENV 1 to LEVEL, and often ENV 2 to the filter cutoff. MOD › TIDY ROUTES › DEFAULT CONTROLS restores the control routes.</p>
+</section>
+
+<!-- ================= APPENDIX D ================= -->
+<section class="chapter" id="d">
+  <h1><span class="num">D</span>Troubleshooting</h1>
+  <p class="lead">The usual suspects.</p>
+  <table class="plain">
+    <tr><th style="width:55mm">Symptom</th><th>Try</th></tr>
+    <tr><td><b>No sound</b></td><td>With a cable in GATE IN, the envelope only opens on a gate: press the joystick, or unplug it (SYSTEM › LEVEL ENV = AUTO). Check MASTER on PLAY and VOLUME on I/O.</td></tr>
+    <tr><td><b>Sound never stops</b></td><td>Expected with no gate cable and LEVEL ENV = AUTO, for use with an external VCA. Set LEVEL ENV to ENVELOPE to have the envelope always shape it.</td></tr>
+    <tr><td><b>V/OCT does nothing</b></td><td>The input is ignored until calibrated: SYSTEM › CALIBRATE V/OCT.</td></tr>
+    <tr><td><b>The joystick moves the wrong thing</b></td><td>Hold Y/MOD on the parameter you want and ASSIGN with X/MOD (replace). Or MOD › TIDY ROUTES › DEFAULT CONTROLS.</td></tr>
+    <tr><td><b>A parameter won't stay put</b></td><td>It is modulated (~ after its name). Hold Y/MOD on it to see and remove its routes.</td></tr>
+    <tr><td><b>LED 6 is amber</b></td><td>The patch has unsaved edits. Hold SAVE › SAVE TO nn, or REVERT TO SAVED.</td></tr>
+    <tr><td><b>Effects do nothing</b></td><td>Each starts off: raise MIX / AMOUNT, or set TYPE.</td></tr>
+    <tr><td><b>Clicks when switching DYN to LIMIT</b></td><td>The limiter's look-ahead delay (0.7 ms) switches in; expected.</td></tr>
+    <tr><td><b>The editor can't connect</b></td><td>Use desktop Chrome or Edge, allow MIDI with SysEx, and close other programs using the VICTOR METAMORPH port. If replies stop, unplug and replug USB.</td></tr>
+    <tr><td><b>The screen is blank</b></td><td>The screen saver: touch any control. Or set SYSTEM › SCREEN SAVER to OFF.</td></tr>
+    <tr><td><b>Metamorph doesn't start</b></td><td>Power on holding X/MOD and SAVE: Behringer's updater starts (blank screen). Then install again with the flasher (section 2). Holding SAVE alone starts the original firmware.</td></tr>
+  </table>
+</section>
+
+<!-- ================= APPENDIX E ================= -->
+<section class="chapter" id="e">
+  <h1><span class="num">E</span>Specifications</h1>
+  <p class="lead">Firmware 0.4.</p>
+  <div class="cols">
+  <table class="tight">
+    <tr><th colspan="2">Sound</th></tr>
+    <tr><td>Models</td><td>41 in 8 groups</td></tr>
+    <tr><td>Waves</td><td>126 (AKWF, CC0), in families</td></tr>
+    <tr><td>Audio rate</td><td>134.375 kHz, stereo</td></tr>
+    <tr><td>Filter types</td><td>8 (+ off)</td></tr>
+    <tr><td>Effects</td><td>Chorus, delay (8), reverb (4), dynamics (2)</td></tr>
+    <tr><td>Delay time</td><td>up to 0.97 s</td></tr>
+    <tr><th colspan="2">Modulation</th></tr>
+    <tr><td>LFOs</td><td>4, 7 shapes, 0.01–50 Hz</td></tr>
+    <tr><td>Envelopes</td><td>4, 3 modes, 1 ms–10 s</td></tr>
+    <tr><td>Motion recorders</td><td>8, up to 8 s each</td></tr>
+    <tr><td>Routes</td><td>16 per patch</td></tr>
+    <tr><td>Sources / destinations</td><td>19 / 67</td></tr>
+  </table>
+  <table class="tight">
+    <tr><th colspan="2">Sequencing</th></tr>
+    <tr><td>Steps</td><td>16, note / on-off / tie</td></tr>
+    <tr><td>Clock</td><td>internal 30–300 BPM, GATE IN, MIDI</td></tr>
+    <tr><td>Arpeggiator</td><td>5 patterns, 8 chords, 1–4 octaves</td></tr>
+    <tr><th colspan="2">Storage and interface</th></tr>
+    <tr><td>Patch slots</td><td>64 (50 factory sounds)</td></tr>
+    <tr><td>Pages</td><td>16 in 6 LED groups</td></tr>
+    <tr><td>MIDI learn</td><td>24 CCs, global</td></tr>
+    <tr><td>Quantizer</td><td>32 scales</td></tr>
+    <tr><td>X / Y OUT sources</td><td>20</td></tr>
+    <tr><td>USB</td><td>Class-compliant MIDI, SysEx editor protocol</td></tr>
+  </table>
+  </div>
+  <p class="foot">Victor Metamorph is independent alternative firmware for the Behringer Victor. It is not made, endorsed or supported by Behringer /
+  Music Tribe; Behringer and Victor are their trademarks, used only to name the hardware. Plaits and Braids code © Émilie Gillet, MIT licence.
+  Reverb after Warps "Symbiote" by Leandro B. (MIT). Waves from AKWF-FREE (CC0).</p>
+</section>
+
+</div>
+</body>
+</html>

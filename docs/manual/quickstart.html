@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Victor Metamorph Quick Start: Behringer Victor firmware</title>
+<meta name="description" content="Four-page quick start for Metamorph, the open-source macro-oscillator firmware for the Behringer Victor.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230d0e0f'/%3E%3Crect x='3' y='3' width='10' height='10' fill='%23ff4b3e'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0d0e0f">
+<link rel="canonical" href="https://SITE_URL/manual/quickstart.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Victor Metamorph and Romulus">
+<meta property="og:title" content="Victor Metamorph Quick Start: Behringer Victor firmware"><meta property="og:description" content="Four-page quick start for Metamorph, the open-source macro-oscillator firmware for the Behringer Victor.">
+<meta property="og:url" content="https://SITE_URL/manual/quickstart.html">
+<link rel="stylesheet" href="manual.css">
+<style>
+  @page :first { margin: 16mm 15mm 18mm 15mm; }   /* no full-bleed cover here */
+  .qs-head { background: var(--oled); color: #e8f1f6; padding: 8mm 9mm 7mm; margin: 0 0 6mm; border-radius: 2mm; display: flex; justify-content: space-between; align-items: flex-end; }
+  .qs-head h1 { margin: 0; font-size: 26pt; letter-spacing: .05em; }
+  .qs-head h1 small { display: block; font-size: 10pt; font-weight: 400; color: #9fdcff; letter-spacing: .3em; margin-bottom: 2mm; }
+  .qs-head .v { font-size: 8.5pt; color: #8a9ba8; text-align: right; }
+  .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2mm 8mm; font-size: 8.8pt; margin: 2mm 0 4mm; }
+  .legend div { display: flex; gap: 2.5mm; }
+  .legend.one { grid-template-columns: 1fr; gap: 1.6mm; }
+  .panelgrid { display: grid; grid-template-columns: 62mm 1fr; gap: 7mm; align-items: start; margin-bottom: 3mm; }
+  .legend b.n { flex: 0 0 5mm; height: 5mm; border-radius: 50%; background: #6fd3ff; color: #06090c; text-align: center; line-height: 5mm; font-size: 8pt; }
+  .page { page-break-after: always; }
+  .cheat td:first-child { width: 34mm; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  @media screen { .page { margin-bottom: 10mm; } }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<!-- ============ PAGE 1 ============ -->
+<section class="page">
+  <div class="qs-head">
+    <h1><small>QUICK START</small>VICTOR METAMORPH</h1>
+    <div class="v">Alternative firmware for the Behringer Victor<br>Firmware 0.4</div>
+  </div>
+
+  <p style="font-size:10.5pt">Metamorph turns the Victor into a stereo macro oscillator: <b>41 synthesis models</b>, a filter,
+  four effects, four LFOs, four envelopes, a 16-route modulation matrix, a sequencer / arpeggiator and 64 patch slots.
+  These four pages get you playing; the <b>User Manual</b> covers everything in depth.</p>
+
+  <div class="panelgrid">
+    <div class="diagram" style="margin:0"><img src="img/panel.svg" alt="The Victor front panel"></div>
+    <div>
+      <h2 style="margin-top:0">The panel</h2>
+      <div class="legend one">
+        <div><b class="n">1</b><span><b>Display.</b> The current page, its tabs and its list.</span></div>
+        <div><b class="n">2</b><span><b>Page LEDs.</b> The six LEDs under OSC A…MIX ENV are page LEDs 1–6, left to right: green = a group's first page, red = its second.</span></div>
+        <div><b class="n">3</b><span><b>PAGE buttons.</b> <span class="k">X/MOD</span> next page, <span class="k">Y/MOD</span> previous page.</span></div>
+        <div><b class="n">4</b><span><b>DATA.</b> Moves through lists and changes values.</span></div>
+        <div><b class="n">5</b><span><b>SELECT buttons.</b> <span class="k">SAVE</span> selects and confirms; <span class="k">FREQ</span> goes back.</span></div>
+        <div><b class="n">6</b><span><b>FREQ knob.</b> Pitch (its range is set on TUNE).</span></div>
+        <div><b class="n">7</b><span><b>FM knob.</b> By default it scans TIMBRE. The jack under it is <b>FM IN</b>.</span></div>
+        <div><b class="n">8</b><span><b>Inputs.</b> X IN, Y IN, GATE IN, V/OCT and FM IN.</span></div>
+        <div><b class="n">9</b><span><b>Outputs.</b> X OUT and Y OUT carry stereo left / right; MIX OUT is mono.</span></div>
+        <div><b class="n">10</b><span><b>USB-C.</b> MIDI, the browser editor and firmware updates.</span></div>
+        <div><b class="n">J</b><span><b>Joystick.</b> Blends the four waves at A, B, C and D; press it to play a note.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Connect</h2>
+  <ol class="steps">
+    <li><b>Audio.</b> Patch <span class="jack">MIX OUT</span> to your mixer for mono. For stereo, use <span class="jack">X OUT</span> (left) and <span class="jack">Y OUT</span> (right): every factory sound sends stereo there.</li>
+    <li><b>Gate (optional).</b> Patch a gate into <span class="jack">GATE IN</span> to play the envelopes. With no cable, the sound plays continuously at its level, ready for an external VCA.</li>
+    <li><b>Pitch (optional).</b> Patch 1 V/oct into <span class="jack">V/OCT IN</span>. Calibrate it once first: SYSTEM › CALIBRATE V/OCT (User Manual, chapter 14).</li>
+  </ol>
+</section>
+
+<!-- ============ PAGE 2 ============ -->
+<section class="page">
+  <h2 style="border-top:0;margin-top:0">Power on</h2>
+  <div class="diagram"><img src="img/boot.svg" alt="Start-up choices"></div>
+  <p>Switch on with no button held to start Metamorph. It comes back exactly where you left it, with the same patch and page, and any
+  unsaved edits are restored.</p>
+
+  <h2>Your first five minutes</h2>
+  <div class="side">
+    <figure><span class="oled"><img src="img/play.png" alt="PLAY page"></span><figcaption>PLAY: patch, model, the vector pad, the waveform and DATA's target.</figcaption></figure>
+    <ol class="steps">
+      <li><b>Play.</b> Press the joystick for a note, or send a gate. Move the joystick: on VECTOR it blends four waves (A west, B north, C east, D south).</li>
+      <li><b>Shape it.</b> Turn the <b>FM knob</b> to scan through the wave families and the <b>FREQ knob</b> for pitch. On PLAY, <span class="k">DATA</span> edits the target shown at the bottom; <span class="k">SAVE</span> steps it through TIMBRE, COLOR, LEVEL, COARSE and MASTER volume.</li>
+    </ol>
+  </div>
+  <div class="side">
+    <figure><span class="oled"><img src="img/patch.png" alt="PATCH page"></span><figcaption>PATCH: 64 slots; 01–50 hold factory sounds.</figcaption></figure>
+    <ol class="steps" start="3" style="counter-reset:s 2">
+      <li><b>Browse sounds.</b> Hold <span class="k">FREQ</span>, turn <span class="k">DATA</span> to the folder icon (PATCH) and let go. Turn <span class="k">DATA</span> to a slot and press <span class="k">SAVE</span> to load it.</li>
+    </ol>
+  </div>
+  <div class="side">
+    <figure><span class="oled"><img src="img/model.png" alt="MODEL page"></span><figcaption>MODEL: the engine and its controls.</figcaption></figure>
+    <ol class="steps" start="4" style="counter-reset:s 3">
+      <li><b>Change the engine.</b> Press <span class="k">X/MOD</span> twice to reach MODEL. With MODEL focused, press <span class="k">SAVE</span>, turn <span class="k">DATA</span> (hold <span class="k">SAVE</span> while turning to jump a whole group) and press <span class="k">SAVE</span> to switch.</li>
+      <li><b>Keep it.</b> Hold <span class="k">SAVE</span> on any page: the first item, <span class="s">SAVE TO nn</span>, stores the patch. <span class="s">SAVE AS…</span> picks another slot.</li>
+    </ol>
+  </div>
+  <p class="tip"><b>Tip</b>LED 6 lights amber while the sound has unsaved edits. Hold <span class="k">SAVE</span> › <span class="s">COMPARE</span> to hear the saved version; touch any control to come back.</p>
+</section>
+
+<!-- ============ PAGE 3 ============ -->
+<section class="page">
+  <h2 style="border-top:0;margin-top:0">Getting around</h2>
+  <div class="diagram"><img src="img/pages.svg" alt="Pages and LEDs"></div>
+  <div class="two">
+    <div>
+      <table class="cheat tight">
+        <tr><th>Control</th><th>What it does</th></tr>
+        <tr><td><span class="k">X/MOD</span> / <span class="k">Y/MOD</span></td><td>Next / previous page (also leaves an edit).</td></tr>
+        <tr><td><span class="k">DATA</span></td><td>Move the highlight; while editing, change the value.</td></tr>
+        <tr><td><span class="k">SAVE</span></td><td>Edit the highlighted row; press again to confirm.</td></tr>
+        <tr><td><span class="k">FREQ</span></td><td>Back or cancel. At the top of a page it goes to PLAY.</td></tr>
+        <tr><td><span class="k hold">FREQ</span></td><td>Page overview: turn DATA, let go to jump.</td></tr>
+        <tr><td><span class="k hold">SAVE</span></td><td>Actions: save, compare, morph, copy, rename…</td></tr>
+        <tr><td><span class="k hold">Y/MOD</span></td><td>Modulation for the highlighted parameter: ASSIGN, REMOVE.</td></tr>
+        <tr><td><span class="k hold">X/MOD</span></td><td>Jump to the MOD grid at this parameter.</td></tr>
+        <tr><td>Joystick press</td><td>Gate: plays the envelopes.</td></tr>
+      </table>
+    </div>
+    <div>
+      <figure><span class="oled"><img src="img/overview.png" alt="Page overview"></span><figcaption>Hold FREQ: every page at a glance.</figcaption></figure>
+      <figure><span class="oled"><img src="img/popup.png" alt="Value popup"></span><figcaption>While you turn DATA, a large popup shows the value.</figcaption></figure>
+    </div>
+  </div>
+  <h3>Reading the screen</h3>
+  <ul>
+    <li>The <b>title bar</b> shows the page's icon and its group's pages as tabs; the current one is boxed.</li>
+    <li>A <b>~</b> after a name means something modulates it (<b>~2</b> means two sources). The slider's tick shows the live, modulated value.</li>
+    <li>Rows that do nothing in the current mode are hidden. For example, delay TIME disappears while SYNC is on.</li>
+  </ul>
+</section>
+
+<!-- ============ PAGE 4 ============ -->
+<section class="page">
+  <h2 style="border-top:0;margin-top:0">Make it move: assign a control in three presses</h2>
+  <div class="shots three">
+    <figure><span class="oled"><img src="img/routes_menu.png" alt=""></span><figcaption>① Highlight a parameter, hold <span class="k">Y/MOD</span>, choose <span class="s">ASSIGN…</span>.</figcaption></figure>
+    <figure><span class="oled"><img src="img/assign_joy.png" alt=""></span><figcaption>② Move the control you want: joystick, FM knob or a CV input.</figcaption></figure>
+    <figure><span class="oled"><img src="img/route_editor.png" alt=""></span><figcaption>③ <span class="k">SAVE</span> adds the route; set its DEPTH with DATA.</figcaption></figure>
+  </div>
+  <p>Push the joystick <b>diagonally</b> on a pair such as VECTOR X / Y or CUTOFF / RESONANCE to assign both axes at once.
+  <span class="k">X/MOD</span> instead of <span class="k">SAVE</span> <b>replaces</b>: the control then drives only this parameter, and the parameter
+  follows only this control. On the MOD page, hold <span class="k">Y/MOD</span> to tidy up: UNDO, DEFAULT CONTROLS, CLEAR LFOS and more.</p>
+
+  <h2>Effects</h2>
+  <div class="diagram"><img src="img/signal.svg" alt="Signal flow"></div>
+  <p>The FX tabs sit under LED 2 (red): <b>FLT</b> (filter: ladder, formant, comb, phaser…), <b>CHR</b> (chorus), <b>DLY</b> (8 delay types),
+  <b>VRB</b> (4 reverbs) and <b>DYN</b> (compressor or limiter). Turn an effect's MIX, AMOUNT or TYPE up from 0 or OFF to switch it in.</p>
+
+  <h2>Computer and MIDI</h2>
+  <ul>
+    <li>Over USB the Victor is a class-compliant MIDI device called <b>VICTOR METAMORPH</b>: notes play it, CC 1 / 74 / 16 / 17 / 7 control TIMBRE / COLOR / X / Y / LEVEL, and any parameter can be <b>MIDI-learned</b> (hold <span class="k">SAVE</span> on it).</li>
+    <li>The <b>browser editor</b> (Chrome or Edge) edits everything, manages patches and plays the sound in the browser. The <b>flasher</b> page updates the firmware over USB.</li>
+  </ul>
+  <p class="caution"><b>Caution</b>X OUT and Y OUT are DC-coupled. Use them with inputs that accept DC, or through a blocking capacitor.</p>
+  <p class="foot">Unofficial firmware: no warranty, no support, use at your own risk; flashing can brick a module. Victor Metamorph is independent alternative firmware. It is not made or supported by Behringer / Music Tribe. Behringer and Victor are their trademarks, used here only to name the hardware it runs on.</p>
+</section>
+
+</div>
+</body>
+</html>

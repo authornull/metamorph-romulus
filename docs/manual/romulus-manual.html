@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Victor Romulus User Manual: General MIDI ROMpler firmware for the Behringer Victor</title>
+<meta name="description" content="User manual for Romulus, the open-source General MIDI ROMpler firmware for the Behringer Victor: SoundFont banks, 13 sample engines, installing and playing.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230d0e0f'/%3E%3Crect x='3' y='3' width='10' height='10' fill='%23ff4b3e'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0d0e0f">
+<link rel="canonical" href="https://SITE_URL/manual/romulus-manual.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Victor Metamorph and Romulus">
+<meta property="og:title" content="Victor Romulus User Manual: General MIDI ROMpler firmware for the Behringer Victor"><meta property="og:description" content="User manual for Romulus, the open-source General MIDI ROMpler firmware for the Behringer Victor: SoundFont banks, 13 sample engines, installing and playing.">
+<meta property="og:url" content="https://SITE_URL/manual/romulus-manual.html">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+
+<!-- ================= COVER ================= -->
+<section class="cover">
+  <div>
+    <div class="kicker">User Manual</div>
+    <h1>VICTOR<br>ROMULUS<span>GENERAL MIDI ROMPLER FIRMWARE</span></h1>
+  </div>
+  <div class="screen"><span class="oled big" style="display:block"><img src="img/boot-romulus.png" alt="" style="width:100%"></span></div>
+  <div class="meta"><span>For the Behringer Victor · Firmware R0.4</span><span>Independent firmware, not affiliated with Behringer / Music Tribe</span></div>
+</section>
+
+<div class="sheet">
+
+<!-- ================= CONTENTS ================= -->
+<section>
+  <h1 style="font-size:22pt;margin:0 0 6mm">Contents</h1>
+  <nav class="toc">
+    <a href="#r1"><span>1</span>Introduction</a>
+    <a href="#r2"><span>2</span>Installing and starting</a>
+    <a href="#r3"><span>3</span>Programs and the sample bank</a>
+    <a href="#r4"><span>4</span>The engines</a>
+    <a href="#r5"><span>5</span>Playing Romulus</a>
+    <a href="#r6"><span>6</span>What is the same as Metamorph</a>
+    <a href="#r7"><span>7</span>MIDI, USB and updates</a>
+    <a href="#ra"><span>A</span>Specifications</a>
+    <a href="#rb"><span>B</span>Troubleshooting</a>
+  </nav>
+  <p class="caution"><b>No warranty, no support</b>Unofficial firmware, provided as is and used entirely at your own risk. Flashing can fail and can leave a module unusable; no responsibility is accepted for damaged or bricked devices or lost data, and no support or help is offered. Behringer's bootloader is not modified, which normally leaves their updater available for reinstalling, but that is not guaranteed.</p>
+  <h2>About this manual</h2>
+  <p>Romulus is a fork of Metamorph, the Victor's macro-oscillator firmware: everything outside the sound engines is the same, so this manual covers
+  only what is different and refers to the <b>Metamorph manual</b> for the rest (pages, modulation, LFOs and envelopes, sequencer, filter and effects,
+  patches, calibration). The screen captures here are of Metamorph's identical pages.</p>
+  <table class="tight">
+    <tr><th>You see</th><th>It means</th></tr>
+    <tr><td><span class="k">SAVE</span></td><td>A front-panel control: press briefly and release.</td></tr>
+    <tr><td><span class="k hold">SAVE</span></td><td>Hold for about half a second (a long press).</td></tr>
+    <tr><td><span class="s">INSTRUMENT</span></td><td>Text as it appears on the display.</td></tr>
+    <tr><td><span class="jack">GATE IN</span></td><td>A jack.</td></tr>
+  </table>
+</section>
+
+<!-- ================= 1 INTRODUCTION ================= -->
+<section class="chapter" id="r1">
+  <h1><span class="num">1</span>Introduction</h1>
+  <p class="lead">A General MIDI sound module in a Eurorack panel, with a modulation system around it.</p>
+  <p>Romulus turns the Victor into a <b>ROMpler</b>: it plays the 128 instruments of a General MIDI SoundFont stored in the module's flash, as a hardware sampler plays
+  the samples in its ROM. Each note uses the SoundFont's own key splits, velocity layers and envelopes. Around that sits everything from Metamorph: a 16-route
+  modulation matrix, four LFOs and envelopes, a sequencer and arpeggiator, a filter, chorus, delay, reverb and dynamics, all in stereo.</p>
+  <p>On top of the faithful playback there are experimental engines that treat the samples as raw material: four-part vector mixing, a circuit-bent ROM bus,
+  granular scattering, time stretching, a Karplus&ndash;Strong resonator, through-zero FM of the read position, the converter chains of classic samplers, an
+  ensemble and a vocoder.</p>
+  <h2>At a glance</h2>
+  <div class="cols">
+  <table class="tight">
+    <tr><th colspan="2">Sound</th></tr>
+    <tr><td>Instruments</td><td>128 General MIDI programs</td></tr>
+    <tr><td>Source</td><td>Any GM SoundFont (.sf2), about 1.3 MB of 16-bit samples</td></tr>
+    <tr><td>Sample engines</td><td>13</td></tr>
+    <tr><td>Synth models</td><td>9, from Metamorph</td></tr>
+    <tr><td>Playback</td><td>8-point windowed-sinc interpolation</td></tr>
+  </table>
+  <table class="tight">
+    <tr><th colspan="2">Everything else</th></tr>
+    <tr><td>Modulation</td><td>16 routes, 4 LFOs, 4 envelopes, motion recording</td></tr>
+    <tr><td>Sequencer</td><td>16 steps, arpeggiator, 32 quantizer scales</td></tr>
+    <tr><td>Effects</td><td>Filter (8 types), chorus, delay (8), reverb (4), dynamics</td></tr>
+    <tr><td>Patches</td><td>32 slots, 32 factory sounds</td></tr>
+  </table>
+  </div>
+</section>
+
+<!-- ================= 2 INSTALLING ================= -->
+<section class="chapter" id="r2">
+  <h1><span class="num">2</span>Installing and starting</h1>
+  <p class="lead">One SoundFont, one install, and a choice of what the buttons do at power-on.</p>
+  <h2>Installing</h2>
+  <p>Use the web flasher: choose <b>Romulus</b> in section 2 (Install), then a General MIDI SoundFont. The page converts it in your browser into the sample bank and writes
+  it, with the firmware, to the Victor's flash through Behringer's own updater. Nothing is uploaded anywhere.</p>
+  <ul>
+    <li><b>Which SoundFont.</b> A General MIDI file in SoundFont 2 format (<span class="s">.sf2</span>). Bank 0, programs 0&ndash;127, is used. About 1.3 MB of sample data fits;
+    a 2 MB GM SoundFont fills the module with all 128 programs. For a larger one, tick <b>Halve sample rates</b> and every sample is low-pass filtered and halved.</li>
+    <li><b>Behringer's program file (optional).</b> With <span class="s">VICTOR_INTFLASH_CRY_V106.bin</span>, holding <span class="k hold">SAVE</span> at power-on still starts Behringer's own firmware (without its
+    factory waves, which Romulus replaces). Without it, <span class="k hold">SAVE</span> enters the STM32 DFU bootloader instead.</li>
+  </ul>
+  <p class="caution"><b>Caution</b>Installing erases the module's whole external flash chip: any Metamorph patches and samples, and anything else stored there. Back up patches first with the flasher's
+  <b>Back up patches first</b> button. Settings, MIDI map and V/OCT calibration (in the EEPROM) are kept.</p>
+  <h2>Starting up</h2>
+  <p>Hold a button while switching on:</p>
+  <table class="tight">
+    <tr><th>Hold</th><th>Starts</th></tr>
+    <tr><td>Nothing</td><td>Romulus. If its firmware is missing or damaged: Behringer's firmware (or DFU if it was not kept at installation).</td></tr>
+    <tr><td><span class="k hold">SAVE</span></td><td>Behringer's firmware, if kept at installation; otherwise DFU.</td></tr>
+    <tr><td><span class="k hold">X/MOD</span></td><td>The STM32 USB DFU bootloader, for developers and recovery.</td></tr>
+    <tr><td><span class="k hold">X/MOD</span> + <span class="k hold">SAVE</span></td><td>Behringer's updater, to install again if the firmware does not start.</td></tr>
+  </table>
+  <p>Romulus shows a short start-up animation: a ROM chip appears, sampled sound streams out of it, and the name resolves out of the noise. It then comes back where you
+  left it: the same patch, page and unsaved edits.</p>
+  <figure><span class="oled"><img src="img/boot-romulus.png" alt=""></span><figcaption>The finished start-up screen.</figcaption></figure>
+  <h2>Changing the SoundFont, or going back</h2>
+  <p>A new SoundFont means running Install again, which erases the patches. To return to Metamorph, install it with the flasher; to return to Behringer's firmware, use
+  section 3 with Behringer's V1.06 update files.</p>
+</section>
+
+<!-- ================= 3 PROGRAMS ================= -->
+<section class="chapter" id="r3">
+  <h1><span class="num">3</span>Programs and the sample bank</h1>
+  <p class="lead">What is read from the SoundFont, and how a program is chosen.</p>
+  <h2>What the bank holds</h2>
+  <p>For each of the 128 programs the flasher flattens the preset and instrument zones into self-contained <b>zones</b>. A zone has a key range, a velocity range, a sample, loop points,
+  a root key, tuning, attenuation and the SoundFont's volume envelope (delay, attack, hold, decay, sustain, release). A note plays every zone that covers its key and velocity, up to
+  three layers at once. Samples are stored as 16-bit mono at their original rate; the right channel of a stereo pair is dropped, because the Victor's MIX OUT is mono.</p>
+  <p class="note"><b>Not used</b>Drum kits (bank 128), the SoundFont's filter, modulators, LFOs, modulation envelope and pan. Filtering and modulation come from Romulus's own sections instead.</p>
+  <h2>Choosing a program</h2>
+  <ul>
+    <li>On the MODEL page, <span class="s">WAVE A</span> is the <span class="s">INSTRUMENT</span> (or <span class="s">PART A</span> to <span class="s">D</span> on the multi-part engines): a list of
+    <span class="s">NN NAME</span> entries, scrolled with <span class="k">DATA</span>.</li>
+    <li>MIDI <b>Program Change</b> selects the program of WAVE A.</li>
+    <li>No knob is assigned to the program.</li>
+  </ul>
+  <h2>Interpolation</h2>
+  <p>Notes often play a sample one to three octaves below its recorded pitch. Linear interpolation leaves a sharp corner every few output samples, which is heard as buzz,
+  so Romulus reads with an <b>8-point windowed sinc</b>. Each read head also keeps a small cache, so a loop seam does not re-read flash.</p>
+  <h2>Flash during saves</h2>
+  <p>Writing the external flash stops the memory-mapped reads that supply the samples, so sound is interrupted for a moment while a patch is saved (about 0.4 s) and while a firmware update writes.</p>
+</section>
+
+<!-- ================= 4 ENGINES ================= -->
+<section class="chapter" id="r4">
+  <h1><span class="num">4</span>The engines</h1>
+  <p class="lead">Thirteen ways to play the bank, plus nine synthesis models. All use the four macro controls.</p>
+  <p>Like Metamorph, every engine is played with <b>TIMBRE</b>, <b>COLOR</b>, <b>X</b> and <b>Y</b>, so routes and presets carry across engines. The tables give what each one does on the MODEL page.</p>
+  <h2>ROM engines</h2>
+  <p>These keep the SoundFont's own behavior.</p>
+  <table>
+    <tr><th>Engine</th><th>WAVE A–D</th><th>TIMBRE</th><th>COLOR</th><th>X</th><th>Y</th></tr>
+    <tr><td>MONOROM</td><td>INSTRUMENT</td><td>START</td><td>TONE</td><td>ATTACK</td><td>RELEASE</td></tr>
+    <tr><td>MULTIROM</td><td>PART A–D, with COARSE / FINE</td><td>START</td><td>TONE</td><td>VECTOR X</td><td>VECTOR Y</td></tr>
+    <tr><td>VARIROM</td><td>INSTRUMENT</td><td>SMOOTH</td><td>TONE</td><td>POSITION</td><td>LENGTH</td></tr>
+    <tr><td>MULTIVARI</td><td>PART A–D, with COARSE / FINE</td><td>POSITION</td><td>TONE</td><td>VECTOR X</td><td>VECTOR Y</td></tr>
+    <tr><td>BENT</td><td>INSTRUMENT</td><td>ROUTE</td><td>TONE</td><td>CLOCK</td><td>DATA</td></tr>
+  </table>
+  <ul>
+    <li><b>MONOROM</b> plays one program with its splits, layers and envelopes. A gate starts a note and releasing it releases the sound; every MIDI note-on retriggers. Nothing sounds without a gate.
+    START jumps into the sample (0 to 100% of the way to the loop start). ATTACK and RELEASE scale the SoundFont's times from &times;1/8 to &times;8; the centre is as authored.</li>
+    <li><b>MULTIROM</b> plays four programs on every note, mixed by the joystick as on VECTOR: A west, B north, C east, D south. Each part has its own COARSE and FINE tuning.</li>
+    <li><b>VARIROM</b> uses the samples as an oscillator core. There is no SoundFont envelope; it runs freely and the patch's ENV and LEVEL shape it. It plays from the start once, then loops
+    a window: POSITION moves it (the centre is the SoundFont's loop, left towards the attack, right towards the end) and LENGTH sets its size (down to 1/256 of the loop, or up to the whole sample).
+    Loop seams are crossfaded over SMOOTH. X and Y have a 4% dead zone at the centre, so joystick noise does not restart the loop.</li>
+    <li><b>MULTIVARI</b> is VARIROM with four parts mixed by the joystick.</li>
+    <li><b>BENT</b> reads MONOROM's sample through an emulated, circuit-bent mask ROM. A 15-bit address counter, 16-bit words and a clock line are patched against each other:
+    <b>ROUTE</b> (901 positions) patches the address, data or clock lines onto address bits through 10 logic transforms, with data-to-address bleed and shrinking address windows;
+    <b>CLOCK</b> (451) holds and stutters the clock; <b>DATA</b> (481) patches data bits, bleeds address into data and crushes bits. The first position of each (a 4% dead zone) is unbent.
+    ROUTE and DATA are ordered by measured intensity, mildest first. Any bend makes the sample loop.</li>
+  </ul>
+  <h2>Experimental engines</h2>
+  <p>All use <span class="s">INSTRUMENT</span> (WAVE A) for the zone of the played key.</p>
+  <table>
+    <tr><th>Engine</th><th>TIMBRE</th><th>COLOR</th><th>X</th><th>Y</th><th>What it does</th></tr>
+    <tr><td>GRAIN</td><td>POSITION</td><td>SIZE 5–320 ms</td><td>DENSITY 4–512/s</td><td>SCATTER</td><td>8 Hann grains, stereo, free-running. Below the centre of SCATTER, grains play in reverse.</td></tr>
+    <tr><td>TIME</td><td>STRETCH</td><td>SIZE 10–200 ms</td><td>START</td><td>JITTER</td><td>0 = as recorded, 100% = frozen. Pitch (V/OCT) and time are separate; a gate restarts.</td></tr>
+    <tr><td>GM WAVES</td><td>SCAN</td><td>TONE</td><td>VECTOR X</td><td>VECTOR Y</td><td>Each program's loop as a single-cycle wavetable; four programs (WAVE A–D, with COARSE / FINE), scanned. Every table plays in tune.</td></tr>
+    <tr><td>RESONATOR</td><td>DAMPING 0.05–25 s</td><td>BRIGHTNESS</td><td>EXCITER 2–512 ms</td><td>INHARMONIC</td><td>The sample excites a Karplus–Strong string. The right end of EXCITER is bowed.</td></tr>
+    <tr><td>ROMFM</td><td>INDEX</td><td>RATIO</td><td>MOD WAVE</td><td>FEEDBACK</td><td>Through-zero FM of the read position, from a sine to the sample of WAVE B.</td></tr>
+    <tr><td>VINTAGE</td><td>MACHINE</td><td>DRIVE</td><td>RATE &times;0.5–2</td><td>AGE</td><td>Approximated converter chains: MPC60, SP-1200, EMULATOR II, FAIRLIGHT, MIRAGE, PC 11K, PHONE 8K. AGE adds hiss and wow.</td></tr>
+    <tr><td>ENSEMBLE</td><td>DETUNE</td><td>MIX</td><td>SPREAD</td><td>CHORD</td><td>Six copies of one sample under a single SoundFont envelope, spread in stereo or stacked into chords (upper half of CHORD).</td></tr>
+    <tr><td>VOCODER</td><td>SHIFT</td><td>SIBILANCE</td><td>CARRIER</td><td>RELEASE</td><td>14 bands. The MODULATOR is WAVE A at its own pitch; the carrier runs from a saw to the sample of WAVE B. SHIFT moves formants up to 1.5 octaves.</td></tr>
+  </table>
+  <h2>Synthesis models</h2>
+  <p>Nine of Metamorph's models are included, described in its manual: <b>ANALOG, SUPERSAW, NOTCHED SAW, FOLD, COMPLEX OSC, FM, STRING, TWIN GUIDE</b> and <b>CHOIR</b>. Where they would use
+  the factory waves (FM's CARRIER, TWIN GUIDE's EXCITE A&ndash;D), they pick from eight generated waves instead. Metamorph's add-on models are not included.</p>
+  <h2>TONE</h2>
+  <p>On the sample engines <b>COLOR = TONE</b> is a tilt equalizer around 1 kHz: 50% is flat, 0% cuts the highs by about 15 dB and 100% boosts them by about 15 dB.</p>
+</section>
+
+<!-- ================= 5 PLAYING ================= -->
+<section class="chapter" id="r5">
+  <h1><span class="num">5</span>Playing Romulus</h1>
+  <p class="lead">Gates, pitch, MIDI and the quantizer.</p>
+  <h2>Gates</h2>
+  <p>The gate comes from <span class="jack">GATE IN</span>, the joystick press, MIDI notes or the sequencer. MONOROM, which plays the SoundFont's own envelopes, makes no sound without a gate. SYSTEM &rsaquo; <span class="s">GATE IN</span> sets how the jack is read:</p>
+  <table class="tight">
+    <tr><th>GATE IN</th><th>Behavior</th></tr>
+    <tr><td>GATE</td><td>The note lasts as long as the gate is high.</td></tr>
+    <tr><td>TRIGGER</td><td>For short pulses. A rising edge starts (and retriggers) a note. Sample engines with SoundFont envelopes hold each layer until its attack, hold and decay are done, then release. Other engines get a gate as long as ENV 1's attack plus decay. MIDI and the joystick press stay gates.</td></tr>
+  </table>
+  <h2>Pitch</h2>
+  <p>Pitch comes from the <span class="jack">V/OCT</span> input (after calibration, see the Metamorph manual, chapter 14), the FREQ knob and MIDI notes; with TUNE &rsaquo; MIDI PITCH on, the last MIDI note sets pitch relative to C4.
+  Pitch is tracked from each zone's root key, so a keyboard sounds in tune. <b>QUANTIZE</b> on the TUNE page has 32 scales (the same as Metamorph's: SEMITONE, the seven modes, blues, pentatonics,
+  folk and world scales, quarter-tone and raga scales, and others) and applies to the whole pitch: knob, V/OCT, MIDI and the sequencer.</p>
+  <h2>MIDI</h2>
+  <ul>
+    <li>Notes play, with velocity selecting the SoundFont's velocity layers. <b>Program Change</b> chooses the program of WAVE A.</li>
+    <li>CC 1 / 74 / 16 / 17 / 7 control TIMBRE / COLOR / X / Y / LEVEL, and any parameter can be MIDI-learned. The channel is global (SYSTEM &rsaquo; MIDI CHANNEL).</li>
+    <li>MIDI clock drives the sequencer when its CLOCK is MIDI.</li>
+  </ul>
+  <h2>Processor load</h2>
+  <p>The multi-part engines read more of the flash: MULTIROM and MULTIVARI can read thousands of sample chunks per second, and spend some of the time waiting on the flash. The SYSTEM page shows the CPU load (now and peak);
+  if it nears 100% the sound breaks up, so use fewer layers (a program with fewer zones) or a lighter engine.</p>
+</section>
+
+<!-- ================= 6 SAME ================= -->
+<section class="chapter" id="r6">
+  <h1><span class="num">6</span>What is the same as Metamorph</h1>
+  <p class="lead">The panel, the pages and the whole signal path after the engine.</p>
+  <div class="side">
+    <figure><span class="oled"><img src="img/mod.png" alt=""></span></figure>
+    <div>
+      <p>The sixteen pages in six LED groups, the way you edit, and these sections are unchanged: <b>MOD</b> (the 16-route matrix, ASSIGN and TIDY ROUTES), <b>LFO</b> and <b>ENV</b> with motion recording,
+      <b>SEQ</b> and the arpeggiator, the <b>filter</b>, <b>chorus</b>, <b>delay</b>, <b>reverb</b> and <b>dynamics</b>, <b>I/O</b> and its input conditioning, <b>PATCH</b> and its menus, and <b>SYSTEM</b>
+      (calibration, brightness, screen saver, MIDI map).</p>
+    </div>
+  </div>
+  <table class="tight">
+    <tr><th>Topic</th><th>Metamorph manual</th></tr>
+    <tr><td>The panel, jacks, starting up</td><td>Chapters 2, 3, 4</td></tr>
+    <tr><td>PLAY and SCOPE</td><td>Chapter 5</td></tr>
+    <tr><td>Filter and effects</td><td>Chapter 7</td></tr>
+    <tr><td>TUNE and I/O</td><td>Chapters 8, 9</td></tr>
+    <tr><td>Modulation, LFOs, envelopes, motion</td><td>Chapters 10, 11</td></tr>
+    <tr><td>Sequencer and arpeggiator</td><td>Chapter 12</td></tr>
+    <tr><td>Patches</td><td>Chapter 13</td></tr>
+    <tr><td>SYSTEM, V/OCT and X/Y OUT calibration</td><td>Chapter 14</td></tr>
+  </table>
+  <h2>Differences</h2>
+  <ul>
+    <li>The MODEL page lists the engines above instead of Metamorph's 41 models, and WAVE A&ndash;D choose programs, not waves.</li>
+    <li>There are <b>32 patch slots</b> (Metamorph has 64), and 32 factory sounds. They show off the engines: GRAND PIANO, E PIANO, VIBES, STRINGS, CHOIR AAHS, VARI CHOIR, GRAIN VOICE, GM WAVES, ROM FM BELL, SP-1200 KEYS, ROBOT CHOIR and others.</li>
+    <li>The browser editor works with Romulus, but its built-in browser engine does not (the samples are on the module).</li>
+  </ul>
+</section>
+
+<!-- ================= 7 MIDI/USB ================= -->
+<section class="chapter" id="r7">
+  <h1><span class="num">7</span>MIDI, USB and updates</h1>
+  <p class="lead">One USB cable: MIDI, the browser editor and firmware updates.</p>
+  <p>Romulus appears to the computer as a class-compliant MIDI device. Its name is the same as Metamorph's, <b>VICTOR METAMORPH</b>, and its version string starts with <b>R</b>, which is how the editor and the flasher tell them apart.
+  The SysEx editor protocol is the same.</p>
+  <h2>The browser editor</h2>
+  <p>Open the editor in desktop Chrome or Edge, choose <b>Romulus</b> on its start screen (or just press <b>Connect</b>; it detects the firmware), allow MIDI with SysEx and edit every page, route and generator with the mouse.
+  The Library tab loads, saves, exports and imports the 32 patches. <b>Browser sound</b> and <b>Use without module</b> are Metamorph-only.</p>
+  <h2>Updating the firmware</h2>
+  <p>With Romulus running, use section 1 (Update) of the flasher: it rewrites only the firmware over USB MIDI in about a minute and keeps the sample bank, the patches and the settings.
+  If an update stops part-way, leave the Victor switched on and press Update again; it keeps running the old firmware until it is switched off.</p>
+  <p class="caution"><b>Caution</b>Changing the SoundFont, or switching to Metamorph or Behringer's firmware, uses Behringer's updater, which erases the whole external flash chip. Back up patches first.</p>
+</section>
+
+<!-- ================= A SPECS ================= -->
+<section class="chapter" id="ra">
+  <h1><span class="num">A</span>Specifications</h1>
+  <p class="lead">Firmware R0.4.</p>
+  <div class="cols">
+  <table class="tight">
+    <tr><th colspan="2">Sound</th></tr>
+    <tr><td>Programs</td><td>128 (GM bank 0)</td></tr>
+    <tr><td>Bank size</td><td>about 1.3 MB sample data</td></tr>
+    <tr><td>Samples</td><td>16-bit mono, original rate (or halved)</td></tr>
+    <tr><td>Layers per note</td><td>up to 3</td></tr>
+    <tr><td>Interpolation</td><td>8-point windowed sinc</td></tr>
+    <tr><td>Audio rate</td><td>134.375 kHz, stereo</td></tr>
+    <tr><td>Models</td><td>22 (13 sample engines, 9 synthesis)</td></tr>
+    <tr><th colspan="2">Modulation</th></tr>
+    <tr><td>LFOs / envelopes</td><td>4 / 4, motion recording</td></tr>
+    <tr><td>Routes</td><td>16 per patch</td></tr>
+  </table>
+  <table class="tight">
+    <tr><th colspan="2">Sequencing</th></tr>
+    <tr><td>Steps</td><td>16, note / on-off / tie</td></tr>
+    <tr><td>Clock</td><td>internal, GATE IN, MIDI</td></tr>
+    <tr><td>Quantizer</td><td>32 scales</td></tr>
+    <tr><th colspan="2">Storage and interface</th></tr>
+    <tr><td>Patch slots</td><td>32 (32 factory sounds)</td></tr>
+    <tr><td>Pages</td><td>16 in 6 LED groups</td></tr>
+    <tr><td>Flash</td><td>2 MB external; bank, firmware slot and patches</td></tr>
+    <tr><td>USB</td><td>Class-compliant MIDI, SysEx editor protocol</td></tr>
+  </table>
+  </div>
+</section>
+
+<!-- ================= B TROUBLESHOOTING ================= -->
+<section class="chapter" id="rb">
+  <h1><span class="num">B</span>Troubleshooting</h1>
+  <p class="lead">Common questions.</p>
+  <table>
+    <tr><th>Symptom</th><th>Try</th></tr>
+    <tr><td><b>No sound</b></td><td>MONOROM and the other envelope-driven engines need a gate: press the joystick, patch <span class="jack">GATE IN</span>, or play MIDI notes. Check LEVEL, and that LED 1 glows amber while the gate is on.</td></tr>
+    <tr><td><b>Sound breaks up</b></td><td>Check CPU on SYSTEM. Use a program with fewer zones, or a lighter engine than MULTIROM / MULTIVARI.</td></tr>
+    <tr><td><b>Short gaps when saving</b></td><td>Expected: writing flash stops sample reads for about 0.4 s.</td></tr>
+    <tr><td><b>Notes sound too low or high</b></td><td>Calibrate V/OCT (Metamorph manual, chapter 14); with MIDI, check TUNE &rsaquo; MIDI PITCH.</td></tr>
+    <tr><td><b>A trigger sounds too short</b></td><td>Set SYSTEM &rsaquo; GATE IN to TRIGGER so sample envelopes play out.</td></tr>
+    <tr><td><b>The SoundFont does not fit</b></td><td>In the flasher tick <b>Halve sample rates</b>, or choose a smaller SoundFont.</td></tr>
+    <tr><td><b>Romulus does not start</b></td><td>Power on holding <span class="k hold">X/MOD</span> and <span class="k hold">SAVE</span>: Behringer's updater starts (blank screen). Install again with the flasher.</td></tr>
+    <tr><td><b>SAVE at power-on enters DFU</b></td><td>Romulus was installed without Behringer's program file. Install again with the file to keep Behringer's firmware on SAVE.</td></tr>
+    <tr><td><b>The editor can't connect</b></td><td>Use desktop Chrome or Edge, allow MIDI with SysEx, and close other programs using the VICTOR METAMORPH port.</td></tr>
+  </table>
+  <p class="foot">Victor Romulus is independent alternative firmware for the Behringer Victor. It is not made, endorsed or supported by Behringer /
+  Music Tribe; Behringer and Victor are their trademarks, used only to name the hardware. Based on Metamorph; Plaits and Braids code © Émilie Gillet, MIT licence.
+  Reverb after Warps "Symbiote" by Leandro B. (MIT).</p>
+</section>
+
+</div>
+</body>
+</html>

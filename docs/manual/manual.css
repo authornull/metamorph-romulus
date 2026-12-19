@@ -1,0 +1,124 @@
+/* Victor Metamorph manuals: shared print and screen style. */
+@page { size: A4; margin: 16mm 15mm 18mm 15mm; }
+@page :first { margin: 0; }
+:root {
+  --ink: #15191d; --dim: #5b6670; --rule: #d9dee3; --tint: #f3f6f8;
+  --accent: #0b7fb8; --accent-soft: #e4f2fa; --warn: #b5521b; --warn-soft: #fbeee6;
+  --tip: #2f7d4f; --tip-soft: #e7f4ec; --oled: #0b0f13;
+}
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font: 9.6pt/1.45 "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: var(--ink); }
+
+/* Cover */
+.cover { height: 297mm; width: 210mm; background: var(--oled); color: #e8f1f6; display: flex; flex-direction: column;
+         justify-content: space-between; padding: 26mm 20mm 18mm; page-break-after: always; position: relative; overflow: hidden; }
+.cover .kicker { letter-spacing: .32em; font-size: 9pt; color: #7fc9ec; text-transform: uppercase; }
+.cover h1 { font-size: 42pt; line-height: 1; margin: 6mm 0 0; letter-spacing: .04em; font-weight: 700; }
+.cover h1 span { display: block; font-weight: 300; color: #9fb3c1; font-size: 22pt; letter-spacing: .12em; margin-top: 4mm; }
+.cover .screen { width: 150mm; margin: 0 auto; }
+.cover .meta { display: flex; justify-content: space-between; font-size: 8.5pt; color: #8a9ba8; border-top: 1px solid #26313a; padding-top: 4mm; }
+@media print { .cover { width: 100vw; height: 100vh; } }   /* fills the paper, whatever its size */
+.cover .art { position: absolute; right: -40mm; top: 70mm; opacity: .08; }
+
+/* Headings and chapters */
+h1, h2, h3, h4 { font-weight: 650; line-height: 1.2; }
+.chapter { page-break-before: always; }
+.chapter > h1 { font-size: 22pt; margin: 0 0 2mm; display: flex; gap: 4mm; align-items: baseline; }
+.chapter > h1 .num { color: var(--accent); font-weight: 300; font-size: 26pt; min-width: 12mm; }
+.chapter > .lead { font-size: 11pt; color: var(--dim); margin: 0 0 6mm; border-bottom: 2px solid var(--ink); padding-bottom: 4mm; }
+h2 { font-size: 13pt; margin: 7mm 0 2mm; padding-top: 1mm; border-top: 1px solid var(--rule); }
+h3 { font-size: 10.5pt; margin: 5mm 0 1.5mm; color: var(--accent); }
+h2, h3 { page-break-after: avoid; }
+p { margin: 0 0 2.4mm; }
+ul, ol { margin: 0 0 3mm; padding-left: 5mm; }
+li { margin: .6mm 0; }
+a { color: var(--accent); text-decoration: none; }
+
+/* Keys and on-screen names */
+.k { display: inline-block; font: 600 7.4pt/1 "Segoe UI", Arial, sans-serif; letter-spacing: .06em; padding: 1.2pt 3.2pt 1.6pt;
+     border: 1px solid var(--ink); border-radius: 2.5pt; background: #fff; white-space: nowrap; vertical-align: 1pt; }
+.k.hold::after { content: " (hold)"; font-weight: 400; color: var(--dim); }
+.s { font: 600 8.4pt "Consolas", "Cascadia Mono", monospace; letter-spacing: .02em; color: #0a5d86; white-space: nowrap; }
+.jack { font-weight: 650; font-size: 8.6pt; letter-spacing: .04em; }
+
+/* Screens */
+figure { margin: 3mm 0 4mm; page-break-inside: avoid; }
+.oled { display: inline-block; background: #05080b; padding: 2.2mm; border-radius: 2.2mm; box-shadow: 0 0 0 .4mm #2a333b inset; }
+.oled img { display: block; width: 64mm; image-rendering: pixelated; }
+.oled.small img { width: 52mm; }
+.oled.big img { width: 96mm; }
+figcaption { font-size: 8pt; color: var(--dim); margin-top: 1.2mm; }
+.shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4mm 6mm; margin: 3mm 0 4mm; }
+.shots.three { grid-template-columns: repeat(3, 1fr); }
+.shots.three .oled img { width: 52mm; }
+.side { display: grid; grid-template-columns: 70mm 1fr; gap: 6mm; align-items: start; margin: 3mm 0 4mm; page-break-inside: avoid; }
+.side figure { margin: 0; }
+
+/* Callouts */
+.note, .tip, .caution { border-left: 1.2mm solid; padding: 2mm 3.5mm; margin: 3mm 0; border-radius: 0 1.5mm 1.5mm 0; page-break-inside: avoid; }
+.note { border-color: var(--accent); background: var(--accent-soft); }
+.tip { border-color: var(--tip); background: var(--tip-soft); }
+.caution { border-color: var(--warn); background: var(--warn-soft); }
+.note b:first-child, .tip b:first-child, .caution b:first-child { text-transform: uppercase; letter-spacing: .08em; font-size: 7.8pt; margin-right: 1.5mm; }
+.note b:first-child { color: var(--accent); } .tip b:first-child { color: var(--tip); } .caution b:first-child { color: var(--warn); }
+
+/* Steps */
+ol.steps { counter-reset: s; list-style: none; padding: 0; }
+ol.steps > li { counter-increment: s; position: relative; padding-left: 9mm; margin: 2mm 0; }
+ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: -.3mm; width: 6mm; height: 6mm; border-radius: 50%;
+                        background: var(--ink); color: #fff; font-weight: 700; font-size: 8.5pt; text-align: center; line-height: 6mm; }
+
+/* Tables */
+table { border-collapse: collapse; width: 100%; margin: 2mm 0 4mm; font-size: 8.6pt; }
+th, td { text-align: left; vertical-align: top; padding: 1.4mm 2mm; border-bottom: 1px solid var(--rule); }
+th { font-size: 7.6pt; text-transform: uppercase; letter-spacing: .07em; color: var(--dim); border-bottom: 1.5px solid var(--ink); }
+tr { page-break-inside: avoid; }
+td:first-child { font-weight: 600; white-space: nowrap; }
+table.plain td:first-child { font-weight: 400; white-space: normal; }
+.tight td, .tight th { padding: .9mm 1.6mm; }
+
+/* Two columns for reference sections */
+.cols { column-count: 2; column-gap: 8mm; }
+.cols h3 { break-after: avoid; }
+.cols > * { break-inside: avoid; }
+
+/* Table of contents */
+.toc { columns: 2; column-gap: 10mm; font-size: 9.6pt; }
+.toc a { display: flex; color: var(--ink); padding: 1mm 0; border-bottom: 1px dotted var(--rule); break-inside: avoid; }
+.toc a span:first-child { color: var(--accent); width: 9mm; font-weight: 600; }
+
+/* Diagrams */
+svg text { font-family: "Segoe UI", Arial, sans-serif; }
+.diagram { margin: 3mm 0 4mm; page-break-inside: avoid; }
+.diagram svg { width: 100%; height: auto; display: block; }
+
+/* Footer line in print */
+.foot { font-size: 7.5pt; color: var(--dim); margin-top: 6mm; border-top: 1px solid var(--rule); padding-top: 2mm; }
+@media screen {
+  body { background: #e9edf0; }
+  .sheet { max-width: 210mm; margin: 0 auto; background: #fff; padding: 16mm 15mm; box-shadow: 0 0 6mm rgba(0,0,0,.12); }
+  .cover { margin: 0 auto 6mm; }
+  .chapter { margin-top: 12mm; }
+}
+@media screen and (max-width: 760px) {
+  .sheet { padding: 8mm 5mm; }
+  .cover { width: auto; height: auto; min-height: 75vh; padding: 12mm 7mm 8mm; gap: 10mm; }
+  .cover h1 { font-size: 30pt; }
+  .cover h1 span { font-size: 14pt; }
+  .cover .screen { width: 100%; }
+  .cover .meta { flex-direction: column; gap: 2mm; }
+  .side, .panelgrid { grid-template-columns: minmax(0, 1fr); }
+  .cols, .toc { columns: auto; column-count: 1; }
+  .cols > table { width: 100%; }
+  .shots, .shots.three, .legend { grid-template-columns: minmax(0, 1fr); }
+  .qs-head { flex-direction: column; gap: 3mm; align-items: flex-start; }
+  .qs-head .v { text-align: left; }
+  figure, .oled { max-width: 100%; }
+  .oled img, .oled.small img, .oled.big img { width: 100%; max-width: 96mm; }
+  table { display: block; overflow-x: auto; }
+}
+
+.panelgrid { display: grid; grid-template-columns: 62mm 1fr; gap: 7mm; align-items: start; margin: 2mm 0 4mm; page-break-inside: avoid; }
+
+@media screen and (max-width: 760px) { .panelgrid { grid-template-columns: minmax(0, 1fr); } }
