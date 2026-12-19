@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Victor Metamorph Editor: edit Behringer Victor patches in the browser</title>
 <meta name="description" content="Browser editor and librarian for Metamorph and Romulus on the Behringer Victor: every page, modulation route, LFO and envelope, with the firmware engine running in WebAssembly.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230d0e0f'/%3E%3Crect x='3' y='3' width='10' height='10' fill='%23ff4b3e'/%3E%3C/svg%3E">
-<meta name="theme-color" content="#0d0e0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2315171a'/%3E%3Crect x='3' y='3' width='10' height='10' fill='%2343b6f0'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0b0c0e">
 <link rel="canonical" href="https://authornull.github.io/metamorph-romulus/editor.html">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Victor Metamorph and Romulus">
 <meta property="og:title" content="Victor Metamorph Editor: edit Behringer Victor patches in the browser"><meta property="og:description" content="Browser editor and librarian for Metamorph and Romulus on the Behringer Victor: every page, modulation route, LFO and envelope, with the firmware engine running in WebAssembly.">
@@ -17,9 +17,9 @@
 <meta name="twitter:title" content="Victor Metamorph Editor: edit Behringer Victor patches in the browser"><meta name="twitter:description" content="Browser editor and librarian for Metamorph and Romulus on the Behringer Victor: every page, modulation route, LFO and envelope, with the firmware engine running in WebAssembly."><meta name="twitter:image" content="https://authornull.github.io/metamorph-romulus/img/og-card.png">
 <link rel="stylesheet" href="picker.css">
 <style>
-:root { --bg:#0d0e0f; --panel:#131415; --line:#2b2d2f; --rule:#3a3c3f; --text:#e8e6e1; --dim:#8f8c86; --faint:#5d5b57; --accent:#ff4b3e; --hl:#ff4b3e; --pk-bg:#131415; --on-accent:#140504; --warn:#ffb347; --pos:#ff4b3e; --neg:#ff7a7a;
+:root { --bg:#0b0c0e; --panel:#15171a; --line:#2a2d31; --rule:#3a3e43; --text:#f2f3f4; --dim:#8d9298; --faint:#5f656c; --accent:#43b6f0; --hl:#43b6f0; --btn:#d8261c; --led:#6bdc7a; --pk-bg:#15171a; --on-accent:#05202e; --warn:#ffb347; --pos:#43b6f0; --neg:#ff7b70;
         --mono:ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace; --sans:"Helvetica Neue", Helvetica, Arial, system-ui, sans-serif; }
-:root[data-theme="light"] { --bg:#f0eee9; --panel:#fbfaf7; --line:#d4d0c7; --rule:#b9b5ab; --text:#1b1a18; --dim:#6a675f; --faint:#9a968c; --accent:#d8291c; --hl:#d8291c; --pk-bg:#fbfaf7; --on-accent:#fff; --warn:#a85f00; --pos:#d8291c; --neg:#c43c3c; }
+:root[data-theme="light"] { --bg:#f0eee9; --panel:#fbfaf7; --line:#d4d0c7; --rule:#b9b5ab; --text:#1b1a18; --dim:#6a675f; --faint:#9a968c; --accent:#0b7fb8; --hl:#0b7fb8; --btn:#d8261c; --pk-bg:#fbfaf7; --on-accent:#fff; --warn:#a85f00; --pos:#0b7fb8; --neg:#c43c3c; }
 * { box-sizing:border-box; }
 body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 var(--sans); }
 :root[data-theme="light"] canvas { background:#fff; }
@@ -39,7 +39,7 @@ button, select, input[type=text] { background:var(--panel); color:var(--text); b
 select { letter-spacing:.02em; }
 button:hover { border-color:var(--text); cursor:pointer; }
 button:disabled { opacity:.4; cursor:not-allowed; border-color:var(--line); }
-button.primary { border-color:var(--accent); background:var(--accent); color:var(--on-accent); font-weight:700; }
+button.primary { border-color:var(--btn); background:var(--btn); color:#fff; font-weight:700; }
 #status { color:var(--dim); font-size:12px; margin-left:auto; text-align:right; }
 #status.ok { color:var(--accent); }
 nav { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; padding:8px 16px; border-bottom:1px solid var(--rule); }

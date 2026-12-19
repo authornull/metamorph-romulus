@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Victor Metamorph and Romulus: open-source custom firmware for the Behringer Victor</title>
 <meta name="description" content="Free open-source alternative firmware for the Behringer Victor Eurorack module: Metamorph (41-model macro oscillator) and Romulus (General MIDI ROMpler). Flash it from your browser.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230d0e0f'/%3E%3Crect x='3' y='3' width='10' height='10' fill='%23ff4b3e'/%3E%3C/svg%3E">
-<meta name="theme-color" content="#0d0e0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2315171a'/%3E%3Crect x='3' y='3' width='10' height='10' fill='%2343b6f0'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0b0c0e">
 <link rel="canonical" href="https://authornull.github.io/metamorph-romulus/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Victor Metamorph and Romulus">
 <meta property="og:title" content="Victor Metamorph and Romulus: open-source custom firmware for the Behringer Victor"><meta property="og:description" content="Free open-source alternative firmware for the Behringer Victor Eurorack module: Metamorph (41-model macro oscillator) and Romulus (General MIDI ROMpler). Flash it from your browser.">
@@ -20,20 +20,20 @@
 <style>
 :root {
   color-scheme: dark;
-  --bg: #0d0e0f; --bg2: #121314; --line: #2b2d2f; --rule: #3a3c3f; --text: #e8e6e1; --dim: #8f8c86; --faint: #5d5b57;
-  --red: #ff4b3e; --hl: #ff4b3e; --pk-bg: #121314;
+  --bg: #0b0c0e; --bg2: #15171a; --line: #2a2d31; --rule: #3a3e43; --text: #f2f3f4; --dim: #8d9298; --faint: #5f656c;
+  --btn: #d8261c; --hl: #43b6f0; --led: #6bdc7a; --pk-bg: #15171a;
   --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
   --sans: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
 }
 * { box-sizing: border-box; border-radius: 0; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--sans); overflow-x: clip; }
-a { color: var(--text); text-decoration-color: var(--red); text-underline-offset: 3px; }
-a:hover { color: var(--red); }
+a { color: var(--text); text-decoration-color: var(--hl); text-underline-offset: 3px; }
+a:hover { color: var(--hl); }
 img { max-width: 100%; display: block; }
 .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
 .label { font: 11px/1.4 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
-.red { color: var(--red); }
+.red { color: var(--btn); }
 
 /* one firmware at a time */
 body[data-fw="metamorph"] [data-fw="romulus"], body[data-fw="romulus"] [data-fw="metamorph"] { display: none !important; }
@@ -42,12 +42,14 @@ body[data-fw="metamorph"] [data-fw="romulus"], body[data-fw="romulus"] [data-fw=
 .top { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--rule); }
 .top .wrap { display: flex; align-items: stretch; height: 48px; }
 .logo { display: flex; align-items: center; gap: 10px; padding-right: 22px; border-right: 1px solid var(--rule); font: 12px/1 var(--mono); letter-spacing: .2em; text-decoration: none; white-space: nowrap; }
-.logo i { width: 9px; height: 9px; background: var(--red); display: inline-block; }
+.logo i { width: 9px; height: 9px; background: var(--hl); display: inline-block; }
 .top nav { display: flex; flex: 1; overflow-x: auto; }
 .top nav a { display: flex; align-items: center; padding: 0 16px; font: 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); text-decoration: none; border-right: 1px solid var(--line); white-space: nowrap; }
 .top nav a:hover { color: var(--text); background: var(--bg2); }
-.top .go { display: flex; align-items: center; padding: 0 20px; background: var(--red); color: #140504; font: 700 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
-.top .go:hover { color: #140504; filter: brightness(1.1); }
+.top .go { display: flex; align-items: center; padding: 0 20px; background: var(--btn); color: #fff; font: 700 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+.top .go:hover { color: #fff; filter: brightness(1.1); }
+.top .go.alt { background: transparent; color: var(--hl); border-left: 1px solid var(--line); }
+.top .go.alt:hover { color: var(--text); background: var(--bg2); filter: none; }
 
 /* firmware selector (picker.css) */
 .picker { border-bottom: 1px solid var(--rule); padding: 28px 0 0; }
@@ -58,11 +60,11 @@ body[data-fw="metamorph"] [data-fw="romulus"], body[data-fw="romulus"] [data-fw=
 /* buttons */
 .btn { display: inline-flex; align-items: center; justify-content: space-between; gap: 28px; padding: 13px 16px; border: 1px solid var(--rule);
        font: 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--text); text-decoration: none; background: none; min-width: 230px; }
-.btn::after { content: "\2192"; color: var(--red); letter-spacing: 0; }
+.btn::after { content: "\2192"; color: var(--hl); letter-spacing: 0; }
 .btn:hover { border-color: var(--text); color: var(--text); }
-.btn.primary { background: var(--red); border-color: var(--red); color: #140504; font-weight: 700; }
-.btn.primary::after { color: #140504; }
-.btn.primary:hover { filter: brightness(1.1); color: #140504; }
+.btn.primary { background: var(--btn); border-color: var(--btn); color: #fff; font-weight: 700; }
+.btn.primary::after { color: #fff; }
+.btn.primary:hover { filter: brightness(1.1); color: #fff; }
 
 /* hero */
 .hero { border-bottom: 1px solid var(--rule); }
@@ -70,19 +72,19 @@ body[data-fw="metamorph"] [data-fw="romulus"], body[data-fw="romulus"] [data-fw=
 .hero .copy { padding: 56px 48px 56px 0; border-right: 1px solid var(--rule); }
 .hero .label { margin: 0 0 24px; }
 h1 { font: 800 clamp(54px, 8.4vw, 112px)/.86 var(--sans); letter-spacing: -.045em; margin: 0 0 28px; text-transform: uppercase; }
-.lede { font-size: 20px; line-height: 1.5; margin: 0 0 36px; max-width: 30em; color: #d5d2cc; }
+.lede { font-size: 20px; line-height: 1.5; margin: 0 0 36px; max-width: 30em; color: #c9ccd0; }
 .ctas { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
 .fine { color: var(--dim); font-size: 13px; margin: 26px 0 0; max-width: 30em; }
 .hero .panel { padding: 56px 0 56px 32px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
-.oled { background: #050506; border: 1px solid var(--rule); padding: 8px; }
+.oled { background: #000000; border: 1px solid var(--rule); padding: 8px; }
 .oled img { width: 100%; }
-.lcd { display: block; position: relative; width: 100%; overflow: hidden; background: #050506; }
+.lcd { display: block; position: relative; width: 100%; overflow: hidden; background: #000000; }
 .grid4 figure { min-width: 0; }
 .caption { display: flex; justify-content: space-between; gap: 12px; font: 10px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
-.readout { background: #000; border: 1px solid var(--rule); padding: 22px 24px; font: 13px/1.9 var(--mono); letter-spacing: .08em; color: #f1efe9; }
+.readout { background: #000; border: 1px solid var(--rule); padding: 22px 24px; font: 13px/1.9 var(--mono); letter-spacing: .08em; color: #f2f3f4; }
 .readout .row { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px dotted #333; }
 .readout .row:last-child { border-bottom: none; }
-.readout .row span:first-child { color: #8f8c86; }
+.readout .row span:first-child { color: #8d9298; }
 
 /* statement */
 .statement { border-bottom: 1px solid var(--rule); }
@@ -90,13 +92,13 @@ h1 { font: 800 clamp(54px, 8.4vw, 112px)/.86 var(--sans); letter-spacing: -.045e
 .statement .side { padding: 56px 32px 56px 0; border-right: 1px solid var(--rule); }
 .statement h2 { font: 800 34px/1.02 var(--sans); letter-spacing: -.03em; margin: 14px 0 0; text-transform: uppercase; }
 .statement .body { padding: 56px 0 56px 48px; }
-.statement p { margin: 0 0 18px; font-size: 18px; line-height: 1.65; color: #d5d2cc; max-width: 44em; }
+.statement p { margin: 0 0 18px; font-size: 18px; line-height: 1.65; color: #c9ccd0; max-width: 44em; }
 .statement p:last-child { margin: 0; }
 .statement strong { color: var(--text); }
-.notice { border: 1px solid var(--red); padding: 18px 20px; margin: 0 0 32px; }
-.notice h3 { font: 700 12px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--red); margin: 0 0 10px; }
-.notice p { margin: 0; color: #d5d2cc; font-size: 15px; max-width: none; }
-.go-wild { display: inline-block; margin-top: 8px; font: 700 13px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--red); }
+.notice { border: 1px solid var(--btn); padding: 18px 20px; margin: 0 0 32px; }
+.notice h3 { font: 700 12px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--btn); margin: 0 0 10px; }
+.notice p { margin: 0; color: #c9ccd0; font-size: 15px; max-width: none; }
+.go-wild { display: inline-block; margin-top: 8px; font: 700 13px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--btn); }
 
 /* spec table */
 .spec { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--rule); }
@@ -111,7 +113,7 @@ h1 { font: 800 clamp(54px, 8.4vw, 112px)/.86 var(--sans); letter-spacing: -.045e
 main { counter-reset: sec; }
 .sec { display: grid; grid-template-columns: 280px 1fr; border-bottom: 1px solid var(--rule); }
 .sec > .side { padding: 56px 32px 56px 0; border-right: 1px solid var(--rule); }
-.sec > .side .num { font: 800 54px/1 var(--sans); letter-spacing: -.04em; color: var(--red); }
+.sec > .side .num { font: 800 54px/1 var(--sans); letter-spacing: -.04em; color: var(--hl); }
 .sec > .side .num::before { counter-increment: sec; content: counter(sec, decimal-leading-zero); }
 .sec > .side .label { margin-top: 10px; }
 .sec > .main { padding: 56px 0 64px 48px; min-width: 0; }
@@ -120,10 +122,10 @@ h2.big { font: 800 clamp(30px, 3.6vw, 46px)/1.02 var(--sans); letter-spacing: -.
 .feature { display: block; padding: 32px 0; border-top: 1px solid var(--line); }
 .feature > div:first-child { max-width: 52em; margin-bottom: 24px; }
 .feature h3 { font: 700 20px/1.25 var(--sans); margin: 0 0 12px; }
-.feature p { color: #cfccc6; margin: 0 0 12px; font-size: 15.5px; }
+.feature p { color: #c9ccd0; margin: 0 0 12px; font-size: 15.5px; }
 .feature ul { margin: 12px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .feature li { padding: 8px 0; border-bottom: 1px solid var(--line); color: var(--dim); font-size: 14.5px; }
-.feature li::before { content: "\2014  "; color: var(--red); }
+.feature li::before { content: "\2014  "; color: var(--hl); }
 .grid4 { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
 .grid4 figure { margin: 0; background: #000; padding: 8px 8px 6px; }
 .grid4 figcaption { font: 10px/1 var(--mono); letter-spacing: .14em; color: var(--faint); text-transform: uppercase; padding-top: 6px; }
@@ -136,11 +138,11 @@ h2.big { font: 800 clamp(30px, 3.6vw, 46px)/1.02 var(--sans); letter-spacing: -.
 .models td { font: 13px/1.9 var(--mono); letter-spacing: .04em; color: var(--text); }
 .models td span { white-space: nowrap; display: inline-block; }
 .models td span + span::before { content: "  /  "; color: var(--faint); white-space: pre; }
-.models .n { color: var(--red); }
+.models .n { color: var(--hl); }
 .engines { width: 100%; border-collapse: collapse; border-top: 1px solid var(--rule); }
 .engines th, .engines td { text-align: left; vertical-align: top; padding: 12px 0; border-bottom: 1px solid var(--line); }
-.engines th { width: 170px; font: 700 12px/1.6 var(--mono); letter-spacing: .12em; color: var(--red); padding-right: 16px; }
-.engines td { color: #cfccc6; font-size: 15px; }
+.engines th { width: 170px; font: 700 12px/1.6 var(--mono); letter-spacing: .12em; color: var(--hl); padding-right: 16px; }
+.engines td { color: #c9ccd0; font-size: 15px; }
 .engines td small { display: block; font: 11px/1.7 var(--mono); letter-spacing: .1em; color: var(--faint); text-transform: uppercase; margin-top: 2px; }
 .note { color: var(--dim); font-size: 13px; margin-top: 14px; }
 
@@ -151,24 +153,24 @@ h2.big { font: 800 clamp(30px, 3.6vw, 46px)/1.02 var(--sans); letter-spacing: -.
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
 .steps > div { padding: 22px 24px 24px 0; }
 .steps > div + div { padding-left: 24px; border-left: 1px solid var(--line); }
-.steps b { display: block; font: 800 34px/1 var(--sans); color: var(--red); letter-spacing: -.03em; margin-bottom: 12px; }
+.steps b { display: block; font: 800 34px/1 var(--sans); color: var(--hl); letter-spacing: -.03em; margin-bottom: 12px; }
 .steps h3 { font: 700 13px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; margin: 0 0 10px; }
 .steps p { margin: 0; color: var(--dim); font-size: 15px; }
 .facts { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0 0 36px; }
 .facts > div { padding: 22px 24px 22px 0; border-bottom: 1px solid var(--line); }
 .facts > div + div { padding-left: 24px; border-left: 1px solid var(--line); }
 .facts h4 { margin: 0 0 10px; font: 700 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; }
-.facts h4.red { color: var(--red); }
+.facts h4.red { color: var(--btn); }
 .facts p, .facts td { color: var(--dim); font-size: 14px; margin: 0; }
 .facts table { border-collapse: collapse; width: 100%; }
 .facts td { padding: 3px 0; vertical-align: top; }
 .facts td:first-child { font: 11px/1.9 var(--mono); letter-spacing: .1em; color: var(--text); white-space: nowrap; padding-right: 12px; }
 
 /* source */
-pre { background: #000; border: 1px solid var(--rule); padding: 18px; overflow-x: auto; font: 13px/1.6 var(--mono); color: #e8e6e1; margin: 0 0 24px; }
+pre { background: #000; border: 1px solid var(--rule); padding: 18px; overflow-x: auto; font: 13px/1.6 var(--mono); color: #f2f3f4; margin: 0 0 24px; }
 pre .c { color: var(--faint); }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
-.two p { color: #cfccc6; margin: 0 0 14px; }
+.two p { color: #c9ccd0; margin: 0 0 14px; }
 .credits { color: var(--dim); font-size: 14px; border-top: 1px solid var(--line); padding-top: 16px; }
 .credits a { color: var(--dim); }
 
@@ -176,6 +178,12 @@ footer .wrap { display: grid; grid-template-columns: 280px 1fr; }
 footer .side { padding: 28px 32px 48px 0; border-right: 1px solid var(--rule); }
 footer .main { padding: 28px 0 48px 48px; color: var(--dim); font-size: 13px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 30px; }
 footer a { color: var(--dim); }
+
+@media (max-width: 560px) {
+  .logo { padding-right: 12px; letter-spacing: .1em; font-size: 10.5px; gap: 8px; }
+  .top .go { padding: 0 11px; letter-spacing: .08em; }
+  .top .wrap { padding: 0 12px; }
+}
 
 @media (max-width: 900px) {
   .top nav { display: none; }
@@ -200,6 +208,12 @@ footer a { color: var(--dim); }
   .btn { min-width: 0; width: 100%; }
   .ctas { align-items: stretch; }
 }
+@media (max-width: 360px) {
+  .logo { font-size: 0; padding-right: 10px; gap: 0; }
+  .spec { grid-template-columns: minmax(0, 1fr); }
+  .spec div:nth-child(odd) { padding-right: 0 !important; border-right: none !important; }
+  .spec div:nth-child(even) { padding-left: 0 !important; }
+}
 </style>
 </head>
 <body data-fw="metamorph">
@@ -208,9 +222,10 @@ footer a { color: var(--dim); }
   <a class="logo" href="#"><i></i>VICTOR METAMORPH</a>
   <nav>
     <a data-fw="metamorph" href="#sound">Sound</a><a data-fw="metamorph" href="#modulation">Modulation</a><a data-fw="metamorph" href="#models">Models</a><a data-fw="metamorph" href="#editor">Editor</a>
-    <a data-fw="romulus" href="#bank">The bank</a><a data-fw="romulus" href="#engines">Engines</a><a data-fw="romulus" href="#shared">Shared</a>
+    <a data-fw="romulus" href="#bank">The bank</a><a data-fw="romulus" href="#engines">Engines</a><a data-fw="romulus" href="#shared">Shared</a><a data-fw="romulus" href="#editor-romulus">Editor</a>
     <a href="#install">Install</a><a href="#source">Source</a>
   </nav>
+  <a class="go alt" id="go-editor" href="editor.html">Web editor</a>
   <a class="go" href="flash.html">Install</a>
 </div></header>
 
@@ -242,7 +257,7 @@ footer a { color: var(--dim); }
     <p class="lede">Your Victor, rebuilt as a stereo macro oscillator: 41 synthesis models, a modulation matrix, motion-recorded LFOs and envelopes, a sequencer, filters and effects. Installed from a web page; Behringer's bootloader is never touched.</p>
     <div class="ctas">
       <a class="btn primary" href="flash.html">Install Metamorph</a>
-      <a class="btn" href="editor.html">Play it in your browser</a>
+      <a class="btn" href="editor.html">Open the web editor</a>
       <a class="btn" href="manual/manual.html">Read the manual</a>
     </div>
     <p class="fine">Needs desktop Chrome or Edge and a USB cable. No other files required. Unofficial and unsupported: use at your own risk (see Install).</p>
@@ -260,6 +275,7 @@ footer a { color: var(--dim); }
     <p class="lede">Your Victor as a General MIDI ROMpler: 128 sampled instruments from any SoundFont, played through multisample vectors, a circuit-bent ROM bus, grains, time stretch and a vocoder, with Metamorph's modulation, sequencer and effects.</p>
     <div class="ctas">
       <a class="btn primary" href="flash.html">Install Romulus</a>
+      <a class="btn" href="editor.html#romulus">Open the web editor</a>
       <a class="btn" href="manual/romulus-manual.html">Read the manual</a>
       <a class="btn" href="#engines">See the engines</a>
     </div>
@@ -474,6 +490,17 @@ footer a { color: var(--dim); }
     </div>
   </div>
 
+  <div class="sec" id="editor-romulus" data-fw="romulus">
+    <div class="side"><div class="num"></div><div class="label">Editor</div></div>
+    <div class="main">
+      <h2 class="big">Edit Romulus in your browser.</h2>
+      <p class="intro">Plug the Victor in, open the web editor and press Connect: it detects Romulus by itself. Every page, modulation route, LFO and envelope is editable with the mouse, and the Library loads, saves, exports and imports the 32 patches.</p>
+      <div class="shot"><img src="img/editor-play.png" alt="The web editor's Play page: scope, modulation meters and performance controls (shown with Metamorph; Romulus uses the same pages)" loading="lazy"></div>
+      <p class="note">Shown with Metamorph. Romulus's sound comes from the SoundFont on the module, so the editor's built-in browser engine plays Metamorph only.</p>
+      <p style="margin:24px 0 0"><a class="btn" href="editor.html#romulus">Open the web editor</a></p>
+    </div>
+  </div>
+
   <!-- ================= Both ================= -->
   <div class="sec" id="install">
     <div class="side"><div class="num"></div><div class="label">Install</div></div>
@@ -547,12 +574,15 @@ python tools/build_release.py</pre>
     history.replaceState(null, '', fw === 'romulus' ? '#romulus' : location.pathname + location.search);
   };
   picks.forEach(p => p.addEventListener('click', () => set(p.dataset.pick)));
+  const goEditor = document.getElementById('go-editor');
+  new MutationObserver(() => { goEditor.href = document.body.dataset.fw === 'romulus' ? 'editor.html#romulus' : 'editor.html'; })
+    .observe(document.body, { attributes: true, attributeFilter: ['data-fw'] });
   picks.forEach(p => p.addEventListener('keydown', e => {
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { const o = p.dataset.pick === 'metamorph' ? 'romulus' : 'metamorph'; set(o); document.querySelector('[data-pick="' + o + '"]').focus(); }
   }));
   const fromHash = () => {
     const h = location.hash.slice(1);
-    if (h === 'romulus' || ['bank', 'engines', 'shared'].includes(h)) set('romulus', false);
+    if (h === 'romulus' || ['bank', 'engines', 'shared', 'editor-romulus'].includes(h)) set('romulus', false);
     else if (['sound', 'modulation', 'models', 'editor'].includes(h)) set('metamorph', false);
   };
   window.addEventListener('hashchange', fromHash);

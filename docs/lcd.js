@@ -13,7 +13,7 @@
  */
 const LCD = (() => {
   const W = 128, H = 64;
-  const ON = '#f4f1ea', OFF = '#121314', BG = '#050506';
+  const ON = '#4dbcf2', OFF = '#08141c', BG = '#000000';
   const all = new Set();
   const gridCache = new Map();
 

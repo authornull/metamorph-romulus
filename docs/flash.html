@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Victor Flasher: install Metamorph or Romulus on a Behringer Victor</title>
 <meta name="description" content="Web flasher for the open-source Metamorph and Romulus firmware on the Behringer Victor. Installs from Chrome or Edge over USB; nothing is uploaded.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230d0e0f'/%3E%3Crect x='3' y='3' width='10' height='10' fill='%23ff4b3e'/%3E%3C/svg%3E">
-<meta name="theme-color" content="#0d0e0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2315171a'/%3E%3Crect x='3' y='3' width='10' height='10' fill='%2343b6f0'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0b0c0e">
 <link rel="canonical" href="https://authornull.github.io/metamorph-romulus/flash.html">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Victor Metamorph and Romulus">
 <meta property="og:title" content="Victor Flasher: install Metamorph or Romulus on a Behringer Victor"><meta property="og:description" content="Web flasher for the open-source Metamorph and Romulus firmware on the Behringer Victor. Installs from Chrome or Edge over USB; nothing is uploaded.">
@@ -18,8 +18,8 @@
 <style>
 :root {
   color-scheme: dark;
-  --bg: #0d0e0f; --card: #121314; --ink: #e8e6e1; --mute: #8f8c86; --line: #2b2d2f; --rule: #3a3c3f;
-  --accent: #ff4b3e; --pos: #7bd88f; --neg: #ff4b3e; --warn: #ffb347;
+  --bg: #0b0c0e; --card: #15171a; --ink: #f2f3f4; --mute: #8d9298; --line: #2a2d31; --rule: #3a3e43;
+  --accent: #43b6f0; --btn: #d8261c; --pos: #6bdc7a; --neg: #ff7b70; --warn: #ffb347;
   --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
   --sans: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
 }
@@ -33,7 +33,7 @@ a:hover { color: var(--accent); }
 .sub { color: var(--mute); margin: 0 0 24px; font-size: 14px; }
 .risk { border: 1px solid var(--neg); padding: 16px 18px; margin: 0 0 20px; background: transparent; }
 .risk h2 { color: var(--neg); margin: 0 0 8px; }
-.risk p { margin: 0 0 12px; color: #d5d2cc; font-size: 14.5px; }
+.risk p { margin: 0 0 12px; color: #c9ccd0; font-size: 14.5px; }
 .risk label { display: flex; gap: 10px; align-items: flex-start; font-weight: 700; cursor: pointer; }
 .risk input { margin-top: 4px; accent-color: var(--accent); }
 body:not(.risk-ok) .gate-risk { opacity: .35; }
@@ -44,7 +44,7 @@ section { border: 1px solid var(--rule); background: var(--card); padding: 20px;
 .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
 button { font: 12px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; padding: 10px 14px; border: 1px solid var(--rule); background: transparent; color: var(--ink); cursor: pointer; }
 button:hover:not(:disabled) { border-color: var(--ink); }
-button.primary { background: var(--accent); border-color: var(--accent); color: #140504; font-weight: 700; }
+button.primary { background: var(--btn); border-color: var(--btn); color: #fff; font-weight: 700; }
 button:disabled { opacity: .4; cursor: default; }
 input[type=text] { font: 13px/1.2 var(--mono); padding: 9px 10px; width: 110px; border: 1px solid var(--rule); background: #000; color: var(--ink); text-transform: uppercase; }
 input[type=radio], input[type=checkbox] { accent-color: var(--accent); }

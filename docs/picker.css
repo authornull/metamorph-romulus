@@ -18,6 +18,7 @@
 .fw[aria-selected="true"] { border-top-color: var(--hl); background: var(--pk-bg); color: #cfccc6; }
 .fw[aria-selected="true"] .fw-no, .fw[aria-selected="true"] .fw-state { color: var(--hl); }
 .fw[aria-selected="true"] .fw-state::before { content: "Selected"; }
+.fw[aria-selected="true"] .fw-state::after { content: ""; display: inline-block; width: 9px; height: 9px; margin-left: 10px; background: var(--led, #6bdc7a); box-shadow: 0 0 8px var(--led, #6bdc7a); vertical-align: -1px; }
 .fw[aria-selected="true"] .splash { opacity: 1; border-color: var(--hl); }
 .fw:hover:not([aria-selected="true"]) .splash { opacity: .85; }
 .fw:hover:not([aria-selected="true"]) .fw-state { color: var(--text); }

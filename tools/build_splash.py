@@ -45,7 +45,7 @@ def render(firmware, work):
 
 def boot_png(frame, path):
     """The finished splash as a 512 x 256 dot-matrix capture, like the other manual screens."""
-    palette = [(11, 15, 19), (31, 44, 56), (232, 241, 246), (21, 32, 42)]   # background, gap, lit, unlit
+    palette = [(0, 0, 0), (2, 6, 9), (77, 188, 242), (8, 20, 28)]   # background, gap, lit, unlit (blue OLED)
     zero = bytes([0])                                                        # PNG filter type: none
     rows = []
     for y in range(64):

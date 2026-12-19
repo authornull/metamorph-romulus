@@ -4,7 +4,7 @@
 :root {
   --ink: #15191d; --dim: #5b6670; --rule: #d9dee3; --tint: #f3f6f8;
   --accent: #0b7fb8; --accent-soft: #e4f2fa; --warn: #b5521b; --warn-soft: #fbeee6;
-  --tip: #2f7d4f; --tip-soft: #e7f4ec; --oled: #0b0f13;
+  --tip: #2f7d4f; --tip-soft: #e7f4ec; --oled: #15171a;
 }
 * { box-sizing: border-box; }
 html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -13,7 +13,7 @@ body { margin: 0; font: 9.6pt/1.45 "Segoe UI", "Helvetica Neue", Arial, sans-ser
 /* Cover */
 .cover { height: 297mm; width: 210mm; background: var(--oled); color: #e8f1f6; display: flex; flex-direction: column;
          justify-content: space-between; padding: 26mm 20mm 18mm; page-break-after: always; position: relative; overflow: hidden; }
-.cover .kicker { letter-spacing: .32em; font-size: 9pt; color: #7fc9ec; text-transform: uppercase; }
+.cover .kicker { letter-spacing: .32em; font-size: 9pt; color: #43b6f0; text-transform: uppercase; }
 .cover h1 { font-size: 42pt; line-height: 1; margin: 6mm 0 0; letter-spacing: .04em; font-weight: 700; }
 .cover h1 span { display: block; font-weight: 300; color: #9fb3c1; font-size: 22pt; letter-spacing: .12em; margin-top: 4mm; }
 .cover .screen { width: 150mm; margin: 0 auto; }
