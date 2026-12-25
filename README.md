@@ -1,3 +1,5 @@
+# [Visit the Metamorph and Romulus firmware website](https://authornull.github.io/metamorph-romulus/)
+
 # Victor Metamorph and Romulus: open-source custom firmware for the Behringer Victor
 
 Free, open-source alternative firmware for the **Behringer Victor** Eurorack
@@ -25,8 +27,7 @@ prepared to lose.
 
 ## Install
 
-Open the website (the `docs/` folder, published with GitHub Pages; see the
-website link of this repository) and its flasher (`flash.html`) in desktop
+Open the [firmware website](https://authornull.github.io/metamorph-romulus/) and its flasher in desktop
 Chrome or Edge, connect the Victor by USB and follow the page. Everything happens in the browser; your
 files are not uploaded anywhere.
 
